@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Installs the built APK on the running emulator and captures the screens the user cares about.
+set -x
+mkdir -p shots
+adb shell settings put global window_animation_scale 0 || true
+adb shell settings put global transition_animation_scale 0 || true
+adb shell settings put global animator_duration_scale 0 || true
+adb install -r apk/*.apk
+PKG=pro.sketchware
+ACT=pro.sketchware.activities.main.activities.MainActivity
+
+# 1. cold launch: the storage permission dialog / first screen
+adb shell am force-stop $PKG || true
+adb shell am start -W -n $PKG/$ACT
+sleep 8
+adb exec-out screencap -p > shots/01-first-launch.png
+adb shell uiautomator dump /sdcard/ui1.xml >/dev/null 2>&1; adb pull /sdcard/ui1.xml shots/ui-01-first-launch.xml 2>/dev/null
+adb logcat -d -v threadtime > shots/logcat-01-first-launch.txt
+
+# 2. permission state as the system sees it
+adb shell dumpsys package $PKG | grep -Ei 'granted|permission' | head -60 > shots/02-package-permissions.txt
+adb shell appops get $PKG > shots/02-appops.txt 2>&1
+
+# 3. grant storage the way the user would and relaunch to the home screen
+adb shell pm grant $PKG android.permission.WRITE_EXTERNAL_STORAGE 2>&1 | tee -a shots/03-grant.txt
+adb shell pm grant $PKG android.permission.READ_EXTERNAL_STORAGE 2>&1 | tee -a shots/03-grant.txt
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/$ACT
+sleep 10
+adb exec-out screencap -p > shots/04-home-after-grant.png
+adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml shots/ui-04-home-after-grant.xml 2>/dev/null
+adb logcat -d -v threadtime > shots/logcat-04-home.txt
+
+# 4. what the app managed to create on disk
+adb shell ls -la /sdcard/ > shots/05-sdcard.txt 2>&1
+adb shell ls -la /sdcard/.sketchware/ > shots/05-sketchware-dir.txt 2>&1
+adb shell ls -la /sdcard/sketchware/ > shots/05-sketchware-legacy-dir.txt 2>&1
+
+# 5. crash log if anything died
+adb shell dumpsys dropbox --print | grep -i -A 20 'sketchware' | head -100 > shots/06-crashes.txt 2>&1
