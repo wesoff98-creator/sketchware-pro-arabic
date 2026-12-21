@@ -16,6 +16,7 @@ import java.util.Locale;
 public class LanguageManager {
 
     public static final String LANGUAGE_SYSTEM = "";
+    public static final String LANGUAGE_ARABIC = "ar";
     public static final String LANGUAGE_ENGLISH = "en";
     public static final String LANGUAGE_TURKISH = "tr";
     public static final String LANGUAGE_PERSIAN = "fa";
@@ -24,7 +25,7 @@ public class LanguageManager {
     private static final String LANGUAGE_KEY = "language";
 
     public static String getLanguage(Context context) {
-        return getPreferences(context).getString(LANGUAGE_KEY, LANGUAGE_SYSTEM);
+        return getPreferences(context).getString(LANGUAGE_KEY, LANGUAGE_ARABIC);
     }
 
     /**
