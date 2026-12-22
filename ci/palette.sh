@@ -83,9 +83,29 @@ adb logcat -d -v threadtime > shots/logcat.txt
 $UI tap 'الأمن' || true
 sleep 2
 shot 09-before-drag
-adb shell input swipe 400 1888 350 900 1200 || true
+# A plain swipe is swallowed by the palette's own scrolling, so drive the drag as one
+# continuous gesture: press, hold, move, release.
+adb shell input motionevent DOWN 400 1888 || true
+sleep 2
+adb shell input motionevent MOVE 400 1700 || true
+sleep 1
+adb shell input motionevent MOVE 380 1400 || true
+sleep 1
+adb shell input motionevent MOVE 360 1100 || true
+sleep 1
+adb shell input motionevent MOVE 350 900 || true
+sleep 1
+adb shell input motionevent UP 350 900 || true
 sleep 4
 shot 10-canvas-block
-adb shell input swipe 400 1888 300 1200 1500 || true
+adb shell input motionevent DOWN 400 1888 || true
+sleep 2
+adb shell input motionevent MOVE 400 1600 || true
+sleep 1
+adb shell input motionevent MOVE 380 1300 || true
+sleep 1
+adb shell input motionevent MOVE 360 1200 || true
+sleep 1
+adb shell input motionevent UP 360 1200 || true
 sleep 4
 shot 11-canvas-block-2
