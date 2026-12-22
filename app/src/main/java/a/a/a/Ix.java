@@ -41,6 +41,7 @@ public class Ix {
     public ProjectSettings settings;
     private boolean targetsSdkVersion31OrHigher = false;
     private String packageName;
+    private String scId;
     private final Set<String> addedPermissions = new HashSet<>();
 
     public Ix(jq jq, ArrayList<ProjectFileBean> projectFileBeans, BuiltInLibraryManager builtInLibraryManager) {
@@ -399,9 +400,31 @@ public class Ix {
     }
 
     public void setYq(yq yqVar) {
+        this.scId = yqVar.sc_id;
         settings = new ProjectSettings(yqVar.sc_id);
         targetsSdkVersion31OrHigher = Integer.parseInt(settings.getValue(ProjectSettings.SETTING_TARGET_SDK_VERSION, String.valueOf(VAR_DEFAULT_TARGET_SDK_VERSION))) >= 31;
         packageName = yqVar.packageName;
+    }
+
+    /**
+     * True when any logic block of the project talks to the network on its own, so the generated
+     * manifest has to declare INTERNET even though the user never added a permission block.
+     */
+    private boolean usesNetworkBlocks() {
+        try {
+            for (ProjectFileBean file : jC.b(scId).b()) {
+                for (java.util.ArrayList<com.besome.sketch.beans.BlockBean> blocks
+                        : jC.a(scId).b(file.getJavaName()).values()) {
+                    for (com.besome.sketch.beans.BlockBean block : blocks) {
+                        if (block.opCode != null && block.opCode.startsWith("telegram")) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 
     /**
@@ -426,7 +449,8 @@ public class Ix {
         if (c.hasPermission(jq.PERMISSION_INTERNET)
                 || c.x.isYoutubePlayerUsed
                 || c.x.isWebViewUsed
-                || c.x.isMapViewUsed) {
+                || c.x.isMapViewUsed
+                || usesNetworkBlocks()) {
             writePermission(a, Manifest.permission.INTERNET);
         }
 
