@@ -617,7 +617,6 @@
     <string name="palette_custom_block_invalid_palette">البلوك المخصص رقم %1$d في القائمة الحالية بيانات قائمته غير صالحة</string>
     <string name="palette_custom_block_invalid_spec">البلوك المخصص رقم %1$d في القائمة الحالية نوع بيانات شكله غير صالح</string>
     <string name="palette_custom_block_invalid_type">البلوك المخصص رقم %1$d في القائمة الحالية نوع بيانات نوعه غير صالح</string>
-    <string name="property_custom_view_listview">العنصر المخصص</string>
     <string name="measure_center_horizontal">في النص أفقيًا</string>
     <string name="measure_center_vertical">في النص رأسيًا</string>
     <string name="crop_not_supported">جهازك مش بيدعم قص الصورة!</string>

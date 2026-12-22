@@ -932,5 +932,5 @@
     <string name="msg_are_you_sure_you_want">متأكد إنك عايز تحذف العنصر ده؟</string>
     <string name="property_enabled">مفعّل</string>
     <string name="property_image">صورة</string>
-    <string name="property_custom_view_listview">Custom view</string>
+    <string name="property_custom_view_listview">العنصر المخصص</string>
 </resources>
