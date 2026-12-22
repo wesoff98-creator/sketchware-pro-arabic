@@ -43,3 +43,26 @@ adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1 || true
 adb pull /sdcard/d.xml blocks/02-compile-log.xml >/dev/null 2>&1 || true
 
 exit 0
+
+# Create a project through the UI, then dump its decrypted on-disk format.
+adb shell appops set pro.sketchware MANAGE_EXTERNAL_STORAGE allow || true
+adb shell am force-stop pro.sketchware
+adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity
+sleep 8
+python3 ci/ui.py dismiss >/dev/null 2>&1 || true
+python3 ci/ui.py tap 'create_new_project' >/dev/null 2>&1 || true
+sleep 4
+python3 ci/ui.py tap 'et_app_name' >/dev/null 2>&1 || true
+sleep 1
+python3 ci/ui.py type 'TemplateProbe' >/dev/null 2>&1 || true
+python3 ci/ui.py key 4 >/dev/null 2>&1 || true
+sleep 2
+python3 ci/ui.py tap 'ok_button' >/dev/null 2>&1 || true
+sleep 15
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.ProjectFormatDumpActivity
+sleep 6
+adb logcat -d -v threadtime > blocks/03-logcat.txt || true
+grep -i ProjectFormatDump blocks/03-logcat.txt > blocks/03-format.txt || true
+adb shell "tar -czf /sdcard/formatdump.tgz -C /sdcard/.sketchware formatdump" 2>/dev/null || true
+adb pull /sdcard/formatdump.tgz blocks/formatdump.tgz 2>/dev/null || true
+exit 0
