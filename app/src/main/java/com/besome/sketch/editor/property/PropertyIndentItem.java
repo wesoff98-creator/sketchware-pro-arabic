@@ -135,7 +135,7 @@ public class PropertyIndentItem extends RelativeLayout implements View.OnClickLi
         k = top;
         l = right;
         m = bottom;
-        tvValue.setText("left: " + j + ", top: " + k + ", right: " + l + ", bottom: " + m);
+        tvValue.setText(getContext().getString(pro.sketchware.R.string.property_padding_value, j, k, l, m));
     }
 
     private void showDialog() {

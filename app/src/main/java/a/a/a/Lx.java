@@ -3025,7 +3025,7 @@ public class Lx {
                             _intent.putExtra("return-data", false);
                             _activity.startActivityForResult(_intent, _requestCode);
                         } catch (ActivityNotFoundException _e) {
-                            Toast.makeText(_activity, "Your device doesn't support the crop action!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(_activity, pro.sketchware.R.string.crop_not_supported, Toast.LENGTH_SHORT).show();
                         }
                     }
                 

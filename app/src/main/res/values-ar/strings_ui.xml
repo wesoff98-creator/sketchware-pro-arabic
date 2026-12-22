@@ -620,4 +620,8 @@
     <string name="property_custom_view_listview">العنصر المخصص</string>
     <string name="measure_center_horizontal">في النص أفقيًا</string>
     <string name="measure_center_vertical">في النص رأسيًا</string>
+    <string name="crop_not_supported">جهازك مش بيدعم قص الصورة!</string>
+    <string name="multi_name_images_message">كل الصور المختارة هتاخد اسم واحد أساسي وترقيم تلقائي (base_1, base_2, ...). لو شلت العلامة، كل صورة ترجع اسمها لوحدها.</string>
+    <string name="multi_name_items_message">كل العناصر المختارة هتاخد اسم واحد أساسي وترقيم تلقائي (base_1, base_2, ...). لو شلت العلامة، كل عنصر يرجع اسمه لوحده.</string>
+    <string name="property_padding_value">يسار: %1$d، فوق: %2$d، يمين: %3$d، تحت: %4$d</string>
 </resources>
