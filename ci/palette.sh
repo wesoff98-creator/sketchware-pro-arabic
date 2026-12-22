@@ -7,7 +7,7 @@ set -x
 mkdir -p shots
 UI="python3 ci/ui.py"
 
-shot() { $UI shot "shots/$1.png"; $UI dump "shots/$1.xml" > "shots/$1.txt" 2>&1 || true; }
+shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "shots/$1.png"; $UI dump "shots/$1.xml" > "shots/$1.txt" 2>&1 || true; }
 
 adb shell settings put global window_animation_scale 0 || true
 adb shell settings put global transition_animation_scale 0 || true
@@ -25,6 +25,7 @@ sleep 8
 shot 01-home
 
 # 1. New project
+$UI dismiss >/dev/null 2>&1 || true
 $UI tap 'create_new_project' || $UI tap 'مشروع جديد|New project' || true
 sleep 4
 shot 02-new-project

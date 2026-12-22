@@ -135,6 +135,18 @@ def main():
         inside.sort(key=lambda n: (n["bounds"][1], n["bounds"][0]))
         tap(inside[0])
         sys.exit(0)
+    if cmd == "dismiss":
+        # Clear an "isn't responding" system dialog, which otherwise eats every later tap.
+        for _ in range(3):
+            xml = dump_xml()
+            n = find(xml, r'aerr_wait|Wait|انتظار', ("rid", "text"))
+            if not n:
+                print("NO_ANR")
+                sys.exit(0)
+            tap(n)
+            time.sleep(3)
+        print("DISMISSED")
+        sys.exit(0)
     if cmd == "type":
         sh("adb shell input text '%s'" % arg.replace(" ", "%s"))
         sys.exit(0)
