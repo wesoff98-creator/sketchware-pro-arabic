@@ -36,6 +36,8 @@ adb pull /sdcard/c.xml /tmp/c.xml >/dev/null 2>&1 || true
 if grep -q "isn.t responding" /tmp/c.xml 2>/dev/null; then
   if C=$(python3 ci/tap.py /tmp/c.xml "Close app"); then adb shell input tap $C; sleep 3; fi
 fi
+adb logcat -d -v threadtime > blocks/02-logcat.txt || true
+grep -i -A 20 'FATAL EXCEPTION' blocks/02-logcat.txt | tail -40 > blocks/02-crash.txt || true
 adb exec-out screencap -p > blocks/02-compile-log.png
 adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1 || true
 adb pull /sdcard/d.xml blocks/02-compile-log.xml >/dev/null 2>&1 || true
