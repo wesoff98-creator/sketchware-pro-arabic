@@ -2003,6 +2003,11 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         dummy = binding.dummy;
         viewLogicEditor = binding.editor;
         o = viewLogicEditor.getBlockPane();
+        // The block pane positions every block from coordinates it computes left to right, but a
+        // right-to-left view hierarchy mirrors those coordinates: blocks pile up against the right
+        // edge, overlap each other and get clipped. The pane is a code canvas, not prose, so it is
+        // pinned to LTR; each block is pinned too, in b(BlockBean).
+        o.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         J = binding.layoutPalette;
         K = binding.areaPalette;
         openBlocksMenuButton = binding.fabTogglePalette;
