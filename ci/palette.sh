@@ -29,15 +29,9 @@ $UI tap 'create_new_project' || $UI tap 'مشروع جديد|New project' || tru
 sleep 4
 shot 02-new-project
 
-# 2. Name it and create
-$UI tap 'et_project_name' || true
-sleep 1
-$UI type 'ArabicPalette'
-$UI key 4   # hide the keyboard
-sleep 1
-shot 03-name-filled
+# 2. Keep the default name (the field already holds NewProject; it is capped at 20 chars)
 $UI tap 'ok_button' || $UI tap 'إنشاء|Create' || true
-sleep 10
+sleep 15
 shot 04-project-opened
 
 # 3. Event tab
@@ -46,7 +40,7 @@ sleep 3
 shot 05-events-tab
 
 # 4. Open the first event -> Logic Editor
-$UI tap 'onCreate' || $UI tap 'event_name|event_title' || true
+$UI tap 'onCreate' || $UI tapin 'event_list' || true
 sleep 5
 shot 06-logic-editor
 

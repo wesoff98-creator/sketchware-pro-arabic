@@ -113,6 +113,28 @@ def main():
             sys.exit(1)
         tap(n)
         sys.exit(0)
+    if cmd == "tapin":
+        # tap the topmost clickable descendant inside the container whose resource-id matches arg
+        xml = dump_xml()
+        box = find(xml, arg, ("rid",))
+        if not box:
+            print("NOTFOUND container %s" % arg)
+            sys.exit(1)
+        x1, y1, x2, y2 = box["bounds"]
+        inside = []
+        for n in nodes(xml):
+            if n["clickable"] != "true":
+                continue
+            cx = (n["bounds"][0] + n["bounds"][2]) // 2
+            cy = (n["bounds"][1] + n["bounds"][3]) // 2
+            if x1 <= cx <= x2 and y1 <= cy <= y2:
+                inside.append(n)
+        if not inside:
+            print("NOTFOUND clickable inside %s" % arg)
+            sys.exit(1)
+        inside.sort(key=lambda n: (n["bounds"][1], n["bounds"][0]))
+        tap(inside[0])
+        sys.exit(0)
     if cmd == "type":
         sh("adb shell input text '%s'" % arg.replace(" ", "%s"))
         sys.exit(0)
