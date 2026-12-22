@@ -46,6 +46,9 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.addView(label("نفس البلوك: قياس LTR ثم اتجاه RTL بعرض ثابت (اقتراح ٢):"));
         root.addView(blockMeasuredThenRtl());
 
+        root.addView(label("نفس البلوك مع ترتيب الكلمات من اليمين (اقتراح ٣):"));
+        root.addView(blockChildrenReversed());
+
         setContentView(root);
     }
 
@@ -91,6 +94,34 @@ public class BlockSampleActivity extends AppCompatActivity {
         block.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         container.addView(block, new LinearLayout.LayoutParams(width, height));
         return container;
+    }
+
+    /**
+     * Keeps every word and field as it is, but adds the block's children in reverse order, so the
+     * first word of the spec ends up on the right where an Arabic reader starts.
+     */
+    private ViewGroup blockChildrenReversed() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(8, 8, 8, 8);
+        Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        reverseChildren(block);
+        container.addView(block, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return container;
+    }
+
+    private void reverseChildren(ViewGroup group) {
+        java.util.ArrayList<View> children = new java.util.ArrayList<>();
+        for (int i = 0; i < group.getChildCount(); i++) {
+            children.add(group.getChildAt(i));
+        }
+        group.removeAllViews();
+        for (int i = children.size() - 1; i >= 0; i--) {
+            group.addView(children.get(i));
+        }
     }
 
     /** Flips the whole block horizontally, and flips every text leaf back so the words stay readable. */
