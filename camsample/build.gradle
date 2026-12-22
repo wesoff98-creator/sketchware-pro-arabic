@@ -1,0 +1,32 @@
+apply plugin: "com.android.application"
+
+android {
+    namespace = "com.sample.camera"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "com.sample.camera"
+        // Mirrors what Sketchware Pro writes into a generated project by default.
+        targetSdk = 37
+        minSdk = 26
+        versionCode = 1
+        versionName = "1.0"
+    }
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.debug
+        }
+    }
+    signingConfigs {
+        debug {
+            storeFile = file("../testkey.keystore")
+            storePassword = "testkey"
+            keyAlias = "testkey"
+            keyPassword = "testkey"
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
