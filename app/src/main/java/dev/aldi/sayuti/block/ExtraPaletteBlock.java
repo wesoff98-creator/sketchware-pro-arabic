@@ -573,42 +573,44 @@ public class ExtraPaletteBlock {
                 return;
 
             case 6:
-                logicEditor.a(" ", "setEnable");
-                logicEditor.a("b", "getEnable");
+                // Ordered for someone who has never programmed: show/hide and colour first,
+                // then look and feel, then the view-tree and geometry blocks nobody starts with.
                 logicEditor.a(" ", "setVisible");
                 logicEditor.a("b", "checkViewVisibility");
-                logicEditor.a(" ", "setElevation");
-                logicEditor.a(" ", "setRotate");
-                logicEditor.a("d", "getRotate");
+                logicEditor.a(" ", "setEnable");
+                logicEditor.a("b", "getEnable");
+                logicEditor.a(" ", "setBgColor");
+                logicEditor.a(" ", "setBgResource");
+                logicEditor.a(" ", "setBgDrawable");
                 logicEditor.a(" ", "setAlpha");
                 logicEditor.a("d", "getAlpha");
-                logicEditor.a(" ", "setTranslationX");
-                logicEditor.a("d", "getTranslationX");
-                logicEditor.a(" ", "setTranslationY");
-                logicEditor.a("d", "getTranslationY");
+                logicEditor.a(" ", "setRotate");
+                logicEditor.a("d", "getRotate");
                 logicEditor.a(" ", "setScaleX");
                 logicEditor.a("d", "getScaleX");
                 logicEditor.a(" ", "setScaleY");
                 logicEditor.a("d", "getScaleY");
-                logicEditor.a("d", "getLocationX");
-                logicEditor.a("d", "getLocationY");
-                logicEditor.a("d", "getHeight");
-                logicEditor.a("d", "getWidth");
-                logicEditor.a(" ", "requestFocus");
-                logicEditor.a(" ", "removeView");
-                logicEditor.a(" ", "removeViews");
-                logicEditor.a(" ", "addView");
-                logicEditor.a("", "v", "View", "viewGetChildAt");
-                logicEditor.a(" ", "addViews");
+                logicEditor.a(" ", "setElevation");
                 logicEditor.a(" ", "setGravity");
                 logicEditor.a(" ", "setColorFilterView");
-                logicEditor.a(" ", "setBgColor");
-                logicEditor.a(" ", "setBgResource");
-                logicEditor.a(" ", "setBgDrawable");
                 logicEditor.a(" ", "setStrokeView");
                 logicEditor.a(" ", "setCornerRadiusView");
                 logicEditor.a(" ", "setGradientBackground");
                 logicEditor.a(" ", "setRadiusAndStrokeView");
+                logicEditor.a(" ", "setTranslationX");
+                logicEditor.a("d", "getTranslationX");
+                logicEditor.a(" ", "setTranslationY");
+                logicEditor.a("d", "getTranslationY");
+                logicEditor.a("d", "getHeight");
+                logicEditor.a("d", "getWidth");
+                logicEditor.a("d", "getLocationX");
+                logicEditor.a("d", "getLocationY");
+                logicEditor.a(" ", "requestFocus");
+                logicEditor.a(" ", "addView");
+                logicEditor.a(" ", "addViews");
+                logicEditor.a(" ", "removeView");
+                logicEditor.a(" ", "removeViews");
+                logicEditor.a("", "v", "View", "viewGetChildAt");
             {
                 boolean editTextUsed = isWidgetUsed("EditText")
                         || extraBlocks.isCustomVarUsed("EditText");
@@ -1007,24 +1009,19 @@ public class ExtraPaletteBlock {
             return;
 
             case 7:
-                logicEditor.a("تيليجرام", getTitleBgColor());
-                logicEditor.a(" ", "telegramSendMessage");
-                logicEditor.a(" ", "telegramSendInlineButtons");
-                logicEditor.a(" ", "telegramSendPhoto");
-                logicEditor.a(" ", "telegramSendFile");
-                logicEditor.a(" ", "telegramGetLastMessage");
+                // Everyday feedback and navigation first; Telegram and the rest follow.
+                logicEditor.a(" ", "doToast");
+                logicEditor.a(" ", "setTitle");
+                logicEditor.a(" ", "hideKeyboard");
+                logicEditor.a(" ", "showKeyboard");
+                logicEditor.a(" ", "copyToClipboard");
+                logicEditor.a("f", "finishActivity");
+                logicEditor.a("f", "finishAffinity");
                 logicEditor.b(Helper.getResString(R.string.component_title_add_component), "componentAdd");
                 logicEditor.a(" ", "changeStatebarColour");
                 logicEditor.a(" ", "LightStatusBar");
-                logicEditor.a(" ", "showKeyboard");
-                logicEditor.a(" ", "hideKeyboard");
-                logicEditor.a(" ", "doToast");
-                logicEditor.a(" ", "copyToClipboard");
-                logicEditor.a(" ", "setTitle");
                 logicEditor.a("b", "intentHasExtra");
                 logicEditor.a("s", "intentGetString");
-                logicEditor.a("f", "finishActivity");
-                logicEditor.a("f", "finishAffinity");
                 if (extraBlocks.isComponentUsed(ComponentBean.COMPONENT_TYPE_INTENT)
                         || extraBlocks.isCustomVarUsed("Intent")) {
                     logicEditor.a("النقل بين الشاشات", getTitleBgColor());
@@ -1243,8 +1240,20 @@ public class ExtraPaletteBlock {
                     logicEditor.a(" ", "progressdialogSetStyle");
                     logicEditor.a(" ", "progressdialogShow");
                     logicEditor.a(" ", "progressdialogDismiss");
+                    logicEditor.a("تيليجرام", getTitleBgColor());
+                    logicEditor.a(" ", "telegramSendMessage");
+                    logicEditor.a(" ", "telegramSendInlineButtons");
+                    logicEditor.a(" ", "telegramSendPhoto");
+                    logicEditor.a(" ", "telegramSendFile");
+                    logicEditor.a(" ", "telegramGetLastMessage");
                     return;
                 }
+                logicEditor.a("تيليجرام", getTitleBgColor());
+                logicEditor.a(" ", "telegramSendMessage");
+                logicEditor.a(" ", "telegramSendInlineButtons");
+                logicEditor.a(" ", "telegramSendPhoto");
+                logicEditor.a(" ", "telegramSendFile");
+                logicEditor.a(" ", "telegramGetLastMessage");
                 return;
 
             case 9:
