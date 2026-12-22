@@ -26,19 +26,37 @@ dismiss_anr() {
   fi
 }
 
-# Taps the camera app's shutter. Falls back to the centre-bottom of a 1080x2400 screen.
-tap_shutter() {
+# After the shutter the camera app shows a review screen with a tick. Until that tick is
+# pressed the capture activity never returns a result to the app that asked for it.
+accept_capture() {
+  local name="$1"
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
-  adb pull /sdcard/u.xml /tmp/cam.xml >/dev/null 2>&1
-  cp /tmp/cam.xml "cams/${1}-camera-ui.xml"
-  for label in "Shutter" "Take photo" "Take picture" "Capture"; do
-    if C=$(python3 ci/tap.py /tmp/cam.xml "$label" "$label"); then
-      echo "shutter by label '$label' at $C" > "cams/${1}-shutter.txt"
+  adb pull /sdcard/u.xml /tmp/review.xml >/dev/null 2>&1
+  cp /tmp/review.xml "cams/${name}-review-ui.xml"
+  for label in "Done" "Save" "OK" "Accept"; do
+    if C=$(python3 ci/tap.py /tmp/review.xml "$label" "$label"); then
+      echo "accepted with '$label' at $C" > "cams/${name}-accept.txt"
       adb shell input tap $C
       return 0
     fi
   done
-  echo "shutter by fallback tap 540 2205" > "cams/${1}-shutter.txt"
+  echo "no review button found" > "cams/${name}-accept.txt"
+}
+
+# Taps the camera app's shutter. Falls back to the centre-bottom of a 1080x2400 screen.
+tap_shutter() {
+  local name="$1"
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+  adb pull /sdcard/u.xml /tmp/cam.xml >/dev/null 2>&1
+  cp /tmp/cam.xml "cams/${name}-camera-ui.xml"
+  for label in "Shutter" "Take photo" "Take picture" "Capture"; do
+    if C=$(python3 ci/tap.py /tmp/cam.xml "$label" "$label"); then
+      echo "shutter by label '$label' at $C" > "cams/${name}-shutter.txt"
+      adb shell input tap $C
+      return 0
+    fi
+  done
+  echo "shutter by fallback tap 540 2205" > "cams/${name}-shutter.txt"
   adb shell input tap 540 2205
 }
 
@@ -55,7 +73,10 @@ grant_and_run() {
   adb exec-out screencap -p > "cams/${label}-1-launch.png"
   # the app launches the capture activity by itself; press its shutter
   tap_shutter "$label"
-  sleep 12
+  sleep 6
+  dismiss_anr
+  accept_capture "$label"
+  sleep 8
   dismiss_anr
   adb shell dumpsys window | grep mCurrentFocus > "cams/${label}-1c-focus.txt"
   adb exec-out screencap -p > "cams/${label}-1b-after-shutter.png"
@@ -78,7 +99,10 @@ grant_and_run() {
   sleep 2
   dismiss_anr
   tap_shutter "${label}-3"
-  sleep 12
+  sleep 6
+  dismiss_anr
+  accept_capture "${label}-3"
+  sleep 8
   dismiss_anr
   adb exec-out screencap -p > "cams/${label}-3-camera.png"
   adb shell dumpsys window | grep -E 'mCurrentFocus' > "cams/${label}-3-focus.txt"
