@@ -139,8 +139,20 @@ public class PaletteBlock extends LinearLayout {
         caption.setTextColor(getColor(context, R.attr.colorOnSurfaceVariant));
         caption.setGravity(Gravity.START);
         caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-        caption.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), (int) (f * 6.0F));
+        caption.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), 0);
         binding.blockBuilder.addView(caption);
+
+        String example = BlockHelpAr.exampleFor(context, opCode);
+        if (example != null) {
+            TextView exampleView = new TextView(context);
+            exampleView.setText(example);
+            exampleView.setTextSize(9.0F);
+            exampleView.setTextColor(getColor(context, R.attr.colorPrimary));
+            exampleView.setGravity(Gravity.START);
+            exampleView.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            exampleView.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), (int) (f * 6.0F));
+            binding.blockBuilder.addView(exampleView);
+        }
     }
 
     private String generateContentDescription(String name) {

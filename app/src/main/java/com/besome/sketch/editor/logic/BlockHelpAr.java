@@ -19,7 +19,9 @@ import java.util.HashMap;
 public final class BlockHelpAr {
 
     private static final String ASSET = "block_help_ar.json";
+    private static final String EXAMPLES_ASSET = "block_examples_ar.json";
     private static HashMap<String, String> cache;
+    private static HashMap<String, String> exampleCache;
 
     private BlockHelpAr() {
     }
@@ -33,13 +35,32 @@ public final class BlockHelpAr {
         return help == null || help.isEmpty() ? null : help;
     }
 
+    /**
+     * A short, ready-to-follow example of the block in use, or null when none is written yet.
+     */
+    public static String exampleFor(Context context, String opCode) {
+        if (opCode == null || opCode.isEmpty()) {
+            return null;
+        }
+        if (exampleCache == null) {
+            exampleCache = load(context, EXAMPLES_ASSET);
+        }
+        String example = exampleCache.get(opCode);
+        return example == null || example.isEmpty() ? null : example;
+    }
+
     private static HashMap<String, String> table(Context context) {
         if (cache != null) {
             return cache;
         }
+        cache = load(context, ASSET);
+        return cache;
+    }
+
+    private static HashMap<String, String> load(Context context, String assetName) {
         HashMap<String, String> loaded = new HashMap<>();
         AssetManager assets = context.getApplicationContext().getAssets();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(assets.open(ASSET), "UTF-8"))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(assets.open(assetName), "UTF-8"))) {
             StringBuilder builder = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {
@@ -53,7 +74,6 @@ public final class BlockHelpAr {
         } catch (Exception ignored) {
             // A missing or broken asset just means no captions; the palette still works.
         }
-        cache = loaded;
         return loaded;
     }
 }
