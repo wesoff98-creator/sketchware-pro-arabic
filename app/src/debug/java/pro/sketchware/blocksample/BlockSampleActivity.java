@@ -1,8 +1,7 @@
-package com.sample.block;
+package pro.sketchware.blocksample;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,13 +13,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import a.a.a.Rs;
 
 /**
- * Shows one block view with an Arabic spec twice: once inside a container laid out left to right,
- * once inside a container laid out right to left. The editor canvas inherits the app's direction,
- * which is right to left in Arabic, so the second one is how a placed block really renders.
+ * Debug-only screen that shows one block view with an Arabic spec twice: once inside a container
+ * laid out left to right, once inside one laid out right to left. The editor canvas inherits the
+ * app's direction, which is right to left in Arabic, so the second one is how a placed block
+ * really renders. Never part of a release build.
  */
-public class MainActivity extends AppCompatActivity {
+public class BlockSampleActivity extends AppCompatActivity {
 
-    private static final String TAG = "BlockSample";
     private static final String SPEC =
             "الأمن: احسب SHA-256 للملف %s وخزّنه في المتغير %m.varStr";
 
@@ -33,10 +32,10 @@ public class MainActivity extends AppCompatActivity {
         root.setPadding(24, 72, 24, 24);
 
         root.addView(label("داخل حاوية LTR (زي شريط البلوكات):"));
-        root.addView(blockIn(View.LAYOUT_DIRECTION_LTR, "ltr"));
+        root.addView(blockIn(View.LAYOUT_DIRECTION_LTR));
 
         root.addView(label("داخل حاوية RTL (زي شاشة التحرير في تطبيق عربي):"));
-        root.addView(blockIn(View.LAYOUT_DIRECTION_RTL, "rtl"));
+        root.addView(blockIn(View.LAYOUT_DIRECTION_RTL));
 
         setContentView(root);
     }
@@ -51,17 +50,15 @@ public class MainActivity extends AppCompatActivity {
         return view;
     }
 
-    private ViewGroup blockIn(int direction, String tag) {
+    private ViewGroup blockIn(int direction) {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setLayoutDirection(direction);
         container.setPadding(8, 8, 8, 8);
 
         Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
-        block.setTag(tag);
         container.addView(block, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        Log.i(TAG, "built block in " + tag + " container");
         return container;
     }
 }
