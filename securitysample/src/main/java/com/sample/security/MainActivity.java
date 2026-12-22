@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
         // securityAesEncrypt
         try {
           byte[] _key = java.util.Base64.getDecoder().decode(_key);
-          javax.crypto.SecretKeySpec _ks = new javax.crypto.SecretKeySpec(_key, "AES");
+          javax.crypto.spec.SecretKeySpec _ks = new javax.crypto.spec.SecretKeySpec(_key, "AES");
           javax.crypto.Cipher _c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
           byte[] _iv = new byte[12];
           new java.security.SecureRandom().nextBytes(_iv);
@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
           byte[] _all = java.util.Base64.getDecoder().decode(_enc);
           byte[] _iv = java.util.Arrays.copyOfRange(_all, 0, 12);
           byte[] _ct = java.util.Arrays.copyOfRange(_all, 12, _all.length);
-          javax.crypto.SecretKeySpec _ks = new javax.crypto.SecretKeySpec(_key, "AES");
+          javax.crypto.spec.SecretKeySpec _ks = new javax.crypto.spec.SecretKeySpec(_key, "AES");
           javax.crypto.Cipher _c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
           _c.init(javax.crypto.Cipher.DECRYPT_MODE, _ks, new javax.crypto.spec.GCMParameterSpec(128, _iv));
           _dec = new String(_c.doFinal(_ct), "UTF-8");
@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
           new java.security.SecureRandom().nextBytes(_raw);
           java.security.KeyStore _ks = java.security.KeyStore.getInstance("AndroidKeyStore");
           _ks.load(null);
-          javax.crypto.SecretKeySpec _spec = new javax.crypto.SecretKeySpec(_raw, "AES");
+          javax.crypto.spec.SecretKeySpec _spec = new javax.crypto.spec.SecretKeySpec(_raw, "AES");
           _ks.setEntry("app_key", new java.security.KeyStore.SecretKeyEntry(_spec), null);
           _key = java.util.Base64.getEncoder().encodeToString(_raw);
         } catch (Exception _e) { }
