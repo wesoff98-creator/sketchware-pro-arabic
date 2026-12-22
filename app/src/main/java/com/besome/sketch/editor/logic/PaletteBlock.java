@@ -45,6 +45,10 @@ public class PaletteBlock extends LinearLayout {
         binding.scrollHorizontal.setClipToPadding(true);
         binding.scroll.setClipChildren(true);
         binding.scroll.setClipToPadding(true);
+        // The palette container stays LTR so its two columns keep their geometry, but the block
+        // list itself must read right-to-left: every word of a block spec is its own view, so an
+        // LTR list puts the words of an Arabic spec in reverse order.
+        binding.blockBuilder.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     }
 
     public Ts a(String var1, String var2, String var3) {
@@ -107,7 +111,7 @@ public class PaletteBlock extends LinearLayout {
         textView.setText(title);
         textView.setTextColor(getColor(context, isDarkThemeEnabled(context) ? R.attr.colorOnSurface : R.attr.colorOnSurfaceInverse));
         textView.setTextSize(10.0F);
-        textView.setGravity(Gravity.CENTER | Gravity.LEFT);
+        textView.setGravity(Gravity.CENTER | Gravity.START);
         textView.setPadding((int) (f * 12.0F), 0, (int) (f * 12.0F), 0);
         cardView.addView(textView);
 
