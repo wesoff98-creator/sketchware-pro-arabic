@@ -35,13 +35,21 @@ on:
         description: 'Screenshot an Arabic block inside LTR and RTL containers on API 35'
         type: boolean
         default: false
+      app_id:
+        description: 'Optional applicationId override for the release APK'
+        type: string
+        default: ''
+      app_label:
+        description: 'Optional manifest label override for the release APK'
+        type: string
+        default: ''
   push:
     branches: [main]
 
 jobs:
   build:
     name: Build release APK
-    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette }}
+    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette || inputs.app_id != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -50,9 +58,15 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Build
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          APP_LABEL: ${{ inputs.app_label }}
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease
+          ARGS=""
+          if [ -n "$APP_ID" ]; then ARGS="$ARGS -PappId=$APP_ID"; fi
+          if [ -n "$APP_LABEL" ]; then ARGS="$ARGS -PappLabel=$APP_LABEL"; fi
+          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease $ARGS
       - name: Check the Arabic error explanations
         run: |
           mkdir -p /tmp/ce

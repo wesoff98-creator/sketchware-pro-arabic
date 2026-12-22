@@ -15,13 +15,16 @@ android {
     }.standardOutput.asText.get().trim()
 
     defaultConfig {
-        applicationId = "pro.sketchware"
+        applicationId = (project.findProperty("appId") ?: "pro.sketchware")
         namespace = "pro.sketchware"
         //noinspection ExpiredTargetSdkVersion since we don't target getting Sketchware Pro on Google Play.
         targetSdk = 28
         minSdk = 26
         versionCode = 150
         versionName = "v7.1.0"
+
+        // Optional label override for a parallel install under a different applicationId.
+        manifestPlaceholders = [appLabel: (project.findProperty("appLabel") ?: "@string/app_name")]
 
         buildConfigField("String", "GIT_HASH", "\"${gitCommitHash}\"")
 
