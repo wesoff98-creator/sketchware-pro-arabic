@@ -13,7 +13,7 @@
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab_toggle_palette" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/action_button_margin" android:src="@drawable/block_flled_white" tools:ignore="ContentDescription"/>
 
-        <LinearLayout android:id="@+id/area_palette" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="16dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/area_palette" android:layout_width="340dp" android:layout_height="wrap_content" android:elevation="16dp" android:orientation="horizontal">
 
             <com.besome.sketch.editor.logic.PaletteBlock android:id="@+id/palette_block" android:layout_width="match_parent" android:layout_height="match_parent"/>
         </LinearLayout>
