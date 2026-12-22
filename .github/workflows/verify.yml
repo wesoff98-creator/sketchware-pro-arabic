@@ -333,11 +333,11 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease
+          ./gradlew :app:assembleDebug --stacktrace
       - name: Collect APK
         run: |
           mkdir -p apk
-          cp app/build/outputs/apk/release/*.apk apk/ || true
+          cp app/build/outputs/apk/debug/*.apk apk/ || true
       - name: Build the template files
         run: |
           pip install cryptography
