@@ -36,4 +36,5 @@ dependencies {
     // editor canvas does, so the rendering it shows is the real one.
     implementation files("../app/libs/a.a.a-important-classes.jar")
     implementation files("../app/libs/a.a.a-notimportant-classes.jar")
+    implementation files("../app/libs/com.besome.sketch-classes.jar")
 }
