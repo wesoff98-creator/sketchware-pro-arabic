@@ -4,6 +4,9 @@
 set -x
 mkdir -p blocks
 adb install -r blocksample-apk/app-debug.apk
+# The app's language is applied on its own first run, which this debug activity bypasses, so pin the
+# per-app locale to Arabic here. Without it the block words come out in the English fallback strings.
+adb shell cmd locale set-app-locales pro.sketchware --locales ar || true
 adb shell am force-stop pro.sketchware
 adb logcat -c || true
 adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BlockSampleActivity

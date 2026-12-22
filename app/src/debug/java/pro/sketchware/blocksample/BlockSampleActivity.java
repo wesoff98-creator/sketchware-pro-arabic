@@ -19,6 +19,7 @@ import a.a.a.ArabicSpecOrder;
 import a.a.a.Rs;
 import a.a.a.xB;
 import mod.hilal.saif.blocks.BlocksHandler;
+import pro.sketchware.utility.LanguageManager;
 
 /**
  * Debug-only screen for the Arabic word-order pilot. Each pilot block is rendered twice, once with
@@ -42,6 +43,9 @@ public class BlockSampleActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // The block words come from the Arabic string resources; this screen is launched directly,
+        // so make sure the app language is applied instead of falling back to the system one.
+        LanguageManager.applyLanguage(this);
 
         // Build every "before" block with the pilot switched off, then every "after" block with it
         // on. The spec cache has to be dropped between the two passes, otherwise the first pass
