@@ -20,6 +20,12 @@ fi
 adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BlockSampleActivity
 sleep 6
 adb exec-out screencap -p > blocks/01-block-rtl-vs-ltr.png
+# The pilot screen lists every pilot block twice (before and after), so scroll to see the rest.
+adb shell input swipe 540 1900 540 500 400 || true
+sleep 2
+adb shell input swipe 540 1900 540 500 400 || true
+sleep 2
+adb exec-out screencap -p > blocks/01b-block-pilot-lower.png
 adb shell uiautomator dump /sdcard/b.xml >/dev/null 2>&1 || true
 adb pull /sdcard/b.xml blocks/01-block.xml >/dev/null 2>&1 || true
 adb logcat -d -v threadtime > blocks/01-logcat-full.txt || true

@@ -99,7 +99,7 @@ object xB {
             "onMarkerClicked",
             "onLocationChanged" -> {
                 val eventSpec = specs[eventName] ?: ""
-                "${getString(context, R.string.root_spec_common_when)} $viewId $eventSpec"
+                ArabicSpecOrder.display(eventName, "${getString(context, R.string.root_spec_common_when)} $viewId $eventSpec")
             }
 
             else -> {
@@ -156,11 +156,17 @@ object xB {
     }
 
     private fun registerBlockSpec(context: Context, opCode: String) {
-        specs[opCode] = buildBlockSpec(context, "block_" + lq.d(opCode), lq.a(opCode))
+        specs[opCode] = ArabicSpecOrder.display(opCode, buildBlockSpec(context, "block_" + lq.d(opCode), lq.a(opCode)))
     }
 
     private fun registerEventSpec(context: Context, eventName: String) {
-        specs[eventName] = buildBlockSpec(context, "root_spec_" + lq.c(eventName), lq.b(eventName))
+        specs[eventName] = ArabicSpecOrder.display(eventName, buildBlockSpec(context, "root_spec_" + lq.c(eventName), lq.b(eventName)))
+    }
+
+    /** Drops the cached specs so the next lookup rebuilds them (debug sample uses this). */
+    @JvmStatic
+    fun clearSpecCache() {
+        specs.clear()
     }
 
     private fun initializeSpecs(context: Context) {
