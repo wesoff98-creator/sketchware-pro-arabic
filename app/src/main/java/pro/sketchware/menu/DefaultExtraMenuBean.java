@@ -35,24 +35,24 @@ public class DefaultExtraMenuBean {
 
     public static String getName(String menuName) {
         return switch (menuName) {
-            case "image" -> "Custom Image";
-            case "til_box_mode" -> "Box Mode";
-            case "fabsize" -> "Fab Size";
-            case "fabvisible" -> "Fab Visible";
-            case "menuaction" -> "Menu Action";
-            case "porterduff" -> "Porterduff Mode";
-            case "transcriptmode" -> "Transcript Mode";
-            case "listscrollparam", "recyclerscrollparam", "pagerscrollparam" -> "Scroll Param";
-            case "gridstretchmode" -> "Stretch Mode";
-            case "gravity_v" -> "Gravity Vertical";
-            case "gravity_h" -> "Gravity Horizontal";
-            case "gravity_t" -> "Gravity Toast";
-            case "patternviewmode" -> "Pattern Mode";
-            case "styleprogress" -> "Progress Style";
-            case "cv_theme" -> "Theme";
-            case "cv_language" -> "Language";
-            case "import" -> "Import";
-            case "permissions" -> "Permissions";
+            case "image" -> "صورة مخصصة";
+            case "til_box_mode" -> "شكل الصندوق";
+            case "fabsize" -> "حجم الزر العائم";
+            case "fabvisible" -> "ظهور الزر العائم";
+            case "menuaction" -> "مكان عنصر القائمة";
+            case "porterduff" -> "طريقة دمج اللون";
+            case "transcriptmode" -> "وضع المتابعة";
+            case "listscrollparam", "recyclerscrollparam", "pagerscrollparam" -> "نوع التمرير";
+            case "gridstretchmode" -> "طريقة التمدد";
+            case "gravity_v" -> "المحاذاة الرأسية";
+            case "gravity_h" -> "المحاذاة الأفقية";
+            case "gravity_t" -> "محاذاة الرسالة";
+            case "patternviewmode" -> "وضع النمط";
+            case "styleprogress" -> "شكل التقدم";
+            case "cv_theme" -> "الثيم";
+            case "cv_language" -> "اللغة";
+            case "import" -> "استيراد";
+            case "permissions" -> "الأذونات";
             default -> menuName;
         };
     }
