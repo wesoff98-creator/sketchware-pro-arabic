@@ -1282,7 +1282,12 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public Rs b(BlockBean blockBean) {
-        return new Rs(this, Integer.parseInt(blockBean.id), blockBean.spec, blockBean.type, blockBean.typeName, blockBean.opCode);
+        Rs block = new Rs(this, Integer.parseInt(blockBean.id), blockBean.spec, blockBean.type, blockBean.typeName, blockBean.opCode);
+        // A block view lays the words of its spec out from the left edge. Inside the Arabic,
+        // right-to-left canvas it inherits RTL and collapses to its first word, so the block is
+        // pinned to LTR and renders complete. Word order is a separate, known issue.
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        return block;
     }
 
     private RadioButton getFontRadioButton(String fontName) {

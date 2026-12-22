@@ -32,10 +32,13 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.setPadding(24, 72, 24, 24);
 
         root.addView(label("داخل حاوية LTR (زي شريط البلوكات):"));
-        root.addView(blockIn(View.LAYOUT_DIRECTION_LTR));
+        root.addView(blockIn(View.LAYOUT_DIRECTION_LTR, false));
 
-        root.addView(label("داخل حاوية RTL (زي شاشة التحرير في تطبيق عربي):"));
-        root.addView(blockIn(View.LAYOUT_DIRECTION_RTL));
+        root.addView(label("داخل حاوية RTL بدون تثبيت الاتجاه (الوضع القديم):"));
+        root.addView(blockIn(View.LAYOUT_DIRECTION_RTL, false));
+
+        root.addView(label("داخل حاوية RTL مع تثبيت اتجاه البلوك (شاشة التحرير بعد الإصلاح):"));
+        root.addView(blockIn(View.LAYOUT_DIRECTION_RTL, true));
 
         setContentView(root);
     }
@@ -50,13 +53,16 @@ public class BlockSampleActivity extends AppCompatActivity {
         return view;
     }
 
-    private ViewGroup blockIn(int direction) {
+    private ViewGroup blockIn(int direction, boolean pinBlockLtr) {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setLayoutDirection(direction);
         container.setPadding(8, 8, 8, 8);
 
         Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
+        if (pinBlockLtr) {
+            block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        }
         container.addView(block, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return container;
