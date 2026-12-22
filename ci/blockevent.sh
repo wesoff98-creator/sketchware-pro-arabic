@@ -11,10 +11,10 @@ adb shell "mkdir -p /sdcard/.sketchware/resources/images/700 /sdcard/.sketchware
 UI="python3 ci/ui.py"
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "ev/$1.png"; $UI dump "ev/$1.xml" > "ev/$1.txt" 2>&1 || true; }
 adb shell am force-stop pro.sketchware || true
-# The logic editor takes sc_id, the widget id and the event name.
-adb shell am start -W -n pro.sketchware/com.besome.sketch.editor.LogicEditorActivity \
-  --es sc_id 700 --es id textview1 --es event onCreate --es event_text "عند إنشاء الشاشة" || true
-sleep 8
+# The editor activity is not exported, so a debug launcher inside the app opens it.
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.EventEditorLauncherActivity \
+  --es sc_id 700 --es id textview1 --es event onCreate --es event_text "onCreate" || true
+sleep 10
 shot 01-event-editor
 # The palette opens from the puzzle button; a tap on a palette block adds it to the canvas.
 $UI tap 'الواجهة' >/dev/null 2>&1 || true

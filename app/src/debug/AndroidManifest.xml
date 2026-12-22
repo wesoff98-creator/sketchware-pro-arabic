@@ -14,5 +14,9 @@
             android:name=".blocksample.CompileLogSampleActivity"
             android:exported="true"
             android:label="CompileLogSample" />
+        <activity
+            android:name=".blocksample.EventEditorLauncherActivity"
+            android:exported="true"
+            android:label="EventEditorLauncher" />
     </application>
 </manifest>
