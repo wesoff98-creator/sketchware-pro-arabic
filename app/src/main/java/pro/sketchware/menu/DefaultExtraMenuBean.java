@@ -76,7 +76,6 @@ public class DefaultExtraMenuBean {
             case "inputOnly" -> "الكود";
             case "type" -> "النوع";
             case "map" -> "الخريطة";
-            case "Box Mode" -> "شكل الصندوق";
             default -> menuName;
         };
     }
@@ -155,6 +154,7 @@ public class DefaultExtraMenuBean {
                     }
                 }
             }
+            case "til_box_mode" -> {
                 title = "Select box mode";
                 menus.addAll(Arrays.asList(uq.TIL_BOX_MODE));
             }
