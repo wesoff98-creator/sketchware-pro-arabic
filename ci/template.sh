@@ -30,5 +30,15 @@ shot 03-project-opened
 $UI tap 'الواجهة' || $UI tap 'Design' || true
 sleep 5
 shot 04-design
+# Add one widget through the designer and save, so the app writes its own design file.
+$UI tap 'TextView' >/dev/null 2>&1 || true
+sleep 3
+shot 05-widget-added
+$UI tap 'حفظ المشروع' >/dev/null 2>&1 || true
+sleep 4
+shot 06-saved
+adb pull /sdcard/.sketchware/data/700/view tmpl/live-view.bin 2>/dev/null || true
+adb pull /sdcard/.sketchware/data/700/logic tmpl/live-logic.bin 2>/dev/null || true
+adb pull /sdcard/.sketchware/bak/700/view tmpl/bak-view.bin 2>/dev/null || true
 adb logcat -d -v threadtime > tmpl/logcat.txt || true
 exit 0
