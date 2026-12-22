@@ -45,14 +45,15 @@ def component(cid, ctype, index, text, text_size, width, height, gravity=0):
     }
 
 SCREEN = "main"
+# Sketchware names its widgets by type and number: textview1, edittext1, button1.
 components = [
-    component("tvResult", 4, 0, "0", 28, -1, -2),
-    component("etFirst", 5, 1, "", 18, -1, -2),
-    component("etSecond", 5, 2, "", 18, -1, -2),
-    component("btnAdd", 3, 3, "+", 18, -1, -2),
-    component("btnSub", 3, 4, "-", 18, -1, -2),
-    component("btnMul", 3, 5, "×", 18, -1, -2),
-    component("btnDiv", 3, 6, "÷", 18, -1, -2),
+    component("textview1", 4, 0, "0", 28, -1, -2),
+    component("edittext1", 5, 1, "", 18, -1, -2),
+    component("edittext2", 5, 2, "", 18, -1, -2),
+    component("button1", 3, 3, "+", 18, -1, -2),
+    component("button2", 3, 4, "-", 18, -1, -2),
+    component("button3", 3, 5, "×", 18, -1, -2),
+    component("button4", 3, 6, "÷", 18, -1, -2),
 ]
 
 view = ""
