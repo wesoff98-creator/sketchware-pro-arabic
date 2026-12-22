@@ -58,7 +58,9 @@ components = [
 
 view = ""
 for c in components:
-    view += "@%s.xml_%s\n%s\n" % (SCREEN, c["id"], json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+    # The key is the screen name, then ".xml", then the component id: for the default
+    # floating button the id is "_fab", which is why the file reads "@main.xml_fab".
+    view += "@%s.xml%s\n%s\n" % (SCREEN, c["id"], json.dumps(c, ensure_ascii=False, separators=(",", ":")))
 
 project = {
     "custom_icon": False,
