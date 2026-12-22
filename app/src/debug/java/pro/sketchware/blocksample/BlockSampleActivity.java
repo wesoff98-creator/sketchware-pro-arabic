@@ -11,10 +11,14 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 import a.a.a.ArabicSpecOrder;
 import a.a.a.Rs;
 import a.a.a.xB;
-import mod.hey.studios.editor.manage.block.v2.BlockLoader;
+import mod.hilal.saif.blocks.BlocksHandler;
 
 /**
  * Debug-only screen for the Arabic word-order pilot. Each pilot block is rendered twice, once with
@@ -45,15 +49,17 @@ public class BlockSampleActivity extends AppCompatActivity {
         View[] before = new View[PILOT.length];
         ArabicSpecOrder.enabled = false;
         xB.clearSpecCache();
+        Map<String, String> beforeSpecs = appBlockSpecs();
         for (int i = 0; i < PILOT.length; i++) {
-            before[i] = block(PILOT[i][0], PILOT[i][1]);
+            before[i] = block(PILOT[i][0], PILOT[i][1], beforeSpecs);
         }
 
         View[] after = new View[PILOT.length];
         ArabicSpecOrder.enabled = true;
         xB.clearSpecCache();
+        Map<String, String> afterSpecs = appBlockSpecs();
         for (int i = 0; i < PILOT.length; i++) {
-            after[i] = block(PILOT[i][0], PILOT[i][1]);
+            after[i] = block(PILOT[i][0], PILOT[i][1], afterSpecs);
         }
 
         LinearLayout root = new LinearLayout(this);
@@ -76,13 +82,14 @@ public class BlockSampleActivity extends AppCompatActivity {
     }
 
     /** A block view exactly as the editor builds it: inside a container laid out left to right. */
-    private ViewGroup block(String opCode, String type) {
+    private ViewGroup block(String opCode, String type, Map<String, String> appSpecs) {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         container.setGravity(Gravity.START);
         container.setPadding(4, 4, 4, 4);
-        Rs block = new Rs(this, -1, specOf(opCode), type, "", opCode);
+        String spec = appSpecs.containsKey(opCode) ? appSpecs.get(opCode) : "";
+        Rs block = new Rs(this, -1, spec, type, "", opCode);
         block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         container.addView(block, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -90,16 +97,25 @@ public class BlockSampleActivity extends AppCompatActivity {
     }
 
     /**
-     * Built-in blocks take their text from xB, so an empty spec is enough for them; blocks added
-     * from the app's own list (the security and Telegram sets) render the spec stored with them.
+     * The specs of the app's own block sets (the security and Telegram blocks), rebuilt from their
+     * registration code on every pass. BlockLoader caches them in a static list, which would hide
+     * the difference between the two passes, so the sample reads the registration directly.
      */
-    private String specOf(String opCode) {
+    private Map<String, String> appBlockSpecs() {
+        Map<String, String> specs = new HashMap<>();
         try {
-            String spec = BlockLoader.getBlockInfo(opCode).getSpec();
-            return spec == null ? "" : spec;
-        } catch (Throwable t) {
-            return "";
+            ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+            BlocksHandler.builtInBlocks(list);
+            for (HashMap<String, Object> map : list) {
+                Object name = map.get("name");
+                Object spec = map.get("spec");
+                if (name instanceof String && spec instanceof String) {
+                    specs.put((String) name, (String) spec);
+                }
+            }
+        } catch (Throwable ignored) {
         }
+        return specs;
     }
 
     private TextView caption(String text) {
