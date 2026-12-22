@@ -40,5 +40,9 @@ shot 06-saved
 adb pull /sdcard/.sketchware/data/700/view tmpl/live-view.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/live-logic.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/bak/700/view tmpl/bak-view.bin 2>/dev/null || true
+# Log what the app itself reads from the design file, from inside the app.
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.ProjectFormatDumpActivity >/dev/null 2>&1 || true
+sleep 5
 adb logcat -d -v threadtime > tmpl/logcat.txt || true
+grep -i 'PROBE\|ProjectFormatDump' tmpl/logcat.txt > tmpl/probe.txt || true
 exit 0

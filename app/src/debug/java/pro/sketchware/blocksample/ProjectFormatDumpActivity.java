@@ -47,6 +47,7 @@ public class ProjectFormatDumpActivity extends AppCompatActivity {
         }
 
         dump(new File(listDir, scId + "/project"), new File(outDir, "project.txt"));
+        probe(scId);
         dump(new File(data, "data/" + scId + "/view/main.xml"), new File(outDir, "view-main.txt"));
         dump(new File(data, "data/" + scId + "/logic/main"), new File(outDir, "logic-main.txt"));
         dump(new File(data, "bak/" + scId + "/view"), new File(outDir, "bak-view.txt"));
@@ -62,6 +63,18 @@ public class ProjectFormatDumpActivity extends AppCompatActivity {
         }
         Log.i(TAG, "tree:\n" + tree);
         finish();
+    }
+
+    private void probe(String scId) {
+        File view = new File(Environment.getExternalStorageDirectory(), ".sketchware/data/" + scId + "/view");
+        try {
+            byte[] raw = new oB().h(view.getAbsolutePath());
+            byte[] plain = raw == null ? null : new oB().b(raw);
+            String text = plain == null ? "<null>" : new String(plain, StandardCharsets.UTF_8);
+            Log.i(TAG, "PROBE view bytes=" + (raw == null ? -1 : raw.length) + " text=" + text.substring(0, Math.min(200, text.length())));
+        } catch (Throwable t) {
+            Log.e(TAG, "PROBE failed", t);
+        }
     }
 
     private void collect(File dir, StringBuilder out, String prefix) {
