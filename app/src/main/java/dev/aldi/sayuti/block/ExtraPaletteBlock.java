@@ -440,6 +440,9 @@ public class ExtraPaletteBlock {
                 list();
                 BlocksHandler.primaryBlocksC(logicEditor);
                 BlocksHandler.primaryBlocksD(logicEditor);
+                logicEditor.b(Helper.getResString(R.string.common_word_create), "blockAdd");
+                logicEditor.b(Helper.getResString(R.string.logic_button_import_more_block), "blockImport");
+                moreBlocks();
                 logicEditor.a(Helper.getResString(R.string.palette_category_math), getTitleBgColor());
                 logicEditor.a(" ", "mathGetDip");
                 logicEditor.a(" ", "mathGetDisplayWidth");
