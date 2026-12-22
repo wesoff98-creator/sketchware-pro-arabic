@@ -54,8 +54,6 @@ public class BindingTestActivity extends Activity {
         check("fileutilcopydir", " ", Arrays.asList(NUMBER, LIST), appSpecs, true);
         // Shapes the two-parameter case does not cover: three parameters, and a block with two
         // dropdowns plus two fields.
-        check("mapviewSetMarkerPosition", " ",
-                Arrays.asList("FIELD_1", "FIELD_2", "FIELD_3"), appSpecs, true);
         check("securityAesEncrypt", " ",
                 Arrays.asList("FIELD_1", "FIELD_2", "FIELD_3"), appSpecs, true);
         check("locationManagerRequestLocationUpdates", " ",

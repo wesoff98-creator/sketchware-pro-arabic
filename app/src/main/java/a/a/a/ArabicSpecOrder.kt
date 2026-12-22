@@ -68,7 +68,7 @@ object ArabicSpecOrder {
 
     @JvmStatic
     fun display(key: String, spec: String): String =
-        if (enabled && PILOT.contains(key)) reversed(spec) else spec
+        if (transforms(key)) reversed(spec) else spec
 
     /** Reverses the order of the whitespace-separated tokens, one line at a time. */
     @JvmStatic
