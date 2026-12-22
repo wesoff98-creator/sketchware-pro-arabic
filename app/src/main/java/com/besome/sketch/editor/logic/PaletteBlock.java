@@ -40,6 +40,11 @@ public class PaletteBlock extends LinearLayout {
         this.context = context;
         binding = PaletteBlockBinding.inflate(LayoutInflater.from(context), this, true);
         f = wB.a(context, 1.0F);
+        // Wide blocks used to spill over the category column instead of scrolling inside their own area.
+        binding.scrollHorizontal.setClipChildren(true);
+        binding.scrollHorizontal.setClipToPadding(true);
+        binding.scroll.setClipChildren(true);
+        binding.scroll.setClipToPadding(true);
     }
 
     public Ts a(String var1, String var2, String var3) {
