@@ -34,6 +34,7 @@ object ArabicSpecOrder {
         "dialogCancelButton",
         "bluetoothConnectGetRandomUuid",
         "securitySha256Text",
+        "fileutilcopydir",
         "initializeLogic"
     )
 

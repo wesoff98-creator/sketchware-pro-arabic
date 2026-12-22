@@ -49,6 +49,9 @@ public class BindingTestActivity extends Activity {
         check("addListInt", " ", Arrays.asList(NUMBER, LIST), appSpecs, true);
         check("addListInt", " ", Arrays.asList(NUMBER, LIST), appSpecs, false);
         check("securitySha256Text", " ", Arrays.asList(NUMBER, LIST), appSpecs, true);
+        // The SHA-256 template carries its own %02x, so the generated line is shown from a block
+        // whose template is a plain two-argument call.
+        check("fileutilcopydir", " ", Arrays.asList(NUMBER, LIST), appSpecs, true);
 
         Log.i(TAG, failed ? "RESULT FAIL" : "RESULT PASS");
         finish();
@@ -86,6 +89,14 @@ public class BindingTestActivity extends Activity {
                 + " expected=" + logical
                 + " -> " + (pass ? "PASS" : "FAIL"));
 
+        if (subclass && pass && "fileutilcopydir".equals(opCode)) {
+            try {
+                ExtraBlockInfo info = BlockLoader.getBlockInfo(opCode);
+                Log.i(TAG, "generated: " + String.format(info.getCode(), bean.parameters.toArray(new Object[0])).trim());
+            } catch (Throwable t) {
+                Log.i(TAG, "generated: could not format code: " + t);
+            }
+        }
         if (subclass && pass && "securitySha256Text".equals(opCode)) {
             try {
                 ExtraBlockInfo info = BlockLoader.getBlockInfo(opCode);
