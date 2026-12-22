@@ -23,7 +23,7 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease --stacktrace
+          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease
       - name: Collect APK
         run: |
           mkdir -p out
