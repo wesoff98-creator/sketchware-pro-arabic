@@ -107,3 +107,11 @@ shot 11-block-helper
 adb shell input keyevent KEYCODE_BACK || true
 sleep 2
 shot 12-after-helper
+
+# 8. Capture the created project's files so the on-disk format of a project is known
+#    (needed for ready-made templates).
+SC=$(adb shell ls -t /sdcard/.sketchware/data 2>/dev/null | head -1 | tr -d '\r')
+echo "project id: $SC" > shots/project-id.txt
+adb shell "ls -R /sdcard/.sketchware/data/$SC" > shots/project-tree.txt 2>&1 || true
+adb shell "tar -czf /sdcard/project.tgz -C /sdcard/.sketchware/data $SC" 2>/dev/null || true
+adb pull /sdcard/project.tgz shots/project.tgz 2>/dev/null || true
