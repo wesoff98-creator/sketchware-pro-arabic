@@ -58,15 +58,19 @@ sleep 3
 shot 07-palette
 
 # 6. Screenshot each category
-CATS=('الواجهة' 'الصلاحيات' 'التخزين' 'الشبكة' 'الربط بخدمات' 'المنطق' 'الوسائط' 'الجهاز' 'الوقت')
+CATS=('الواجهة' 'الصلاحيات' 'التخزين' 'الشبكة' 'الربط بخدمات' 'المنطق' 'الوسائط' 'الجهاز' 'الوقت' 'الأمن')
 i=0
 for cat in "${CATS[@]}"; do
   i=$((i + 1))
   if ! $UI tap "$cat"; then
-    # category row may be below the fold: nudge the palette and retry once
-    adb shell input swipe 200 700 200 400 300 || true
+    # The category column scrolls; the later categories sit below the fold.
+    adb shell input swipe 80 2150 80 1750 300 || true
     sleep 1
-    $UI tap "$cat" || true
+    if ! $UI tap "$cat"; then
+      adb shell input swipe 80 2150 80 1750 300 || true
+      sleep 1
+      $UI tap "$cat" || true
+    fi
   fi
   sleep 2
   shot "08-cat-$i"
