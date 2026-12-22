@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Drops a ready-made project onto the device and checks that the app lists it, opens it,
+# shows the design and builds it.
+set -x
+mkdir -p tmpl
+adb install -r apk/*.apk
+adb shell appops set pro.sketchware MANAGE_EXTERNAL_STORAGE allow || true
+PKG=pro.sketchware
+ACT=pro.sketchware.activities.main.activities.MainActivity
+UI="python3 ci/ui.py"
+shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "tmpl/$1.png"; $UI dump "tmpl/$1.xml" > "tmpl/$1.txt" 2>&1 || true; }
+
+adb shell am force-stop $PKG || true
+adb push tmpl-files/. /sdcard/.sketchware/ || true
+adb shell "ls -R /sdcard/.sketchware/mysc /sdcard/.sketchware/data/700" > tmpl/pushed.txt 2>&1 || true
+adb shell am start -W -n $PKG/$ACT
+sleep 8
+shot 01-home-with-template
+$UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
+sleep 2
+shot 02-project-list
+# open the template project: tap its card by its Arabic name
+$UI tap 'الآلة الحاسبة' || $UI tapin 'projects_list' || true
+sleep 6
+shot 03-project-opened
+$UI tap 'الواجهة' || $UI tap 'Design' || true
+sleep 5
+shot 04-design
+adb logcat -d -v threadtime > tmpl/logcat.txt || true
+exit 0

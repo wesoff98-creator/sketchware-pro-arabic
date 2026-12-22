@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Builds the files of a ready-made Sketchware project (the calculator) and encrypts them
+the way the app does: AES/CBC/PKCS5 with the key and IV the app uses for project data."""
+import json, os, sys
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+KEY = b"sketchwaresecure"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/template"
+
+def enc(data: bytes) -> bytes:
+    pad = 16 - (len(data) % 16)
+    data = data + bytes([pad]) * pad
+    c = Cipher(algorithms.AES(KEY), modes.CBC(KEY)).encryptor()
+    return c.update(data) + c.finalize()
+
+def write(path, text):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "wb") as f:
+        f.write(enc(text.encode("utf-8")))
+
+def component(cid, ctype, index, text, text_size, width, height, gravity=0):
+    return {
+        "adSize": "", "adUnitId": "", "alpha": 1.0, "checked": 0, "choiceMode": 0,
+        "clickable": 1, "convert": "", "customView": "", "dividerHeight": 1, "enabled": 1,
+        "firstDayOfWeek": 1, "id": cid,
+        "image": {"rotate": 0, "scaleType": "CENTER"},
+        "indeterminate": "false", "index": index, "inject": "",
+        "layout": {
+            "backgroundColor": 16777215, "borderColor": -16740915, "gravity": gravity,
+            "height": height, "layoutGravity": 0, "marginBottom": 8, "marginLeft": 16,
+            "marginRight": 16, "marginTop": 8, "orientation": -1, "paddingBottom": 0,
+            "paddingLeft": 0, "paddingRight": 0, "paddingTop": 0, "weight": 0, "weightSum": 0,
+            "width": width,
+        },
+        "max": 100, "parentAttributes": {}, "parentType": -1, "preIndex": 0, "preParentType": 0,
+        "progress": 0, "progressStyle": "?android:progressBarStyle", "scaleX": 1.0, "scaleY": 1.0,
+        "spinnerMode": 1,
+        "text": {
+            "hint": "", "hintColor": 16777215, "imeOption": 0, "inputType": 1, "line": 0,
+            "singleLine": 0, "text": text, "textColor": -16777216, "textFont": "default_font",
+            "textSize": text_size, "textType": 0,
+        },
+        "translationX": 0.0, "translationY": 0.0, "type": ctype,
+    }
+
+SCREEN = "main"
+components = [
+    component("tvResult", 4, 0, "0", 28, -1, -2),
+    component("etFirst", 5, 1, "", 18, -1, -2),
+    component("etSecond", 5, 2, "", 18, -1, -2),
+    component("btnAdd", 3, 3, "+", 18, -1, -2),
+    component("btnSub", 3, 4, "-", 18, -1, -2),
+    component("btnMul", 3, 5, "×", 18, -1, -2),
+    component("btnDiv", 3, 6, "÷", 18, -1, -2),
+]
+
+view = ""
+for c in components:
+    view += "@%s.xml_%s\n%s\n" % (SCREEN, c["id"], json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+
+project = {
+    "custom_icon": False,
+    "sc_ver_code": "1",
+    "my_ws_name": "الآلة الحاسبة",
+    "color_accent": -10455380,
+    "my_app_name": "الآلة الحاسبة",
+    "sc_ver_name": "1.0",
+    "sc_id": "700",
+    "color_primary": -10455380,
+    "color_control_highlight": -2497793,
+    "color_control_normal": -10455380,
+    "my_sc_reg_dt": "20261222190000",
+    "sketchware_ver": 150,
+    "isIconAdaptive": False,
+    "my_sc_pkg_name": "com.my.calculator",
+    "color_primary_dark": -10455380,
+}
+
+write("mysc/list/700/project", json.dumps(project, ensure_ascii=False, separators=(",", ":")))
+write("data/700/view/%s.xml" % SCREEN, view)
+write("data/700/logic/%s" % SCREEN, "")
+write("bak/700/view", view)
+write("bak/700/logic", "")
+# These two are stored as plain text by the app, not encrypted.
+os.makedirs(os.path.join(OUT, "data/700"), exist_ok=True)
+open(os.path.join(OUT, "data/700/project_config"), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
+open(os.path.join(OUT, "data/700/permission"), "w").write("")
+print("written to", OUT)
