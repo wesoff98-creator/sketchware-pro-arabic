@@ -1,4 +1,4 @@
-package com.sample.camerafixedfixed;
+package com.sample.camerafixed;
 
 import android.Manifest;
 import android.content.Intent;
