@@ -1710,7 +1710,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         boolean var2 = X;
         if (i == 2) {
             if (!var2) {
-                J.setTranslationX(wB.a(this, 320.0F));
+                J.setTranslationX(isRtl() ? -wB.a(this, 320.0F) : wB.a(this, 320.0F));
             } else {
                 J.setTranslationX(0.0F);
             }
@@ -1727,7 +1727,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
         if (i == 2) {
             U = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, 0.0F);
-            V = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, wB.a(this, 320.0F));
+            V = ObjectAnimator.ofFloat(J, View.TRANSLATION_X, isRtl() ? -wB.a(this, 320.0F) : wB.a(this, 320.0F));
         } else {
             U = ObjectAnimator.ofFloat(J, View.TRANSLATION_Y, 0.0F);
             V = ObjectAnimator.ofFloat(J, View.TRANSLATION_Y, wB.a(this, 240.0F));
@@ -2004,6 +2004,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         openBlocksMenuButton.setOnClickListener(v -> e(!X));
         logicTopMenu = binding.topMenu;
         O = binding.rightDrawer;
+        O.setTranslationX(drawerClosedOffset());
         paletteBlockBinding.searchHeader.setOnClickListener(v -> paletteSelector.showSearchDialog());
         extraPaletteBlock = new ExtraPaletteBlock(this, isViewBindingEnabled);
 
@@ -2520,11 +2521,24 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         startActivity(intent);
     }
 
+    /**
+     * True when the editor lays out right to left. Off-screen offsets have to flip sign in RTL,
+     * otherwise "push it off the end edge" pushes the drawer into the middle of the screen.
+     */
+    private boolean isRtl() {
+        return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    }
+
+    private float drawerClosedOffset() {
+        float distance = wB.a(this, 200.0F);
+        return isRtl() ? -distance : distance;
+    }
+
     public void t() {
         fa = ObjectAnimator.ofFloat(O, View.TRANSLATION_X, 0.0f);
         fa.setDuration(500L);
         fa.setInterpolator(new DecelerateInterpolator());
-        ga = ObjectAnimator.ofFloat(O, View.TRANSLATION_X, O.getHeight());
+        ga = ObjectAnimator.ofFloat(O, View.TRANSLATION_X, isRtl() ? -O.getHeight() : O.getHeight());
         ga.setDuration(300L);
         ga.setInterpolator(new DecelerateInterpolator());
         ha = true;
