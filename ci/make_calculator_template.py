@@ -78,8 +78,9 @@ project = {
 }
 
 write("mysc/list/700/project", json.dumps(project, ensure_ascii=False, separators=(",", ":")))
-write("data/700/view/%s.xml" % SCREEN, view)
-write("data/700/logic/%s" % SCREEN, "")
+# The app stores the whole project's design and logic in two files, not one per screen.
+write("data/700/view", view)
+write("data/700/logic", "")
 write("bak/700/view", view)
 write("bak/700/logic", "")
 # These two are stored as plain text by the app, not encrypted.

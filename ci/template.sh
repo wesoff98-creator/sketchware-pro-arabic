@@ -12,6 +12,7 @@ shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "tmpl/$1.png"; $UI dump "
 
 adb shell am force-stop $PKG || true
 adb push tmpl-files/. /sdcard/.sketchware/ || true
+adb shell "mkdir -p /sdcard/.sketchware/resources/images/700 /sdcard/.sketchware/resources/sounds/700 /sdcard/.sketchware/resources/fonts/700" || true
 adb shell "ls -R /sdcard/.sketchware/mysc /sdcard/.sketchware/data/700" > tmpl/pushed.txt 2>&1 || true
 adb shell am start -W -n $PKG/$ACT
 sleep 8
@@ -22,6 +23,9 @@ shot 02-project-list
 # open the template project: tap its card by its Arabic name
 $UI tap 'الآلة الحاسبة' || $UI tapin 'projects_list' || true
 sleep 6
+# A recovery dialog can appear when a project's data is read for the first time.
+$UI tap 'لأ' >/dev/null 2>&1 || true
+sleep 2
 shot 03-project-opened
 $UI tap 'الواجهة' || $UI tap 'Design' || true
 sleep 5
