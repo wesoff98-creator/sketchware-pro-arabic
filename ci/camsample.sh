@@ -3,6 +3,12 @@
 # Grants what the user would grant, then checks whether the app still asks again.
 set -x
 mkdir -p cams
+adb logcat -c
+adb shell cmd package resolve-activity -a android.media.action.IMAGE_CAPTURE > cams/0-resolve-image-capture.txt 2>&1
+adb shell am start -a android.media.action.IMAGE_CAPTURE > cams/0-start-image-capture.txt 2>&1
+sleep 4
+adb shell dumpsys window | grep mCurrentFocus > cams/0-focus-after-intent.txt
+adb shell input keyevent KEYCODE_BACK; sleep 2
 
 grant_and_run() {
   local pkg=$1 label=$2 apk=$3 tag=$4 readperm=$5
@@ -27,8 +33,11 @@ grant_and_run() {
   # press the camera button and see whether the capture activity actually opens
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "cams/${label}-3-ui.xml" >/dev/null 2>&1
   if C=$(python3 ci/tap.py "cams/${label}-3-ui.xml" "TAKE PICTURE" "Take picture"); then
+    echo "tapping at $C" > "cams/${label}-3-tap.txt"
     adb shell input tap $C
-    sleep 8
+    sleep 3
+    adb shell input tap $C
+    sleep 6
     adb exec-out screencap -p > "cams/${label}-3-camera.png"
     adb shell dumpsys window | grep -E 'mCurrentFocus' > "cams/${label}-3-focus.txt"
     adb logcat -d -v threadtime | grep -i -E "$tag|camera|ActivityTaskManager.*START" | tail -30 > "cams/${label}-3-camera-log.txt"
