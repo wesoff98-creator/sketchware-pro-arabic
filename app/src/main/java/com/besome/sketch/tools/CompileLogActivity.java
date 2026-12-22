@@ -125,28 +125,29 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         binding.optionsLayout.setVisibility(View.VISIBLE);
         binding.noContentLayout.setVisibility(View.GONE);
 
-        binding.tvCompileLog.setText(withArabicExplanation(error));
+        showArabicExplanation(error);
+        binding.tvCompileLog.setText(CompileLogHelper.getColoredLogs(this, error));
         binding.tvCompileLog.setTextIsSelectable(true);
     }
 
     /**
-     * Puts a short Arabic explanation above the raw log. The compiler's own English stays
-     * underneath, unchanged and selectable, so nothing is hidden.
+     * Puts a short Arabic explanation in its own wrapping line above the raw log, so it is not
+     * caught by the log's horizontal scrolling. The compiler's own English stays underneath,
+     * unchanged and selectable, so nothing is hidden.
      */
-    private CharSequence withArabicExplanation(String error) {
+    private void showArabicExplanation(String error) {
         java.util.List<String> explanations = CompileErrorArabic.explain(error);
-        CharSequence coloredLog = CompileLogHelper.getColoredLogs(this, error);
         if (explanations.isEmpty()) {
-            return coloredLog;
+            binding.tvErrorArabic.setVisibility(View.GONE);
+            return;
         }
         android.text.SpannableStringBuilder builder = new android.text.SpannableStringBuilder();
         builder.append(Helper.getResString(R.string.compile_error_arabic_header)).append("\n");
         for (String explanation : explanations) {
             builder.append("• ").append(explanation).append("\n");
         }
-        builder.append("\n");
-        builder.append(coloredLog);
-        return builder;
+        binding.tvErrorArabic.setText(builder);
+        binding.tvErrorArabic.setVisibility(View.VISIBLE);
     }
 
     private void applyLogViewerPreferences() {
