@@ -23,6 +23,10 @@ on:
         description: 'Compile the Telegram block templates as generated code'
         type: boolean
         default: false
+      run_security:
+        description: 'Compile the security block templates as generated code'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -219,3 +223,18 @@ jobs:
           name: telegram-apk
           path: telegramsample/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
+
+  security:
+    name: Security block templates compile
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_security }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile the generated snippets
+        run: |
+          chmod +x gradlew
+          ./gradlew :securitysample:assembleDebug --stacktrace
