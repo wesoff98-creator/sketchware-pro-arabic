@@ -29,7 +29,14 @@ $UI tap 'create_new_project' || $UI tap 'مشروع جديد|New project' || tru
 sleep 4
 shot 02-new-project
 
-# 2. Keep the default name (the field already holds NewProject; it is capped at 20 chars)
+# 2. The app-name field starts empty and blocks creation, so fill it. The project-name
+#    field already holds "NewProject" and is capped at 20 characters, so leave it alone.
+$UI tap 'et_app_name' || true
+sleep 1
+$UI type 'ArabicPalette'
+$UI key 4   # hide the keyboard before tapping the button
+sleep 2
+shot 03-name-filled
 $UI tap 'ok_button' || $UI tap 'إنشاء|Create' || true
 sleep 15
 shot 04-project-opened
