@@ -24,6 +24,16 @@ grant_and_run() {
   adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-2-relaunch-log.txt"
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "cams/${label}-2-relaunch.xml" >/dev/null 2>&1
   adb shell dumpsys package "$pkg" | grep -E 'android.permission.(CAMERA|READ|WRITE)' | head -8 > "cams/${label}-perms.txt"
+  # press the camera button and see whether the capture activity actually opens
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "cams/${label}-3-ui.xml" >/dev/null 2>&1
+  if C=$(python3 ci/tap.py "cams/${label}-3-ui.xml" "TAKE PICTURE" "Take picture"); then
+    adb shell input tap $C
+    sleep 8
+    adb exec-out screencap -p > "cams/${label}-3-camera.png"
+    adb shell dumpsys window | grep -E 'mCurrentFocus' > "cams/${label}-3-focus.txt"
+    adb logcat -d -v threadtime | grep -i -E "$tag|camera|ActivityTaskManager.*START" | tail -30 > "cams/${label}-3-camera-log.txt"
+    adb shell input keyevent KEYCODE_BACK
+  fi
 }
 
 grant_and_run com.sample.camera before app-debug.apk CamSample READ_EXTERNAL_STORAGE
