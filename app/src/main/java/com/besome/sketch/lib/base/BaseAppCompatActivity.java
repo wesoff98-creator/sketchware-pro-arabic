@@ -95,7 +95,17 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
     }
 
     public boolean isStoragePermissionGranted() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // From Android 11 on, WRITE_EXTERNAL_STORAGE is no longer granted to this app's targetSdk,
+            // so the real gate is the "All files access" grant that Sketchware Pro already needs.
+            return android.os.Environment.isExternalStorageManager();
+        }
         return ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == 0 && ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == 0;
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(pro.sketchware.utility.LanguageManager.wrap(newBase));
     }
 
     public boolean j() {

@@ -21,7 +21,9 @@ adb logcat -d -v threadtime > shots/logcat-01-first-launch.txt
 adb shell dumpsys package $PKG | grep -Ei 'granted|permission' | head -60 > shots/02-package-permissions.txt
 adb shell appops get $PKG > shots/02-appops.txt 2>&1
 
-# 3. grant storage the way the user would and relaunch to the home screen
+# 3. grant "All files access" the way the user would (Android 11+ gate) and relaunch
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow 2>&1 | tee -a shots/03-grant.txt
+adb shell appops get $PKG MANAGE_EXTERNAL_STORAGE 2>&1 | tee -a shots/03-grant.txt
 adb shell pm grant $PKG android.permission.WRITE_EXTERNAL_STORAGE 2>&1 | tee -a shots/03-grant.txt
 adb shell pm grant $PKG android.permission.READ_EXTERNAL_STORAGE 2>&1 | tee -a shots/03-grant.txt
 adb shell am force-stop $PKG

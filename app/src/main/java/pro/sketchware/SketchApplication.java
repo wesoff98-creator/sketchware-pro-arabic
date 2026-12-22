@@ -36,6 +36,12 @@ public class SketchApplication extends Application {
 
     @Override
     protected void attachBaseContext(Context base) {
+        // Set the process default locale before any layout is inflated, otherwise the first launch
+        // renders in the system language and only switches to Arabic after a restart.
+        String language = LanguageManager.getLanguage(base);
+        if (!language.isEmpty()) {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag(language));
+        }
         super.attachBaseContext(LanguageManager.wrap(base));
         mApplicationContext = this;
     }

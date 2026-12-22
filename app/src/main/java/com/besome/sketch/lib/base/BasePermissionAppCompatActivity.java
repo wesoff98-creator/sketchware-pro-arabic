@@ -60,7 +60,11 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
             dialog.setMessage(R.string.common_message_permission_storage);
             dialog.setPositiveButton(R.string.common_word_ok, (v, which) -> {
                 if (!UiUtils.a()) {
-                    requestStoragePermission(i);
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                        pro.sketchware.utility.FileUtil.requestAllFilesAccessPermission(this);
+                    } else {
+                        requestStoragePermission(i);
+                    }
                     v.dismiss();
                 }
             });
@@ -78,6 +82,9 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
 
     @Override
     public boolean isStoragePermissionGranted() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            return android.os.Environment.isExternalStorageManager();
+        }
         return ContextCompat.checkSelfPermission(getApplicationContext(),
                 Manifest.permission.WRITE_EXTERNAL_STORAGE) == 0
                 && ContextCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.READ_EXTERNAL_STORAGE) == 0;
