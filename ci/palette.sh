@@ -23,6 +23,10 @@ adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT
 sleep 8
 shot 01-home
+# A one-time welcome guide sits on top of the home screen until it is dismissed.
+$UI tap 'تمام، يلا نبدأ|Got it, let us start' || true
+sleep 2
+shot 01b-home-after-guide
 
 # 1. New project
 $UI dismiss >/dev/null 2>&1 || true

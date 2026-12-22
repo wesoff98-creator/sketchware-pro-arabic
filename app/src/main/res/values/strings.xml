@@ -955,4 +955,11 @@ ACTION_VIEW
     <string name="property_enabled">Enabled</string>
     <string name="property_image">Image</string>
     <string name="property_custom_view_listview">Custom view</string>
+    <string name="first_run_title">Welcome to Sketchware</string>
+    <string name="first_run_step1">1. Create a new project with the button below.</string>
+    <string name="first_run_step2">2. Design your screen from the "Design" tab.</string>
+    <string name="first_run_step3">3. Add blocks from the "Event" tab.</string>
+    <string name="first_run_note">Nothing is required, and you can undo any step.</string>
+    <string name="first_run_never">Do not show this again</string>
+    <string name="first_run_start">Got it, let us start</string>
 </resources>

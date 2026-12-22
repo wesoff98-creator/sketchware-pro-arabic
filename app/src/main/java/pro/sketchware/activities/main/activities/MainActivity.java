@@ -61,6 +61,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     private static final String PROJECTS_STORE_FRAGMENT_TAG = "projects_store_fragment";
     private ActionBarDrawerToggle drawerToggle;
     private DB u;
+    private boolean firstRunGuideHandled;
     private Snackbar storageAccessDenied;
     private MainBinding binding;
     private final OnBackPressedCallback closeDrawer = new OnBackPressedCallback(false) {
@@ -264,10 +265,34 @@ public class MainActivity extends BasePermissionAppCompatActivity {
                 navigateToSketchubFragment();
             }
 
+            maybeShowFirstRunGuide();
             return;
         }
 
         navigateToProjectsFragment();
+        maybeShowFirstRunGuide();
+    }
+
+    /**
+     * A one-time Arabic walk-through of the three steps, shown on the home screen. It is a guide,
+     * not a gate: the dialog can be dismissed, and it only stops coming back when the user asks it to.
+     */
+    private void maybeShowFirstRunGuide() {
+        if (firstRunGuideHandled || u == null || u.a("first_run_guide_done", 0) != 0) {
+            return;
+        }
+        firstRunGuideHandled = true;
+        View content = getLayoutInflater().inflate(R.layout.dialog_first_run, null);
+        android.widget.CheckBox neverAgain = content.findViewById(R.id.chk_never_again);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.first_run_title)
+                .setView(content)
+                .setPositiveButton(R.string.first_run_start, (dialog, which) -> {
+                    if (neverAgain != null && neverAgain.isChecked()) {
+                        u.a("first_run_guide_done", 1);
+                    }
+                })
+                .show();
     }
 
     private Fragment getFragmentForNavId(int navItemId) {

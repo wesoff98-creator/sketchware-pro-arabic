@@ -31,6 +31,12 @@ adb shell am start -W -n $PKG/$ACT
 sleep 10
 adb exec-out screencap -p > shots/04-home-after-grant.png
 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1; adb pull /sdcard/ui2.xml shots/ui-04-home-after-grant.xml 2>/dev/null
+# A one-time welcome guide sits on top of the home screen until it is dismissed.
+if C=$(python3 ci/tap.py shots/ui-04-home-after-grant.xml "تمام، يلا نبدأ" "Got it, let us start"); then
+  adb shell input tap $C
+  sleep 3
+  adb exec-out screencap -p > shots/04b-home-after-guide.png
+fi
 adb logcat -d -v threadtime > shots/logcat-04-home.txt
 
 # 4. what the app managed to create on disk
