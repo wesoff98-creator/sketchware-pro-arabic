@@ -49,6 +49,9 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.addView(label("نفس البلوك مع ترتيب الكلمات من اليمين (اقتراح ٣):"));
         root.addView(blockChildrenReversed());
 
+        root.addView(label("نفس البلوك مع عكس مواضع الكلمات بعد الرسم (اقتراح ٤):"));
+        root.addView(blockMirroredPositions());
+
         setContentView(root);
     }
 
@@ -94,6 +97,38 @@ public class BlockSampleActivity extends AppCompatActivity {
         block.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         container.addView(block, new LinearLayout.LayoutParams(width, height));
         return container;
+    }
+
+    /**
+     * Leaves every word untouched and only moves each child to the mirrored position inside its
+     * parent after each layout, so the words read right to left without being flipped themselves.
+     */
+    private ViewGroup blockMirroredPositions() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(8, 8, 8, 8);
+        Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        block.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> mirrorPositions((ViewGroup) v));
+        container.addView(block, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return container;
+    }
+
+    private void mirrorPositions(ViewGroup group) {
+        int width = group.getWidth();
+        if (width == 0) {
+            return;
+        }
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            float center = child.getLeft() + child.getWidth() / 2f;
+            child.setTranslationX(width - 2f * center);
+            if (child instanceof ViewGroup nested) {
+                mirrorPositions(nested);
+            }
+        }
     }
 
     /**
