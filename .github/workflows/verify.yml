@@ -63,10 +63,10 @@ jobs:
           APP_LABEL: ${{ inputs.app_label }}
         run: |
           chmod +x gradlew
-          ARGS=""
-          if [ -n "$APP_ID" ]; then ARGS="$ARGS -PappId=$APP_ID"; fi
-          if [ -n "$APP_LABEL" ]; then ARGS="$ARGS -PappLabel=$APP_LABEL"; fi
-          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease $ARGS
+          ARGS=()
+          if [ -n "$APP_ID" ]; then ARGS+=("-PappId=$APP_ID"); fi
+          if [ -n "$APP_LABEL" ]; then ARGS+=("-PappLabel=$APP_LABEL"); fi
+          ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease "${ARGS[@]}"
       - name: Check the Arabic error explanations
         run: |
           mkdir -p /tmp/ce
