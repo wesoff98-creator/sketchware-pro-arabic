@@ -45,9 +45,6 @@ public class PaletteBlock extends LinearLayout {
         binding.scrollHorizontal.setClipToPadding(true);
         binding.scroll.setClipChildren(true);
         binding.scroll.setClipToPadding(true);
-        // The palette container stays LTR so its two columns keep their geometry. Each block
-        // preview is flipped individually instead: every word of a block spec is its own view,
-        // so an LTR preview puts the words of an Arabic spec in reverse order.
     }
 
     public Ts a(String var1, String var2, String var3) {
@@ -55,7 +52,6 @@ public class PaletteBlock extends LinearLayout {
         view.setLayoutParams(getLayoutParams(8.0F));
         binding.blockBuilder.addView(view);
         Rs blockView = new Rs(context, -1, var1, var2, var3);
-        blockView.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         blockView.setContentDescription(arabicDescription(var3));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
@@ -68,7 +64,6 @@ public class PaletteBlock extends LinearLayout {
         view.setLayoutParams(getLayoutParams(8.0F));
         binding.blockBuilder.addView(view);
         Rs blockView = new Rs(context, -1, var1, var2, var3, var4);
-        blockView.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         blockView.setContentDescription(arabicDescription(var4));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
@@ -112,7 +107,6 @@ public class PaletteBlock extends LinearLayout {
         textView.setText(title);
         textView.setTextColor(getColor(context, isDarkThemeEnabled(context) ? R.attr.colorOnSurface : R.attr.colorOnSurfaceInverse));
         textView.setTextSize(10.0F);
-        textView.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         textView.setGravity(Gravity.CENTER | Gravity.START);
         textView.setPadding((int) (f * 12.0F), 0, (int) (f * 12.0F), 0);
         cardView.addView(textView);
@@ -143,8 +137,8 @@ public class PaletteBlock extends LinearLayout {
         caption.setText(help);
         caption.setTextSize(9.0F);
         caption.setTextColor(getColor(context, R.attr.colorOnSurfaceVariant));
-        caption.setGravity(Gravity.END);
-        caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        caption.setGravity(Gravity.START);
+        caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         caption.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), 0);
         binding.blockBuilder.addView(caption);
 
@@ -154,8 +148,8 @@ public class PaletteBlock extends LinearLayout {
             exampleView.setText(example);
             exampleView.setTextSize(9.0F);
             exampleView.setTextColor(getColor(context, R.attr.colorPrimary));
-            exampleView.setGravity(Gravity.END);
-            exampleView.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+            exampleView.setGravity(Gravity.START);
+            exampleView.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
             exampleView.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), (int) (f * 6.0F));
             binding.blockBuilder.addView(exampleView);
         }
