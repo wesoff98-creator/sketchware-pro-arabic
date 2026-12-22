@@ -116,4 +116,6 @@ adb shell "ls -R /sdcard/.sketchware/data/$SC" > shots/project-tree.txt 2>&1 || 
 adb shell "tar -czf /sdcard/project.tgz -C /sdcard/.sketchware/data $SC" 2>/dev/null || true
 adb pull /sdcard/project.tgz shots/project.tgz 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/settings.json shots/settings.json 2>/dev/null || true
-adb shell "find /sdcard/.sketchware -maxdepth 3 -type f" > shots/all-files.txt 2>&1 || true
+adb shell "find /sdcard/.sketchware -type f" > shots/all-files.txt 2>&1 || true
+adb shell "tar -czf /sdcard/project2.tgz -C /sdcard/.sketchware mysc data bak" 2>/dev/null || true
+adb pull /sdcard/project2.tgz shots/project2.tgz 2>/dev/null || true
