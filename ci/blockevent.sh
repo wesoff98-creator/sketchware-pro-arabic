@@ -21,21 +21,21 @@ shot 01-event-editor
 $UI tapin 'fab_toggle_palette' >/dev/null 2>&1 || true
 sleep 3
 shot 02-palette-open
-# A palette block is inserted after the block selected on the canvas, so the canvas block is
-# tapped first. Taps use the block's own coordinates from the screenshot scale.
+# Tapping a palette block does not insert it; the editor inserts on drag-and-drop. Both the
+# drag-and-drop input command and a long swipe are tried, and every step is screenshotted.
 SIZE=$(adb shell wm size | tr -d '\r' | awk -F' ' '{print $3}')
 W=${SIZE%x*}; H=${SIZE#*x}
-adb shell input tap $(( W * 20 / 100 )) $(( H * 15 / 100 )) || true
-sleep 2
-shot 03-block-selected
-$UI tap 'الظهور' >/dev/null 2>&1 || true
+# Centre of the first palette block, and an empty spot on the canvas.
+BX=$(( W * 38 / 100 )); BY=$(( H * 65 / 100 ))
+CX=$(( W * 45 / 100 )); CY=$(( H * 25 / 100 ))
+adb shell input draganddrop $BX $BY $CX $CY 800 || true
 sleep 3
-shot 04-first-block
-$UI tap 'الظهور' >/dev/null 2>&1 || true
+shot 03-drag-one
+adb shell input swipe $BX $BY $CX $CY 1500 || true
 sleep 3
-shot 05-second-block
-$UI tap 'توست' >/dev/null 2>&1 || true
+shot 04-swipe-one
+adb shell input draganddrop $BX $(( BY + H * 8 / 100 )) $CX $(( CY + H * 12 / 100 )) 800 || true
 sleep 3
-shot 06-third-block
+shot 05-drag-two
 adb logcat -d -v threadtime > ev/logcat.txt || true
 exit 0
