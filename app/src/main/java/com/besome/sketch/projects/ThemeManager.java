@@ -103,7 +103,7 @@ public class ThemeManager {
 
     public static ThemePreset getDefault() {
         return new ThemePreset(
-                "Default",
+                R.string.theme_preset_default,
                 getDefaultColor(ProjectFile.COLOR_ACCENT),
                 getDefaultColor(ProjectFile.COLOR_PRIMARY),
                 getDefaultColor(ProjectFile.COLOR_PRIMARY_DARK),
