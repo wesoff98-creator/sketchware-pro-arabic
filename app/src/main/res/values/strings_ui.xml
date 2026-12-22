@@ -623,8 +623,8 @@
     <string name="tab_default_name">Tab %1$d</string>
     <string name="measure_center_horizontal">Center horizontally</string>
     <string name="measure_center_vertical">Center vertically</string>
-    <string name="crop_not_supported">Your device doesn't support the crop action!</string>
-    <string name="multi_name_images_message">All selected images will share one base name and be numbered automatically (base_1, base_2, ...). Unchecking restores each image's individual name.</string>
-    <string name="multi_name_items_message">All selected items will share one base name and be numbered automatically (base_1, base_2, ...). Unchecking restores each item's individual name.</string>
+    <string name="crop_not_supported">Your device doesn\'t support the crop action!</string>
+    <string name="multi_name_images_message">All selected images will share one base name and be numbered automatically (base_1, base_2, ...). Unchecking restores each image\'s individual name.</string>
+    <string name="multi_name_items_message">All selected items will share one base name and be numbered automatically (base_1, base_2, ...). Unchecking restores each item\'s individual name.</string>
     <string name="property_padding_value">left: %1$d, top: %2$d, right: %3$d, bottom: %4$d</string>
 </resources>
