@@ -19,17 +19,17 @@
                 <TextView android:id="@+id/tv_change_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/myprojects_settings_description_create_icon" android:textSize="12sp"/>
             </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_app_name" app:boxBackgroundMode="outline" android:hint="@string/new_project_hint_app_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" app:startIconDrawable="@drawable/ic_mtrl_android">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_app_name" app:boxBackgroundMode="outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" app:startIconDrawable="@drawable/ic_mtrl_android">
 
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_app_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_package_name" app:boxBackgroundMode="outline" android:hint="@string/new_project_hint_package_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:placeholderText="com.my.newproject" app:startIconDrawable="@drawable/ic_mtrl_package">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_package_name" app:boxBackgroundMode="outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:placeholderText="com.my.newproject" app:startIconDrawable="@drawable/ic_mtrl_package">
 
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_package_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_project_name" app:boxBackgroundMode="outline" android:hint="@string/new_project_hint_project_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:startIconDrawable="@drawable/ic_mtrl_interests">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/til_project_name" app:boxBackgroundMode="outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:startIconDrawable="@drawable/ic_mtrl_interests">
 
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_project_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionDone" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -75,7 +75,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:layout_marginBottom="64dp" app:strokeColor="?attr/colorOutline">
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:layout_marginBottom="4dp" app:strokeColor="?attr/colorOutline">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
 
@@ -96,10 +96,11 @@
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/chk_secure_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="16dp" android:paddingHorizontal="20dp" android:text="@string/security_template_checkbox"/>
         </LinearLayout>
     </ScrollView>
 
-    <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/chk_secure_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_marginBottom="64dp" android:paddingHorizontal="20dp" android:text="@string/security_template_checkbox"/>
 
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="?attr/colorSurface" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="12dp">
