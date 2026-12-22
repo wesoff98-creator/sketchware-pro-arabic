@@ -625,4 +625,7 @@
     <string name="property_padding_value">يسار: %1$d، فوق: %2$d، يمين: %3$d، تحت: %4$d</string>
     <string name="theme_preset_default">الافتراضي</string>
     <string name="palette_category_security">الأمن</string>
+    <string name="security_check_title">فحص أمني قبل البناء</string>
+    <string name="security_check_optional_note">ده مجرد تنبيه. تقدر تكمّل البناء عادي، مفيش حاجة هنا بتمنعك.</string>
+    <string name="security_check_build_anyway">كمّل البناء</string>
 </resources>

@@ -629,4 +629,7 @@
     <string name="property_padding_value">left: %1$d, top: %2$d, right: %3$d, bottom: %4$d</string>
     <string name="theme_preset_default">Default</string>
     <string name="palette_category_security">Security</string>
+    <string name="security_check_title">Security check before building</string>
+    <string name="security_check_optional_note">This is only advice. You can build anyway; nothing here blocks the build.</string>
+    <string name="security_check_build_anyway">Build anyway</string>
 </resources>

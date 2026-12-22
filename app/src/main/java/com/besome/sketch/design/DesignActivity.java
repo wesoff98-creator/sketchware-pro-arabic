@@ -542,9 +542,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     return;
                 }
             }
-            BuildTask buildTask = new BuildTask(this, runTarget);
-            currentBuildTask = buildTask;
-            buildTask.execute();
+            // Optional, non-blocking security advice before the build starts.
+            final RemoteDeviceTarget buildTarget = runTarget;
+            pro.sketchware.control.build.PreBuildSecurityCheck.confirmIfNeeded(this, sc_id, () -> {
+                BuildTask buildTask = new BuildTask(this, buildTarget);
+                currentBuildTask = buildTask;
+                buildTask.execute();
+            });
         });
 
         btnOptions = binding.btnOptions;
