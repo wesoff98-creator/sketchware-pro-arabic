@@ -50,6 +50,7 @@ public class PaletteBlock extends LinearLayout {
         blockView.setContentDescription(generateContentDescription(var3));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
+        addHelp(var3);
         return blockView;
     }
 
@@ -61,6 +62,7 @@ public class PaletteBlock extends LinearLayout {
         blockView.setContentDescription(generateContentDescription(var4));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
+        addHelp(var4);
         return blockView;
     }
 
@@ -114,6 +116,26 @@ public class PaletteBlock extends LinearLayout {
         Ts blockView = a("", type, opCode);
         blockView.e = 0xFFBDBDBD;
         blockView.setTag(opCode);
+    }
+
+    /**
+     * Shows the Arabic one-line explanation of a block right under it in the palette, so a
+     * beginner can tell what a block does before dragging it. Blocks without an entry in
+     * {@code assets/block_help_ar.json} get no caption.
+     */
+    private void addHelp(String opCode) {
+        String help = BlockHelpAr.forOpCode(context, opCode);
+        if (help == null) {
+            return;
+        }
+        TextView caption = new TextView(context);
+        caption.setText(help);
+        caption.setTextSize(9.0F);
+        caption.setTextColor(getColor(context, R.attr.colorOnSurfaceVariant));
+        caption.setGravity(Gravity.START);
+        caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        caption.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), (int) (f * 6.0F));
+        binding.blockBuilder.addView(caption);
     }
 
     private String generateContentDescription(String name) {
