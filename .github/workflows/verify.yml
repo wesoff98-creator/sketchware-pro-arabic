@@ -11,6 +11,10 @@ on:
         description: 'Run the generated-app camera sample on API 35'
         type: boolean
         default: false
+      run_perms:
+        description: 'Run the permission matrix sample on API 35'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -112,4 +116,44 @@ jobs:
         with:
           name: cams
           path: cams/
+          if-no-files-found: warn
+
+  permsample:
+    name: Permission matrix on API 35
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_perms }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build permission sample
+        run: |
+          chmod +x gradlew
+          ./gradlew :permsample:assembleDebug --stacktrace
+      - name: Collect APK
+        run: |
+          mkdir -p permsample-apk
+          cp permsample/build/outputs/apk/debug/*.apk permsample-apk/
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run permission matrix
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/perms.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perms
+          path: perms/
           if-no-files-found: warn

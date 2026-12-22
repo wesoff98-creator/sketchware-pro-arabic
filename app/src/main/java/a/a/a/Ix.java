@@ -465,16 +465,29 @@ public class Ix {
                 writePermission(a, Manifest.permission.RECORD_AUDIO);
             }
             if (c.hasPermission(jq.PERMISSION_BLUETOOTH)) {
-                writePermission(a, Manifest.permission.BLUETOOTH);
+                // BLUETOOTH is a no-op from Android 12 on; the runtime permissions below replace it.
+                if (targetSdkVersion >= 31) {
+                    writePermissionWithMaxSdkVersion(a, Manifest.permission.BLUETOOTH, 30);
+                } else {
+                    writePermission(a, Manifest.permission.BLUETOOTH);
+                }
             }
             if (c.hasPermission(jq.PERMISSION_BLUETOOTH_ADMIN)) {
-                writePermission(a, Manifest.permission.BLUETOOTH_ADMIN);
+                if (targetSdkVersion >= 31) {
+                    writePermissionWithMaxSdkVersion(a, Manifest.permission.BLUETOOTH_ADMIN, 30);
+                } else {
+                    writePermission(a, Manifest.permission.BLUETOOTH_ADMIN);
+                }
             }
             if (c.hasPermission(jq.PERMISSION_BLUETOOTH_CONNECT)) {
                 writePermission(a, Manifest.permission.BLUETOOTH_CONNECT);
             }
             if (c.hasPermission(jq.PERMISSION_BLUETOOTH_SCAN)) {
                 writePermission(a, Manifest.permission.BLUETOOTH_SCAN);
+            }
+            if (targetSdkVersion >= 33 && c.x.isFCMUsed) {
+                // From Android 13 a notification is only posted when the app holds this permission.
+                writePermission(a, "android.permission.POST_NOTIFICATIONS");
             }
             if (c.hasPermission(jq.PERMISSION_ACCESS_FINE_LOCATION)) {
                 writePermission(a, Manifest.permission.ACCESS_FINE_LOCATION);

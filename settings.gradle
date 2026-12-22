@@ -16,3 +16,4 @@ rootProject.name = "Sketchware Pro"
 include(":app")
 include(":camsample")
 include(":camsamplefixed")
+include(":permsample")
