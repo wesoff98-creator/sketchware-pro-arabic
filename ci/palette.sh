@@ -64,10 +64,10 @@ for cat in "${CATS[@]}"; do
   i=$((i + 1))
   if ! $UI tap "$cat"; then
     # The category column scrolls; the later categories sit below the fold.
-    adb shell input swipe 80 2150 80 1750 300 || true
+    adb shell input swipe 950 2200 950 1800 300 || true
     sleep 1
     if ! $UI tap "$cat"; then
-      adb shell input swipe 80 2150 80 1750 300 || true
+      adb shell input swipe 950 2200 950 1800 300 || true
       sleep 1
       $UI tap "$cat" || true
     fi
