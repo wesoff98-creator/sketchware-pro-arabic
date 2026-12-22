@@ -84,11 +84,11 @@ public class ProjectFormatDumpActivity extends AppCompatActivity {
             return;
         }
         try {
-            String plain = new oB().h(source.getAbsolutePath());
+            byte[] plain = new oB().h(source.getAbsolutePath());
             try (FileOutputStream out = new FileOutputStream(target)) {
-                out.write(plain.getBytes(StandardCharsets.UTF_8));
+                out.write(plain);
             }
-            Log.i(TAG, source.getName() + " -> " + plain.length() + " chars");
+            Log.i(TAG, source.getName() + " -> " + plain.length + " bytes");
         } catch (Throwable t) {
             Log.e(TAG, "failed on " + source.getAbsolutePath(), t);
             try (FileInputStream in = new FileInputStream(source); FileOutputStream out = new FileOutputStream(target)) {
