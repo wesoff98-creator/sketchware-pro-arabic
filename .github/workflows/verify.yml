@@ -57,6 +57,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Retarget the release Firebase config for the override applicationId
+        if: ${{ inputs.app_id != '' }}
+        env:
+          APP_ID: ${{ inputs.app_id }}
+        run: |
+          sed -i "s/\"package_name\": *\"pro\.sketchware\"/\"package_name\": \"$APP_ID\"/" app/src/release/google-services.json
+          grep -n 'package_name' app/src/release/google-services.json
       - name: Build
         env:
           APP_ID: ${{ inputs.app_id }}

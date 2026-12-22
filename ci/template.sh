@@ -38,6 +38,10 @@ $UI tap 'حفظ المشروع' >/dev/null 2>&1 || true
 sleep 4
 shot 06-saved
 adb pull /sdcard/.sketchware/data/700/view tmpl/live-view.bin 2>/dev/null || true
+adb pull /sdcard/.sketchware/data/700/file tmpl/live-file.bin 2>/dev/null || true
+adb pull /sdcard/.sketchware/data/700/resource tmpl/live-resource.bin 2>/dev/null || true
+adb pull /sdcard/.sketchware/data/700/project_config tmpl/live-project-config.txt 2>/dev/null || true
+adb pull /sdcard/.sketchware/data/700/permission tmpl/live-permission.txt 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/live-logic.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/bak/700/view tmpl/bak-view.bin 2>/dev/null || true
 # Log what the app itself reads from the design file, from inside the app.
