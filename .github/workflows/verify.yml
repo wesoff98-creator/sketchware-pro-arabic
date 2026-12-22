@@ -27,6 +27,10 @@ on:
         description: 'Compile the security block templates as generated code'
         type: boolean
         default: false
+      run_blocksample:
+        description: 'Screenshot an Arabic block inside LTR and RTL containers on API 35'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -238,3 +242,43 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :securitysample:assembleDebug --stacktrace
+
+  blocksample:
+    name: Block rendering on API 35
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_blocksample }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build sample
+        run: |
+          chmod +x gradlew
+          ./gradlew :blocksample:assembleDebug --stacktrace
+      - name: Collect APK
+        run: |
+          mkdir -p blocksample-apk
+          cp blocksample/build/outputs/apk/debug/*.apk blocksample-apk/app-debug.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run sample on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/blocksample.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blocks
+          path: blocks/
+          if-no-files-found: warn
