@@ -60,6 +60,9 @@ public class MainActivity extends AppCompatActivity {
     private void initializeLogic(Bundle savedInstanceState) {
         Log.i(TAG, "initializeLogic (camera granted = "
                 + (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) + ")");
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            takePicture();
+        }
     }
 
     private void takePicture() {
