@@ -47,6 +47,7 @@ import a.a.a.oB;
 import a.a.a.wB;
 import a.a.a.wq;
 import a.a.a.MapUtils;
+import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
 import mod.hey.studios.util.ProjectFile;
@@ -573,6 +574,11 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 ProjectSettings projectSettings = new ProjectSettings(activity.sc_id);
                 projectSettings.setValue(ProjectSettings.SETTING_NEW_XML_COMMAND, ProjectSettings.SETTING_GENERIC_VALUE_TRUE);
                 projectSettings.setValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, ProjectSettings.SETTING_GENERIC_VALUE_FALSE);
+                // Optional secure template: safer defaults, all of them changeable afterwards.
+                if (activity.binding.chkSecureTemplate.isChecked()) {
+                    projectSettings.setValue(ProjectSettings.SETTING_ALLOW_BACKUP, ProjectSettings.SETTING_GENERIC_VALUE_FALSE);
+                    new BuildSettings(activity.sc_id).setValue(BuildSettings.SETTING_NO_HTTP_LEGACY, BuildSettings.SETTING_GENERIC_VALUE_TRUE);
+                }
             }
             try {
                 FileUtil.deleteFile(activity.getTempIconsFolderPath("mipmaps" + File.separator));

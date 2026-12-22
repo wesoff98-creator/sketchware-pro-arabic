@@ -99,6 +99,9 @@
         </LinearLayout>
     </ScrollView>
 
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/chk_secure_template" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_marginBottom="64dp" android:paddingHorizontal="20dp" android:text="@string/security_template_checkbox"/>
+
+
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="?attr/colorSurface" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="12dp">
 
         <Button android:id="@+id/cancel" style="@style/Widget.Material3Expressive.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="16dp" android:layout_weight="1" android:text="@string/common_word_cancel"/>

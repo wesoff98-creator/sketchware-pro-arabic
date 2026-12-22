@@ -632,4 +632,5 @@
     <string name="security_check_title">Security check before building</string>
     <string name="security_check_optional_note">This is only advice. You can build anyway; nothing here blocks the build.</string>
     <string name="security_check_build_anyway">Build anyway</string>
+    <string name="security_template_checkbox">Secure project template (optional)</string>
 </resources>

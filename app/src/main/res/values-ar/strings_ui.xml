@@ -628,4 +628,5 @@
     <string name="security_check_title">فحص أمني قبل البناء</string>
     <string name="security_check_optional_note">ده مجرد تنبيه. تقدر تكمّل البناء عادي، مفيش حاجة هنا بتمنعك.</string>
     <string name="security_check_build_anyway">كمّل البناء</string>
+    <string name="security_template_checkbox">قالب مشروع آمن (اختياري)</string>
 </resources>

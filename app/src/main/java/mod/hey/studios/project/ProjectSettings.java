@@ -60,6 +60,12 @@ public class ProjectSettings {
      * Setting to use new xml command
      */
     public static final String SETTING_NEW_XML_COMMAND = "xml_command";
+    /**
+     * Whether the generated app allows Android's automatic backup. Off is the safer default and
+     * is what the optional secure template sets.
+     */
+    public static final String SETTING_ALLOW_BACKUP = "allow_backup";
+
     public static final String SETTING_GENERIC_VALUE_TRUE = "true";
     public static final String SETTING_GENERIC_VALUE_FALSE = "false";
     private static final String TAG = "ProjectSettings";
