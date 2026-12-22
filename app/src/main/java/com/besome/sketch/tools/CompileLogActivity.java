@@ -171,20 +171,15 @@ public class CompileLogActivity extends BaseAppCompatActivity {
     private void toggleWrapText(boolean isChecked) {
         logViewerPreferences.edit().putBoolean(PREFERENCE_WRAPPED_TEXT, isChecked).apply();
 
+        // The log lives either inside the horizontal scroller (long lines scroll sideways) or
+        // directly in the container (lines wrap). The Arabic explanation above it stays put.
+        if (binding.tvCompileLog.getParent() != null) {
+            ((ViewGroup) binding.tvCompileLog.getParent()).removeView(binding.tvCompileLog);
+        }
         if (isChecked) {
-            binding.errVScroll.removeAllViews();
-            if (binding.tvCompileLog.getParent() != null) {
-                ((ViewGroup) binding.tvCompileLog.getParent()).removeView(binding.tvCompileLog);
-            }
-            binding.errVScroll.addView(binding.tvCompileLog);
+            binding.logContainer.addView(binding.tvCompileLog);
         } else {
-            binding.errVScroll.removeAllViews();
-            if (binding.tvCompileLog.getParent() != null) {
-                ((ViewGroup) binding.tvCompileLog.getParent()).removeView(binding.tvCompileLog);
-            }
-            binding.errHScroll.removeAllViews();
             binding.errHScroll.addView(binding.tvCompileLog);
-            binding.errVScroll.addView(binding.errHScroll);
         }
     }
 
