@@ -42,6 +42,22 @@ object ArabicSpecOrder {
     @Volatile
     var enabled: Boolean = true
 
+    /** True when this block's spec is written in display order, so its fields are reversed too. */
+    @JvmStatic
+    fun transforms(key: String?): Boolean = enabled && key != null && PILOT.contains(key)
+
+    /**
+     * The parameters in the order the block's child views hold them. A saved block stores them in
+     * logical order, so a display-order block has to be reversed before it is laid into the views.
+     */
+    @JvmStatic
+    fun viewOrder(key: String?, parameters: MutableList<String>): List<String> {
+        if (!transforms(key)) return parameters
+        val copy = ArrayList(parameters)
+        java.util.Collections.reverse(copy)
+        return copy
+    }
+
     @JvmStatic
     fun display(key: String, spec: String): String =
         if (enabled && PILOT.contains(key)) reversed(spec) else spec

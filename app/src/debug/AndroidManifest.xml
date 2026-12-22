@@ -15,6 +15,10 @@
             android:exported="true"
             android:label="CompileLogSample" />
         <activity
+            android:name=".blocksample.BindingTestActivity"
+            android:exported="true"
+            android:label="BindingTest" />
+        <activity
             android:name=".blocksample.EventEditorLauncherActivity"
             android:exported="true"
             android:label="EventEditorLauncher" />

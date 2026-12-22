@@ -51,6 +51,16 @@ adb exec-out screencap -p > blocks/02-compile-log.png
 adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1 || true
 adb pull /sdcard/d.xml blocks/02-compile-log.xml >/dev/null 2>&1 || true
 
+# Parameter binding: the display-order spec must not swap which value each field saves.
+adb shell am force-stop pro.sketchware || true
+adb logcat -c || true
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
+sleep 8
+adb logcat -d -v brief > blocks/03-binding-log.txt || true
+grep -a 'BINDING' blocks/03-binding-log.txt > blocks/03-binding.txt || true
+cat blocks/03-binding.txt
+grep -aq 'RESULT PASS' blocks/03-binding.txt || { echo "BINDING CHECK FAILED"; exit 1; }
+
 exit 0
 
 # Create a project through the UI, then dump its decrypted on-disk format.

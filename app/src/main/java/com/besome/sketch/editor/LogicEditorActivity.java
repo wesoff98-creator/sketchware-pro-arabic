@@ -93,7 +93,9 @@ import a.a.a.Mp;
 import a.a.a.NB;
 import a.a.a.Ox;
 import a.a.a.Pp;
+import a.a.a.ArabicSpecOrder;
 import a.a.a.Rs;
+import a.a.a.RsArabic;
 import a.a.a.Ss;
 import a.a.a.Ts;
 import a.a.a.Us;
@@ -255,9 +257,10 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                     if (next2.nextBlock >= 0 && (nextBlock = blockIdsAndBlocks.get(next2.nextBlock)) != null) {
                         runOnUiThread(() -> block.b(nextBlock));
                     }
-                    for (int i = 0; i < next2.parameters.size(); i++) {
+                    java.util.List<String> viewParameters = ArabicSpecOrder.viewOrder(next2.opCode, next2.parameters);
+                    for (int i = 0; i < viewParameters.size(); i++) {
                         if (i >= block.V.size()) break;
-                        String parameter = next2.parameters.get(i);
+                        String parameter = viewParameters.get(i);
                         if (parameter != null && !parameter.isEmpty()) {
                             if (parameter.charAt(0) == '@') {
                                 Rs parameterBlock = blockIdsAndBlocks.get(Integer.valueOf(parameter.substring(1)));
@@ -856,8 +859,9 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             block.ja = -1;
             block.ha = -1;
 
-            for (int i = 0; i < blockBean.parameters.size(); i++) {
-                String parameter = blockBean.parameters.get(i);
+            java.util.List<String> viewParameters = ArabicSpecOrder.viewOrder(blockBean.opCode, blockBean.parameters);
+            for (int i = 0; i < viewParameters.size(); i++) {
+                String parameter = viewParameters.get(i);
                 // V is rebuilt from the CURRENT spec; a spec edited after saving (fewer
                 // tokens than persisted parameters) must not index out of bounds.
                 if (i >= block.V.size()) break;
@@ -1282,7 +1286,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public Rs b(BlockBean blockBean) {
-        Rs block = new Rs(this, Integer.parseInt(blockBean.id), blockBean.spec, blockBean.type, blockBean.typeName, blockBean.opCode);
+        Rs block = new RsArabic(this, Integer.parseInt(blockBean.id), blockBean.spec, blockBean.type, blockBean.typeName, blockBean.opCode);
         // A block view lays the words of its spec out from the left edge. Inside the Arabic,
         // right-to-left canvas it inherits RTL and collapses to its first word, so the block is
         // pinned to LTR and renders complete. Word order is a separate, known issue.
