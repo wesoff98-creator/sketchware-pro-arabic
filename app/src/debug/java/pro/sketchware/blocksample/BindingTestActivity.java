@@ -59,6 +59,12 @@ public class BindingTestActivity extends Activity {
         check("locationManagerRequestLocationUpdates", " ",
                 Arrays.asList("DROPDOWN_1", "DROPDOWN_2", "FIELD_1", "FIELD_2"), appSpecs, true);
 
+        // Condition 3 and 4: an existing project stores its parameters in logical order. Opening it
+        // lays them into the reversed views and saving reads them back; pasting clones the stored
+        // bean into a new block. Both must leave the stored values exactly as they were.
+        roundTrip("addListInt", Arrays.asList("111", "222"), appSpecs);
+        roundTrip("securityAesEncrypt", Arrays.asList("111", "222", "333"), appSpecs);
+
         dumpSpecOrder();
         Log.i(TAG, failed ? "RESULT FAIL" : "RESULT PASS");
         finish();
@@ -115,6 +121,40 @@ public class BindingTestActivity extends Activity {
                 }
             } catch (Throwable t) {
                 Log.i(TAG, "generated: could not format code: " + t);
+            }
+        }
+    }
+
+    /** Opens a stored bean into a block and saves it again, then does the same for a pasted copy. */
+    private void roundTrip(String opCode, List<String> stored, Map<String, String> appSpecs) {
+        String spec = appSpecs.containsKey(opCode) ? appSpecs.get(opCode) : "";
+        try {
+            Rs block = new RsArabic(this, -1, spec, " ", "", opCode);
+            fill(block, ArabicSpecOrder.viewOrder(opCode, new ArrayList<>(stored)));
+            BlockBean saved = block.getBean();
+            boolean pass = saved.parameters.equals(stored);
+            failed |= !pass;
+            Log.i(TAG, "round-trip open-and-save " + opCode + " stored=" + stored
+                    + " after=" + saved.parameters + " -> " + (pass ? "PASS" : "FAIL"));
+
+            BlockBean clone = saved.clone();
+            Rs pasted = new RsArabic(this, -1, spec, " ", "", opCode);
+            fill(pasted, ArabicSpecOrder.viewOrder(opCode, new ArrayList<>(clone.parameters)));
+            BlockBean pastedBean = pasted.getBean();
+            boolean pastePass = pastedBean.parameters.equals(stored);
+            failed |= !pastePass;
+            Log.i(TAG, "round-trip paste " + opCode + " stored=" + stored
+                    + " after=" + pastedBean.parameters + " -> " + (pastePass ? "PASS" : "FAIL"));
+        } catch (Throwable t) {
+            failed = true;
+            Log.i(TAG, "round-trip " + opCode + " threw " + t);
+        }
+    }
+
+    private void fill(Rs block, List<String> values) {
+        for (int i = 0; i < values.size() && i < block.V.size(); i++) {
+            if (block.V.get(i) instanceof Ss) {
+                ((Ss) block.V.get(i)).setArgValue(values.get(i));
             }
         }
     }
