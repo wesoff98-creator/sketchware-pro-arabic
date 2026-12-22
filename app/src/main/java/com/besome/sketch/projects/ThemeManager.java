@@ -7,6 +7,7 @@ import android.graphics.Color;
 import java.util.Random;
 
 import mod.hey.studios.util.ProjectFile;
+import pro.sketchware.R;
 
 
 public class ThemeManager {
@@ -18,10 +19,13 @@ public class ThemeManager {
         public int colorPrimaryDark;
         public int colorControlHighlight;
         public int colorControlNormal;
+        @androidx.annotation.StringRes
+        public int nameRes;
 
-        public ThemePreset(String name, int colorAccent, int colorPrimary, int colorPrimaryDark,
+        public ThemePreset(@androidx.annotation.StringRes int nameRes, int colorAccent, int colorPrimary, int colorPrimaryDark,
                            int colorControlHighlight, int colorControlNormal) {
-            this.name = name;
+            this.nameRes = nameRes;
+            this.name = "";
             this.colorAccent = colorAccent;
             this.colorPrimary = colorPrimary;
             this.colorPrimaryDark = colorPrimaryDark;
@@ -31,40 +35,40 @@ public class ThemeManager {
     }
 
     private static final ThemePreset[] THEME_PRESETS = {
-            new ThemePreset("Material Purple",
+            new ThemePreset(R.string.theme_preset_material_purple,
                     0xFF03DAC5, 0xFF6200EE, 0xFF3700B3, 0xFFE8EAF6, 0xFFBDBDBD),
 
-            new ThemePreset("Material Blue",
+            new ThemePreset(R.string.theme_preset_material_blue,
                     0xFF03DAC5, 0xFF1976D2, 0xFF0D47A1, 0xFFE3F2FD, 0xFFBDBDBD),
 
-            new ThemePreset("Material Green",
+            new ThemePreset(R.string.theme_preset_material_green,
                     0xFF03DAC5, 0xFF388E3C, 0xFF1B5E20, 0xFFE8F5E8, 0xFFBDBDBD),
 
-            new ThemePreset("Material Red",
+            new ThemePreset(R.string.theme_preset_material_red,
                     0xFF03DAC5, 0xFFD32F2F, 0xFFB71C1C, 0xFFFFEBEE, 0xFFBDBDBD),
 
-            new ThemePreset("Material Orange",
+            new ThemePreset(R.string.theme_preset_material_orange,
                     0xFF03DAC5, 0xFFF57C00, 0xFFE65100, 0xFFFFF3E0, 0xFFBDBDBD),
 
-            new ThemePreset("Material Teal",
+            new ThemePreset(R.string.theme_preset_material_teal,
                     0xFF03DAC5, 0xFF00796B, 0xFF004D40, 0xFFE0F2F1, 0xFFBDBDBD),
 
-            new ThemePreset("Material Indigo",
+            new ThemePreset(R.string.theme_preset_material_indigo,
                     0xFF03DAC5, 0xFF3F51B5, 0xFF1A237E, 0xFFE8EAF6, 0xFFBDBDBD),
 
-            new ThemePreset("Material Pink",
+            new ThemePreset(R.string.theme_preset_material_pink,
                     0xFF03DAC5, 0xFFC2185B, 0xFF880E4F, 0xFFFCE4EC, 0xFFBDBDBD),
 
-            new ThemePreset("Dark Purple",
+            new ThemePreset(R.string.theme_preset_dark_purple,
                     0xFF03DAC5, 0xFFBB86FC, 0xFF3700B3, 0xFF1F1F1F, 0xFF666666),
 
-            new ThemePreset("Dark Blue",
+            new ThemePreset(R.string.theme_preset_dark_blue,
                     0xFF03DAC5, 0xFF64B5F6, 0xFF1976D2, 0xFF1F1F1F, 0xFF666666),
 
-            new ThemePreset("Light Purple",
+            new ThemePreset(R.string.theme_preset_light_purple,
                     0xFF03DAC5, 0xFF6200EE, 0xFF3700B3, 0xFFF3E5F5, 0xFFE1BEE7),
 
-            new ThemePreset("Light Blue",
+            new ThemePreset(R.string.theme_preset_light_blue,
                     0xFF03DAC5, 0xFF1976D2, 0xFF0D47A1, 0xFFE3F2FD, 0xFFBBDEFB)
     };
 
@@ -93,7 +97,7 @@ public class ThemeManager {
         int controlHighlightColor = lightenColor(primaryColor, 0.9f);
         int controlNormalColor = Color.GRAY;
 
-        return new ThemePreset("Random Theme", accentColor, primaryColor, primaryDarkColor,
+        return new ThemePreset(R.string.theme_preset_random, accentColor, primaryColor, primaryDarkColor,
                 controlHighlightColor, controlNormalColor);
     }
 

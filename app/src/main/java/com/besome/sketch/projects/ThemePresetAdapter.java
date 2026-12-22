@@ -39,7 +39,7 @@ public class ThemePresetAdapter extends RecyclerView.Adapter<ThemePresetAdapter.
     public void onBindViewHolder(@NonNull ThemePresetViewHolder holder, int position) {
         ThemeManager.ThemePreset theme = themePresets.get(position);
 
-        holder.binding.themeName.setText(theme.name);
+        holder.binding.themeName.setText(theme.nameRes != 0 ? context.getString(theme.nameRes) : theme.name);
 
         holder.binding.colorPrimary.setBackgroundColor(theme.colorPrimary);
         holder.binding.colorPrimaryDark.setBackgroundColor(theme.colorPrimaryDark);

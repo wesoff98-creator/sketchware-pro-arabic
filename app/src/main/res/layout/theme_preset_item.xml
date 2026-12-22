@@ -1,6 +1,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/layout_theme_preset_item" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/theme_preset_item_selector" android:gravity="center" android:orientation="vertical" android:padding="8dp">
 
-    <com.google.android.material.card.MaterialCardView android:layout_width="80dp" android:layout_height="48dp" app:cardPreventCornerOverlap="true" app:strokeColor="?attr/colorOutline" app:strokeWidth="1dp">
+    <com.google.android.material.card.MaterialCardView android:layout_width="72dp" android:layout_height="44dp" app:cardPreventCornerOverlap="true" app:strokeColor="?attr/colorOutline" app:strokeWidth="1dp">
 
         <LinearLayout android:id="@+id/theme_colors_preview" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
 
@@ -17,6 +17,6 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <TextView android:id="@+id/theme_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" tools:text="Material Purple"/>
+    <TextView android:id="@+id/theme_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:maxLines="1" android:ellipsize="end" android:textSize="11sp" tools:text="Material Purple"/>
 
 </LinearLayout> 

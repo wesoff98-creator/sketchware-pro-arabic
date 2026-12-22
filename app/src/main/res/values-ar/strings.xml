@@ -399,7 +399,7 @@
     <string name="logic_variable_type_string">نص</string>
     <string name="main_drawer_title_system_settings">إعدادات النظام</string>
     <string name="main_drawer_title_storage">استخدام التخزين</string>
-    <string name="manage_export_url_list_package_name">اسم الحزمة (Package)</string>
+    <string name="manage_export_url_list_package_name">اسم الحزمة</string>
     <string name="message_compatible_chrome_brower">الصفحة دي متوافقة مع Google Chrome. تحب تثبّت Chrome؟</string>
     <string name="message_device_not_support">جهازك مش بيدعم الهاردوير ده. المكوّن ده ممكن ما يشتغلش صح</string>
     <string name="myprojects_confirm_project_delete">متأكد إنك عايز تحذف المشروع ده؟</string>

@@ -2,9 +2,9 @@
 
     <RadioGroup android:id="@+id/rg_width_height" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
-        <RadioButton android:id="@+id/rb_matchparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="match_parent" android:textSize="15sp"/>
+        <RadioButton android:id="@+id/rb_matchparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/measure_match_parent" android:textSize="15sp"/>
 
-        <RadioButton android:id="@+id/rb_wrapcontent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="wrap_content" android:textSize="15sp"/>
+        <RadioButton android:id="@+id/rb_wrapcontent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/measure_wrap_content" android:textSize="15sp"/>
 
         <RadioButton android:id="@+id/rb_directinput" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/common_word_custom_value" android:textSize="15sp"/>
     </RadioGroup>

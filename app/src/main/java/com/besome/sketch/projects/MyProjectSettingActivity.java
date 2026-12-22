@@ -65,6 +65,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     private static final int REQUEST_CODE_CREATE_ICON = 200212;
     private final String[] themeColorKeys = {"color_accent", "color_primary", "color_primary_dark", "color_control_highlight", "color_control_normal"};
     private final String[] themeColorLabels = {"colorAccent", "colorPrimary", "colorPrimaryDark", "colorControlHighlight", "colorControlNormal"};
+    // Shown to the user; the colour names above stay untouched because they are written into colors.xml.
+    private final int[] themeColorLabelRes = {R.string.color_role_accent, R.string.color_role_primary, R.string.color_role_primary_dark, R.string.color_role_control_highlight, R.string.color_role_control_normal};
     private final int[] projectThemeColors = new int[themeColorKeys.length];
     public MyprojectSettingBinding binding;
     private PackageNameValidator projectPackageNameValidator;
@@ -152,7 +154,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
 
         for (int i = 0; i < themeColorKeys.length; i++) {
             ThemeColorView colorView = new ThemeColorView(this, i);
-            colorView.name.setText(themeColorLabels[i]);
+            colorView.name.setText(themeColorLabelRes[i]);
             colorView.color.setBackgroundColor(Color.WHITE);
             binding.layoutThemeColors.addView(colorView);
             colorView.setOnClickListener(v -> {
