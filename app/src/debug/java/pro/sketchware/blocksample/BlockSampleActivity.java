@@ -40,6 +40,9 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.addView(label("داخل حاوية RTL مع تثبيت اتجاه البلوك (شاشة التحرير بعد الإصلاح):"));
         root.addView(blockIn(View.LAYOUT_DIRECTION_RTL, true));
 
+        root.addView(label("نفس البلوك مع عكس اتجاه العرض (اقتراح للقراءة العربية):"));
+        root.addView(blockMirrored());
+
         setContentView(root);
     }
 
@@ -51,6 +54,34 @@ public class BlockSampleActivity extends AppCompatActivity {
         view.setGravity(Gravity.START);
         view.setPadding(0, 32, 0, 12);
         return view;
+    }
+
+    private ViewGroup blockMirrored() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(8, 8, 8, 8);
+        Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        mirror(block, true);
+        container.addView(block, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return container;
+    }
+
+    /** Flips the whole block horizontally, and flips every text leaf back so the words stay readable. */
+    private void mirror(View view, boolean flip) {
+        view.setScaleX(flip ? -1f : 1f);
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child instanceof ViewGroup) {
+                    mirror(child, !flip);
+                } else {
+                    child.setScaleX(flip ? -1f : 1f);
+                }
+            }
+        }
     }
 
     private ViewGroup blockIn(int direction, boolean pinBlockLtr) {
