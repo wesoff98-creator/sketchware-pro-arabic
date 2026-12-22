@@ -38,18 +38,19 @@ public class PaletteSelector extends RecyclerView {
             Helper.getResString(R.string.palette_category_logic),
             Helper.getResString(R.string.palette_category_media),
             Helper.getResString(R.string.palette_category_device),
-            Helper.getResString(R.string.palette_category_time)
+            Helper.getResString(R.string.palette_category_time),
+            Helper.getResString(R.string.palette_category_security)
     };
 
     private final int[] MainCategoriesColors = {
             0xff4a6cd4, 0xffe1a92a, 0xffa1887f,
             0xff2ca5e2, 0xff8a55d7, 0xffee7d16,
-            0xff5cb722, 0xffcc5b22, 0xff23b9a9
+            0xff5cb722, 0xffcc5b22, 0xff23b9a9, 0xff546e7a
     };
 
     // Each entry points at the palette case in ExtraPaletteBlock that fills it.
     private final int[] MainCategoriesIds = {
-            6, 1, 5, 2, 7, 0, 3, 4, 8
+            6, 1, 5, 2, 7, 0, 3, 4, 8, 9
     };
 
     private String searchValue = "";

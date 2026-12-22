@@ -429,5 +429,14 @@
  "LightStatusBar": "مثال: خلّي أيقونات شريط الحالة غامقة.",
  "showKeyboard": "مثال: افتح الكيبورد أول ما الشاشة تفتح.",
  "hideKeyboard": "مثال: اقفل الكيبورد بعد البحث.",
- "copyAssetFile": "مثال: انسخ ملف «data.json» لمجلد بيانات التطبيق."
+ "copyAssetFile": "مثال: انسخ ملف «data.json» لمجلد بيانات التطبيق.",
+ "securitySha256File": "مثال: احسب بصمة الملف بعد التحميل واعرضها.",
+ "securitySha256Text": "مثال: احسب بصمة نص الباسورد قبل المقارنة.",
+ "securityAesEncrypt": "مثال: شفّر رسالة قبل حفظها في الإعدادات.",
+ "securityAesDecrypt": "مثال: فك تشفير الرسالة لما تفتح الشاشة.",
+ "securityKeystoreGenerateKey": "مثال: ولّد مفتاح باسم «app_key» أول تشغيل.",
+ "securityKeystoreReadKey": "مثال: اقرأ المفتاح «app_key» لو محتاج تتأكد إنه موجود.",
+ "securityCheckTls": "مثال: افحص شهادة الموقع قبل إرسال بيانات المستخدم.",
+ "securityVerifyFileHash": "مثال: تأكد إن ملف التحديث لم يتغيّر.",
+ "securitySecureRandom": "مثال: ولّد كود تحقق من 6 أرقام."
 }

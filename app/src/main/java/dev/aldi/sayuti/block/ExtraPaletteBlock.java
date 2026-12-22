@@ -1247,6 +1247,21 @@ public class ExtraPaletteBlock {
                 }
                 return;
 
+            case 9:
+                // الأمن: كل البلوكات دي شغالة على الجهاز، ومفيش أي اتصال بأي سيرفر.
+                logicEditor.a("تشفير وتجزئة", getTitleBgColor());
+                logicEditor.a(" ", "securitySha256File");
+                logicEditor.a(" ", "securitySha256Text");
+                logicEditor.a(" ", "securityAesEncrypt");
+                logicEditor.a(" ", "securityAesDecrypt");
+                logicEditor.a(" ", "securitySecureRandom");
+                logicEditor.a("المفاتيح والشهادات", getTitleBgColor());
+                logicEditor.a(" ", "securityKeystoreGenerateKey");
+                logicEditor.a(" ", "securityKeystoreReadKey");
+                logicEditor.a(" ", "securityCheckTls");
+                logicEditor.a(" ", "securityVerifyFileHash");
+                return;
+
             case 8:
                 // الوقت: timers and calendar.
                 logicEditor.a(Helper.getResString(R.string.palette_category_time), getTitleBgColor());

@@ -425,5 +425,14 @@
  "progressdialogSetCanceledOutside": "يحدد هل تتقفل باللمس برّا.",
  "progressdialogSetStyle": "يحدد شكل نافذة التحميل (دايرة أو شريط).",
  "progressdialogShow": "يعرض نافذة التحميل.",
- "progressdialogDismiss": "يقفل نافذة التحميل."
+ "progressdialogDismiss": "يقفل نافذة التحميل.",
+ "securitySha256File": "يحسب بصمة SHA-256 لملف، وده بيستخدم في التحقق من سلامة الملفات.",
+ "securitySha256Text": "يحسب بصمة SHA-256 لنص، مفيدة للمقارنة بدون تخزين النص نفسه.",
+ "securityAesEncrypt": "يشفّر نص بمفتاح AES-GCM، والناتج نص Base64.",
+ "securityAesDecrypt": "يفك تشفير نص مشفّر بنفس المفتاح.",
+ "securityKeystoreGenerateKey": "يولّد مفتاح عشوائي ويحفظه في Android Keystore.",
+ "securityKeystoreReadKey": "يقرأ مفتاح من Keystore. مفاتيح Keystore عادة مش بتطلع برّا لأسباب أمنية في أندرويد.",
+ "securityCheckTls": "يفتح اتصال بالموقع ويقرأ شهادة TLS بتاعته.",
+ "securityVerifyFileHash": "يحسب بصمة الملف ويقارنها بالبصمة المتوقعة.",
+ "securitySecureRandom": "يولّد رقم عشوائي آمن، مناسب للمفاتيح والرموز."
 }
