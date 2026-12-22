@@ -941,4 +941,7 @@
     <string name="first_run_never">متظهرهاش تاني</string>
     <string name="first_run_start">تمام، يلا نبدأ</string>
     <string name="compile_error_arabic_header">شرح بالعربي:</string>
+    <string name="new_project_hint_app_name">اسم التطبيق اللي هيظهر على الموبايل</string>
+    <string name="new_project_hint_package_name">اسم الحزمة بالإنجليزي، زي com.my.app</string>
+    <string name="new_project_hint_project_name">اسم المشروع جوه البرنامج</string>
 </resources>

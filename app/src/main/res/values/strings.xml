@@ -963,4 +963,7 @@ ACTION_VIEW
     <string name="first_run_never">Do not show this again</string>
     <string name="first_run_start">Got it, let us start</string>
     <string name="compile_error_arabic_header">Explained in Arabic:</string>
+    <string name="new_project_hint_app_name">The app name people see on the phone</string>
+    <string name="new_project_hint_package_name">Package name in English, like com.my.app</string>
+    <string name="new_project_hint_project_name">The project name inside the app</string>
 </resources>
