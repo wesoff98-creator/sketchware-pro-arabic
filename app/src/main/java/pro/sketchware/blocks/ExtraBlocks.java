@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.ArabicSpecOrder;
 import a.a.a.eC;
 import a.a.a.jC;
 import mod.hilal.saif.activities.tools.ConfigActivity;
@@ -106,8 +105,7 @@ public class ExtraBlocks {
         map.put("code", code);
         map.put("color", color);
         map.put("palette", "-1");
-        // Display order for the pilot blocks; see a.a.a.ArabicSpecOrder.
-        map.put("spec", ArabicSpecOrder.display(name, spec));
+        map.put("spec", spec);
         return map;
     }
 
@@ -122,8 +120,7 @@ public class ExtraBlocks {
         map.put("code", code);
         map.put("color", color);
         map.put("palette", "-1");
-        // Display order for the pilot blocks; see a.a.a.ArabicSpecOrder.
-        map.put("spec", ArabicSpecOrder.display(name, spec));
+        map.put("spec", spec);
         map.put("spec2", spec2);
         return map;
     }

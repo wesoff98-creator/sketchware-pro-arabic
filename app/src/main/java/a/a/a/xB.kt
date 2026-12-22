@@ -163,6 +163,15 @@ object xB {
         specs[eventName] = ArabicSpecOrder.display(eventName, buildBlockSpec(context, "root_spec_" + lq.c(eventName), lq.b(eventName)))
     }
 
+    /** A copy of every spec currently registered, for the debug spec-order map. */
+    @JvmStatic
+    fun allSpecs(context: Context): Map<String, String> {
+        if (specs.isEmpty()) {
+            initializeSpecs(context)
+        }
+        return HashMap(specs)
+    }
+
     /** Drops the cached specs so the next lookup rebuilds them (debug sample uses this). */
     @JvmStatic
     fun clearSpecCache() {

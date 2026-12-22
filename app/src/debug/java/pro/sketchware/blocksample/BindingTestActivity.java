@@ -52,7 +52,14 @@ public class BindingTestActivity extends Activity {
         // The SHA-256 template carries its own %02x, so the generated line is shown from a block
         // whose template is a plain two-argument call.
         check("fileutilcopydir", " ", Arrays.asList(NUMBER, LIST), appSpecs, true);
+        // Shapes the two-parameter case does not cover: three parameters, and a block with two
+        // dropdowns plus two fields.
+        check("bluetoothConnectStartConnectionToUuid", " ",
+                Arrays.asList("FIELD_1", "FIELD_2", "FIELD_3"), appSpecs, true);
+        check("locationManagerRequestLocationUpdates", " ",
+                Arrays.asList("DROPDOWN_1", "DROPDOWN_2", "FIELD_1", "FIELD_2"), appSpecs, true);
 
+        dumpSpecOrder();
         Log.i(TAG, failed ? "RESULT FAIL" : "RESULT PASS");
         finish();
     }
@@ -109,6 +116,44 @@ public class BindingTestActivity extends Activity {
             } catch (Throwable t) {
                 Log.i(TAG, "generated: could not format code: " + t);
             }
+        }
+    }
+
+    /**
+     * Writes the spec-order map the repo keeps as documentation: every registered spec as it is
+     * authored (reading order) next to what the block view is handed (display order).
+     */
+    private void dumpSpecOrder() {
+        try {
+            ArabicSpecOrder.enabled = false;
+            xB.clearSpecCache();
+            Map<String, String> original = new java.util.TreeMap<>(xB.allSpecs(this));
+            ArabicSpecOrder.enabled = true;
+            xB.clearSpecCache();
+            Map<String, String> display = new java.util.TreeMap<>(xB.allSpecs(this));
+
+            StringBuilder json = new StringBuilder("{\n");
+            boolean first = true;
+            for (Map.Entry<String, String> entry : original.entrySet()) {
+                String key = entry.getKey();
+                if (!display.containsKey(key)) continue;
+                if (!first) json.append(",\n");
+                first = false;
+                json.append("  ").append(org.json.JSONObject.quote(key)).append(": {")
+                        .append("\"authored\": ").append(org.json.JSONObject.quote(entry.getValue())).append(", ")
+                        .append("\"display\": ").append(org.json.JSONObject.quote(display.get(key)))
+                        .append("}");
+            }
+            json.append("\n}\n");
+
+            java.io.File dir = getExternalFilesDir(null);
+            java.io.File out = new java.io.File(dir, "spec-order.json");
+            java.io.FileWriter writer = new java.io.FileWriter(out, false);
+            writer.write(json.toString());
+            writer.close();
+            Log.i(TAG, "spec-order written to " + out.getAbsolutePath() + " entries=" + original.size());
+        } catch (Throwable t) {
+            Log.i(TAG, "spec-order dump failed: " + t);
         }
     }
 

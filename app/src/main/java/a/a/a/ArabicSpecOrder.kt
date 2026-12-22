@@ -38,6 +38,12 @@ object ArabicSpecOrder {
         "initializeLogic"
     )
 
+    /**
+     * Stage 2: every block, not just the pilot. Set false to go back to the pilot-only set.
+     */
+    @JvmField
+    var allBlocks: Boolean = true
+
     /** Set false to render the unmodified specs, so the pilot screen can show before and after. */
     @JvmField
     @Volatile
@@ -45,7 +51,8 @@ object ArabicSpecOrder {
 
     /** True when this block's spec is written in display order, so its fields are reversed too. */
     @JvmStatic
-    fun transforms(key: String?): Boolean = enabled && key != null && PILOT.contains(key)
+    fun transforms(key: String?): Boolean =
+        enabled && key != null && (allBlocks || PILOT.contains(key))
 
     /**
      * The parameters in the order the block's child views hold them. A saved block stores them in

@@ -1,5 +1,6 @@
 package mod.hey.studios.editor.manage.block.v2;
 
+import a.a.a.ArabicSpecOrder;
 import com.google.android.material.color.MaterialColors;
 
 import android.content.Context;
@@ -66,6 +67,7 @@ public class BlockLoader {
 
                 for (ExtraBlockInfo info : extraBlocks) {
                     if (block_name.equals(info.getName())) {
+                        info.setSpec(ArabicSpecOrder.display(info.getName(), info.getSpec()));
                         return info;
                     }
                 }
@@ -127,7 +129,9 @@ public class BlockLoader {
                 Object spec = map.get("spec");
 
                 if (spec instanceof String) {
-                    info.setSpec((String) spec);
+                    // Every spec is authored in reading order; the block view lays it out left to
+                    // right, so it is handed the words in display order. See a.a.a.ArabicSpecOrder.
+                    info.setSpec(ArabicSpecOrder.display(info.getName(), (String) spec));
                 }
             }
 

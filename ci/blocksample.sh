@@ -60,6 +60,9 @@ adb logcat -d -v brief > blocks/03-binding-log.txt || true
 grep -a 'BINDING' blocks/03-binding-log.txt > blocks/03-binding.txt || true
 cat blocks/03-binding.txt
 grep -aq 'RESULT PASS' blocks/03-binding.txt || { echo "BINDING CHECK FAILED"; exit 1; }
+# The spec-order map the repo keeps as documentation.
+adb pull /sdcard/Android/data/pro.sketchware/files/spec-order.json blocks/spec-order.json 2>/dev/null || true
+wc -c blocks/spec-order.json 2>/dev/null || true
 
 exit 0
 
