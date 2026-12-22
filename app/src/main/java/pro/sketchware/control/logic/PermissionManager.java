@@ -8,6 +8,8 @@ import java.util.Map.Entry;
 import a.a.a.Jx;
 import a.a.a.jC;
 import a.a.a.jq;
+import com.besome.sketch.Config;
+import mod.hey.studios.project.ProjectSettings;
 
 public class PermissionManager {
 
@@ -18,6 +20,20 @@ public class PermissionManager {
     public PermissionManager(String id, String javaName) {
         this.javaName = javaName;
         sc_id = id;
+    }
+
+    /**
+     * The target SDK the generated app will be built with. Permissions the platform refuses to
+     * grant at that level must not be requested, or the generated app asks on every launch.
+     */
+    private int targetSdkVersion() {
+        try {
+            return Integer.parseInt(new ProjectSettings(sc_id)
+                    .getValue(ProjectSettings.SETTING_TARGET_SDK_VERSION,
+                            String.valueOf(Config.VAR_DEFAULT_TARGET_SDK_VERSION)));
+        } catch (Exception e) {
+            return Config.VAR_DEFAULT_TARGET_SDK_VERSION;
+        }
     }
 
     private ArrayList<String> addedPermissions() {
@@ -87,10 +103,14 @@ public class PermissionManager {
                 addPerm.add("Manifest.permission.CAMERA");
             }
             if ((var1 & jq.PERMISSION_READ_EXTERNAL_STORAGE) == jq.PERMISSION_READ_EXTERNAL_STORAGE) {
-                checkPerm.add("ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_DENIED");
-                addPerm.add("Manifest.permission.READ_EXTERNAL_STORAGE");
+                String readPermission = targetSdkVersion() >= 33
+                        ? "Manifest.permission.READ_MEDIA_IMAGES"
+                        : "Manifest.permission.READ_EXTERNAL_STORAGE";
+                checkPerm.add("ContextCompat.checkSelfPermission(this, " + readPermission + ") == PackageManager.PERMISSION_DENIED");
+                addPerm.add(readPermission);
             }
-            if ((var1 & jq.PERMISSION_WRITE_EXTERNAL_STORAGE) == jq.PERMISSION_WRITE_EXTERNAL_STORAGE) {
+            if ((var1 & jq.PERMISSION_WRITE_EXTERNAL_STORAGE) == jq.PERMISSION_WRITE_EXTERNAL_STORAGE
+                    && targetSdkVersion() < 30) {
                 checkPerm.add("ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_DENIED");
                 addPerm.add("Manifest.permission.WRITE_EXTERNAL_STORAGE");
             }
@@ -135,10 +155,14 @@ public class PermissionManager {
                 addPerm.add("Manifest.permission.CAMERA");
             }
             if ((var1 & jq.PERMISSION_READ_EXTERNAL_STORAGE) == jq.PERMISSION_READ_EXTERNAL_STORAGE) {
-                checkPerm.add("checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_DENIED");
-                addPerm.add("Manifest.permission.READ_EXTERNAL_STORAGE");
+                String readPermission = targetSdkVersion() >= 33
+                        ? "Manifest.permission.READ_MEDIA_IMAGES"
+                        : "Manifest.permission.READ_EXTERNAL_STORAGE";
+                checkPerm.add("checkSelfPermission(" + readPermission + ") == PackageManager.PERMISSION_DENIED");
+                addPerm.add(readPermission);
             }
-            if ((var1 & jq.PERMISSION_WRITE_EXTERNAL_STORAGE) == jq.PERMISSION_WRITE_EXTERNAL_STORAGE) {
+            if ((var1 & jq.PERMISSION_WRITE_EXTERNAL_STORAGE) == jq.PERMISSION_WRITE_EXTERNAL_STORAGE
+                    && targetSdkVersion() < 30) {
                 checkPerm.add("checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_DENIED");
                 addPerm.add("Manifest.permission.WRITE_EXTERNAL_STORAGE");
             }

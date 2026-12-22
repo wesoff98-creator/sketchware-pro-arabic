@@ -87,6 +87,22 @@ public class Ix {
     }
 
     /**
+     * Same as {@link #writePermission(XmlBuilder, String)} but caps the permission at the given API
+     * level, which is how a deprecated permission is declared so it is only requested on the
+     * Android versions that still honour it.
+     */
+    private void writePermissionWithMaxSdkVersion(XmlBuilder manifestTag, String permissionName, int maxSdkVersion) {
+        if (addedPermissions.contains(permissionName)) {
+            return;
+        }
+        XmlBuilder usesPermissionTag = new XmlBuilder("uses-permission");
+        usesPermissionTag.addAttribute("android", "name", permissionName);
+        usesPermissionTag.addAttribute("android", "maxSdkVersion", String.valueOf(maxSdkVersion));
+        manifestTag.addChildNode(usesPermissionTag);
+        addedPermissions.add(permissionName);
+    }
+
+    /**
      * Adds Firebase metadata to AndroidManifest.
      *
      * @param applicationTag AndroidManifest {@link XmlBuilder} object
@@ -428,10 +444,22 @@ public class Ix {
                 writePermission(a, Manifest.permission.CAMERA);
             }
             if (c.hasPermission(jq.PERMISSION_READ_EXTERNAL_STORAGE)) {
-                writePermission(a, Manifest.permission.READ_EXTERNAL_STORAGE);
+                // From Android 13 the legacy read permission no longer grants media access; apps must
+                // ask for the per-type permissions instead. Keep the legacy one capped so older
+                // devices still work, and add the modern one for 33+.
+                if (targetSdkVersion >= 33) {
+                    writePermission(a, Manifest.permission.READ_MEDIA_IMAGES);
+                    writePermissionWithMaxSdkVersion(a, Manifest.permission.READ_EXTERNAL_STORAGE, 32);
+                } else {
+                    writePermission(a, Manifest.permission.READ_EXTERNAL_STORAGE);
+                }
             }
             if (c.hasPermission(jq.PERMISSION_WRITE_EXTERNAL_STORAGE)) {
-                writePermission(a, Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                // WRITE_EXTERNAL_STORAGE is never granted to an app targeting Android 11 or newer.
+                // Emitting it only makes the generated app ask for a permission it can never hold.
+                if (targetSdkVersion < 30) {
+                    writePermissionWithMaxSdkVersion(a, Manifest.permission.WRITE_EXTERNAL_STORAGE, 29);
+                }
             }
             if (c.hasPermission(jq.PERMISSION_RECORD_AUDIO)) {
                 writePermission(a, Manifest.permission.RECORD_AUDIO);

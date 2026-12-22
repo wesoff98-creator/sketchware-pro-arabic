@@ -1,46 +1,38 @@
 #!/usr/bin/env bash
-# Installs the generated-style camera sample and drives its permission flow on the emulator.
+# Runs the generated-style camera sample (before) and the fixed-emission sample (after) on API 35.
 set -x
 mkdir -p cams
-PKG=com.sample.camera
-ACT=$PKG/.MainActivity
-adb install -r camsample-apk/*.apk
-adb shell pm clear $PKG >/dev/null 2>&1
-adb shell am start -W -n $ACT
-sleep 5
-adb exec-out screencap -p > cams/10-launch.png
-adb shell uiautomator dump /sdcard/c1.xml >/dev/null 2>&1; adb pull /sdcard/c1.xml cams/ui-10-launch.xml 2>/dev/null
-adb logcat -d -v threadtime | grep -i 'CamSample\|permission' > cams/log-10-launch.txt
-adb shell dumpsys package $PKG | grep -Ei 'granted|CAMERA|STORAGE' | head -30 > cams/11-perms.txt
 
-# tap the "Take picture" button if present
-COORD=$(python3 - <<'PY'
-import re,sys
-try:
-    x=open('/downloads/../cams/ui-10-launch.xml').read()
-except Exception:
-    x=open('cams/ui-10-launch.xml').read()
-m=re.search(r'text="Take picture"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
-if m:
-    a,b,c,d=map(int,m.groups()); print((a+c)//2,(b+d)//2)
-PY
-)
-if [ -n "$COORD" ]; then adb shell input tap $COORD; sleep 4; fi
-adb exec-out screencap -p > cams/12-after-tap.png
-adb shell uiautomator dump /sdcard/c2.xml >/dev/null 2>&1; adb pull /sdcard/c2.xml cams/ui-12-after-tap.xml 2>/dev/null
+dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "$1" >/dev/null 2>&1; }
+tap_labels() { local xml=$1; shift; local c; c=$(python3 ci/tap.py "$xml" "$@") && adb shell input tap $c && return 0; return 1; }
 
-# if a system permission dialog is up, tap the allow button
-COORD2=$(python3 - <<'PY'
-import re
-x=open('cams/ui-12-after-tap.xml').read()
-for label in ("While using the app","Only this time","Allow","ALLOW"):
-    m=re.search(r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%label,x)
-    if m:
-        a,b,c,d=map(int,m.groups()); print((a+c)//2,(b+d)//2); break
-PY
-)
-if [ -n "$COORD2" ]; then adb shell input tap $COORD2; sleep 4; fi
-adb exec-out screencap -p > cams/13-after-allow.png
-adb shell uiautomator dump /sdcard/c3.xml >/dev/null 2>&1; adb pull /sdcard/c3.xml cams/ui-13-after-allow.xml 2>/dev/null
-adb logcat -d -v threadtime | grep -i 'CamSample\|permission\|Camera\|ActivityTaskManager' > cams/log-13-final.txt
-adb shell dumpsys package $PKG | grep -Ei 'granted' | head -30 > cams/14-perms-after.txt
+run_app() {
+  local pkg=$1 label=$2 apk=$3 tag=$4
+  adb install -r "camsample-apk/$apk"
+  adb shell pm clear "$pkg" >/dev/null 2>&1
+  adb shell am start -W -n "$pkg/.MainActivity"
+  sleep 6
+  dump "cams/${label}-1-launch.xml"; adb exec-out screencap -p > "cams/${label}-1-launch.png"
+  adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-log-launch.txt"
+  # accept the system permission dialog if it is up
+  tap_labels "cams/${label}-1-launch.xml" "While using the app" "Only this time" "ALLOW" "Allow" || true
+  sleep 4
+  dump "cams/${label}-2-after-allow.xml"; adb exec-out screencap -p > "cams/${label}-2-after-allow.png"
+  # press the camera button
+  if tap_labels "cams/${label}-2-after-allow.xml" "Take picture" "TAKE PICTURE"; then
+    sleep 6
+    adb exec-out screencap -p > "cams/${label}-3-camera.png"
+    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' > "cams/${label}-3-focus.txt"
+    adb shell input keyevent KEYCODE_BACK; sleep 2
+  fi
+  # relaunch: does it ask for permissions again?
+  adb shell am force-stop "$pkg"
+  adb shell am start -W -n "$pkg/.MainActivity"
+  sleep 5
+  dump "cams/${label}-4-relaunch.xml"; adb exec-out screencap -p > "cams/${label}-4-relaunch.png"
+  adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-log-final.txt"
+  adb shell dumpsys package "$pkg" | grep -Ei 'android.permission.(CAMERA|READ|WRITE)' | head -10 > "cams/${label}-perms.txt"
+}
+
+run_app com.sample.camera before app-debug.apk CamSample
+run_app com.sample.camerafixed after app-debug.apk CamSampleFixed

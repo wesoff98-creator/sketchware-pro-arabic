@@ -83,14 +83,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Build sample
+      - name: Build samples
         run: |
           chmod +x gradlew
-          ./gradlew :camsample:assembleDebug --stacktrace
+          ./gradlew :camsample:assembleDebug :camsamplefixed:assembleDebug --stacktrace
       - name: Collect APK
         run: |
           mkdir -p camsample-apk
-          cp camsample/build/outputs/apk/debug/*.apk camsample-apk/
+          cp camsample/build/outputs/apk/debug/*.apk camsample-apk/app-debug.apk
+          cp camsamplefixed/build/outputs/apk/debug/app-debug.apk camsample-apk/app-fixed-debug.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
