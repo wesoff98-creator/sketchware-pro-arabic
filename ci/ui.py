@@ -139,7 +139,8 @@ def main():
         # Clear an "isn't responding" system dialog, which otherwise eats every later tap.
         for _ in range(3):
             xml = dump_xml()
-            n = find(xml, r'aerr_wait|Wait|انتظار', ("rid", "text"))
+            # "Close app" actually clears the dialog; "Wait" leaves a frozen launcher behind.
+            n = find(xml, r'aerr_close|Close app|إغلاق التطبيق', ("rid", "text"))
             if not n:
                 print("NO_ANR")
                 sys.exit(0)
