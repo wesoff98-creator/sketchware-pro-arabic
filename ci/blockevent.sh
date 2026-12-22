@@ -23,21 +23,18 @@ FX=$(( W * 88 / 100 )); FY=$(( H * 93 / 100 ))
 adb shell input tap $FX $FY || true
 sleep 3
 shot 02-palette-open
-# Pick a category, then a block: a tap on a palette block puts it on the canvas.
-for cat in 'المنطق' 'الواجهة' 'الوقت' 'الجهاز'; do
-  $UI tap "$cat" >/dev/null 2>&1 && break
-  sleep 1
-done
+# A tap on a palette block puts it on the canvas. The palette already lists the first category.
+$UI tap 'الظهور' >/dev/null 2>&1 || true
+sleep 3
+shot 03-first-block
+$UI tap 'الظهور' >/dev/null 2>&1 || true
+sleep 3
+shot 04-second-block
+# A second category, so a block from elsewhere is also placed.
+$UI tap 'المنطق' >/dev/null 2>&1 || true
 sleep 2
-shot 03-category
-for block in 'توست' 'أظهر رسالة' 'انتظر' 'إذا'; do
-  if $UI tap "$block" >/dev/null 2>&1; then break; fi
-  sleep 1
-done
+$UI tap 'توست' >/dev/null 2>&1 || true
 sleep 3
-shot 04-first-block
-$UI tap "$block" >/dev/null 2>&1 || true
-sleep 3
-shot 05-second-block
+shot 05-third-block
 adb logcat -d -v threadtime > ev/logcat.txt || true
 exit 0
