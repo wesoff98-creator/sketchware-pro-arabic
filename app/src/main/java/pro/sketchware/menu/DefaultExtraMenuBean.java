@@ -53,6 +53,30 @@ public class DefaultExtraMenuBean {
             case "cv_language" -> "اللغة";
             case "import" -> "استيراد";
             case "permissions" -> "الأذونات";
+            case "Permission" -> "الأذونات";
+            case "visible" -> "الظهور";
+            case "Command" -> "الأمر";
+            case "MenuItem" -> "عنصر القائمة";
+            case "File" -> "ملف";
+            case "LayoutParam" -> "المقاس";
+            case "ResString" -> "نص المورد";
+            case "SignButtonColor" -> "اللون";
+            case "SignButtonSize" -> "الحجم";
+            case "intent" -> "النقل";
+            case "list" -> "قائمة";
+            case "listStr" -> "قائمة نصوص";
+            case "listMap" -> "قائمة عناصر";
+            case "varMap" -> "خريطة قيم";
+            case "view" -> "عنصر";
+            case "activity" -> "الشاشة";
+            case "resource" -> "المورد";
+            case "resource_bg" -> "صورة الخلفية";
+            case "drawable" -> "الشكل";
+            case "color" -> "اللون";
+            case "inputOnly" -> "الكود";
+            case "type" -> "النوع";
+            case "map" -> "الخريطة";
+            case "Box Mode" -> "شكل الصندوق";
             default -> menuName;
         };
     }
@@ -131,7 +155,6 @@ public class DefaultExtraMenuBean {
                     }
                 }
             }
-            case "til_box_mode" -> {
                 title = "Select box mode";
                 menus.addAll(Arrays.asList(uq.TIL_BOX_MODE));
             }
