@@ -122,7 +122,7 @@ public class MainActivity extends AppCompatActivity {
           _ok = _sb.toString().equalsIgnoreCase(_hash);
         } catch (Exception _e) { _ok = false; }
 
-        // securitySecureRandom
-        new java.security.SecureRandom().nextInt(1000000)
+        // securitySecureRandom - a type "d" block is an expression, so the sample assigns it
+        int _rnd = new java.security.SecureRandom().nextInt(1000000);
     }
 }
