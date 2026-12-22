@@ -43,6 +43,9 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.addView(label("نفس البلوك مع عكس اتجاه العرض (اقتراح للقراءة العربية):"));
         root.addView(blockMirrored());
 
+        root.addView(label("نفس البلوك: قياس LTR ثم اتجاه RTL بعرض ثابت (اقتراح ٢):"));
+        root.addView(blockMeasuredThenRtl());
+
         setContentView(root);
     }
 
@@ -66,6 +69,27 @@ public class BlockSampleActivity extends AppCompatActivity {
         mirror(block, true);
         container.addView(block, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return container;
+    }
+
+    /**
+     * Measures the block while it is laid out left to right, so it gets its full natural width,
+     * then switches it to right to left and pins that measured size. If the words move to the
+     * right without collapsing, this is the fix for the Arabic word order.
+     */
+    private ViewGroup blockMeasuredThenRtl() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(8, 8, 8, 8);
+        Rs block = new Rs(this, -1, SPEC, " ", "", "securitySha256File");
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        int spec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        block.measure(spec, spec);
+        int width = block.getMeasuredWidth();
+        int height = block.getMeasuredHeight();
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.addView(block, new LinearLayout.LayoutParams(width, height));
         return container;
     }
 
