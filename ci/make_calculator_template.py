@@ -33,7 +33,8 @@ def component(cid, ctype, index, text, text_size, width, height, gravity=0):
             "paddingLeft": 0, "paddingRight": 0, "paddingTop": 0, "weight": 0, "weightSum": 0,
             "width": width,
         },
-        "max": 100, "parentAttributes": {}, "parentType": -1, "preIndex": 0, "preParentType": 0,
+        "max": 100, "name": cid, "parent": "root", "parentAttributes": {}, "parentType": -1,
+        "preId": "", "preIndex": 0, "preParent": "", "preParentType": 0,
         "progress": 0, "progressStyle": "?android:progressBarStyle", "scaleX": 1.0, "scaleY": 1.0,
         "spinnerMode": 1,
         "text": {
