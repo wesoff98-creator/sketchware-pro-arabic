@@ -25,4 +25,19 @@ adb pull /sdcard/b.xml blocks/01-block.xml >/dev/null 2>&1 || true
 adb logcat -d -v threadtime > blocks/01-logcat-full.txt || true
 grep -i -E 'AndroidRuntime|FATAL' blocks/01-logcat-full.txt > blocks/01-log.txt || true
 adb shell dumpsys window | grep mCurrentFocus > blocks/01-focus.txt || true
+
+# The compile log screen with a sample failing build, to see the Arabic explanation on the real UI.
+adb shell appops set pro.sketchware MANAGE_EXTERNAL_STORAGE allow || true
+adb shell am force-stop pro.sketchware
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.CompileLogSampleActivity
+sleep 6
+adb shell uiautomator dump /sdcard/c.xml >/dev/null 2>&1 || true
+adb pull /sdcard/c.xml /tmp/c.xml >/dev/null 2>&1 || true
+if grep -q "isn.t responding" /tmp/c.xml 2>/dev/null; then
+  if C=$(python3 ci/tap.py /tmp/c.xml "Close app"); then adb shell input tap $C; sleep 3; fi
+fi
+adb exec-out screencap -p > blocks/02-compile-log.png
+adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1 || true
+adb pull /sdcard/d.xml blocks/02-compile-log.xml >/dev/null 2>&1 || true
+
 exit 0

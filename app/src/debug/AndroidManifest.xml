@@ -6,5 +6,9 @@
             android:name=".blocksample.BlockSampleActivity"
             android:exported="true"
             android:label="BlockSample" />
+        <activity
+            android:name=".blocksample.CompileLogSampleActivity"
+            android:exported="true"
+            android:label="CompileLogSample" />
     </application>
 </manifest>
