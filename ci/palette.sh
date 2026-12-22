@@ -77,3 +77,15 @@ for cat in "${CATS[@]}"; do
 done
 
 adb logcat -d -v threadtime > shots/logcat.txt
+
+# 7. Drag the first block of the security category onto the canvas. The palette previews lay
+#    the words of a spec out left to right, so this shows how a *placed* block reads.
+$UI tap 'الأمن' || true
+sleep 2
+shot 09-before-drag
+adb shell input swipe 400 1888 350 900 1200 || true
+sleep 4
+shot 10-canvas-block
+adb shell input swipe 400 1888 300 1200 1500 || true
+sleep 4
+shot 11-canvas-block-2
