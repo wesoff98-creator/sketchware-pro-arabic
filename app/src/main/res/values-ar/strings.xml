@@ -940,4 +940,5 @@
     <string name="first_run_note">مفيش حاجة إجبارية، وكل خطوة تقدر ترجع فيها.</string>
     <string name="first_run_never">متظهرهاش تاني</string>
     <string name="first_run_start">تمام، يلا نبدأ</string>
+    <string name="compile_error_arabic_header">شرح بالعربي:</string>
 </resources>

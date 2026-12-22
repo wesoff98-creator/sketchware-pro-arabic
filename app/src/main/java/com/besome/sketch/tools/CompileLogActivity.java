@@ -20,6 +20,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import mod.hey.studios.util.CompileLogHelper;
 import mod.hey.studios.util.Helper;
+import mod.jbk.diagnostic.CompileErrorArabic;
 import mod.jbk.diagnostic.CompileErrorSaver;
 import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
 import pro.sketchware.databinding.CompileLogBinding;
@@ -124,8 +125,28 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         binding.optionsLayout.setVisibility(View.VISIBLE);
         binding.noContentLayout.setVisibility(View.GONE);
 
-        binding.tvCompileLog.setText(CompileLogHelper.getColoredLogs(this, error));
+        binding.tvCompileLog.setText(withArabicExplanation(error));
         binding.tvCompileLog.setTextIsSelectable(true);
+    }
+
+    /**
+     * Puts a short Arabic explanation above the raw log. The compiler's own English stays
+     * underneath, unchanged and selectable, so nothing is hidden.
+     */
+    private CharSequence withArabicExplanation(String error) {
+        java.util.List<String> explanations = CompileErrorArabic.explain(error);
+        CharSequence coloredLog = CompileLogHelper.getColoredLogs(this, error);
+        if (explanations.isEmpty()) {
+            return coloredLog;
+        }
+        android.text.SpannableStringBuilder builder = new android.text.SpannableStringBuilder();
+        builder.append(Helper.getResString(R.string.compile_error_arabic_header)).append("\n");
+        for (String explanation : explanations) {
+            builder.append("• ").append(explanation).append("\n");
+        }
+        builder.append("\n");
+        builder.append(coloredLog);
+        return builder;
     }
 
     private void applyLogViewerPreferences() {

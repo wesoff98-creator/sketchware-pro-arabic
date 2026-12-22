@@ -49,6 +49,39 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleRelease --stacktrace -x uploadCrashlyticsMappingFileRelease
+      - name: Check the Arabic error explanations
+        run: |
+          mkdir -p /tmp/ce
+          cp app/src/main/java/mod/jbk/diagnostic/CompileErrorArabic.java /tmp/ce/
+          cat > /tmp/ce/Check.java <<'JAVA'
+          import mod.jbk.diagnostic.CompileErrorArabic;
+          import java.util.List;
+
+          public class Check {
+              static void need(boolean condition, String message) {
+                  if (!condition) throw new AssertionError(message);
+              }
+
+              public static void main(String[] args) {
+                  List<String> symbol = CompileErrorArabic.explain(
+                          "MainActivity.java:12: error: cannot find symbol\n  symbol: variable counter");
+                  need(!symbol.isEmpty(), "cannot find symbol was not explained");
+                  need(symbol.get(0).contains("اسم"), "wrong explanation: " + symbol.get(0));
+
+                  need(CompileErrorArabic.explain(null).isEmpty(), "null log produced an explanation");
+                  need(CompileErrorArabic.explain("").isEmpty(), "empty log produced an explanation");
+                  need(CompileErrorArabic.explain("BUILD SUCCESSFUL in 12s").isEmpty(), "a clean log was explained");
+                  need(!CompileErrorArabic.explain("error: reached end of file while parsing").isEmpty(),
+                          "parse error was not explained");
+                  need(!CompileErrorArabic.explain("Something error happened").isEmpty(),
+                          "a generic error got no fallback");
+                  System.out.println("arabic error explanations OK: " + symbol.get(0));
+              }
+          }
+          JAVA
+          javac -d /tmp/ce /tmp/ce/CompileErrorArabic.java /tmp/ce/Check.java
+          java -cp /tmp/ce Check
+
       - name: Collect APK
         run: |
           mkdir -p out
