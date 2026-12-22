@@ -1007,6 +1007,12 @@ public class ExtraPaletteBlock {
             return;
 
             case 7:
+                logicEditor.a("تيليجرام", getTitleBgColor());
+                logicEditor.a(" ", "telegramSendMessage");
+                logicEditor.a(" ", "telegramSendInlineButtons");
+                logicEditor.a(" ", "telegramSendPhoto");
+                logicEditor.a(" ", "telegramSendFile");
+                logicEditor.a(" ", "telegramGetLastMessage");
                 logicEditor.b(Helper.getResString(R.string.component_title_add_component), "componentAdd");
                 logicEditor.a(" ", "changeStatebarColour");
                 logicEditor.a(" ", "LightStatusBar");
