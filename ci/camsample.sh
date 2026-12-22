@@ -32,6 +32,7 @@ grant_and_run() {
   adb shell dumpsys package "$pkg" | grep -E 'android.permission.(CAMERA|READ|WRITE)' | head -8 > "cams/${label}-perms.txt"
   # press the camera button and see whether the capture activity actually opens
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "cams/${label}-3-ui.xml" >/dev/null 2>&1
+  adb logcat -c
   if C=$(python3 ci/tap.py "cams/${label}-3-ui.xml" "TAKE PICTURE" "Take picture"); then
     echo "tapping at $C" > "cams/${label}-3-tap.txt"
     adb shell input tap $C
@@ -40,7 +41,8 @@ grant_and_run() {
     sleep 6
     adb exec-out screencap -p > "cams/${label}-3-camera.png"
     adb shell dumpsys window | grep -E 'mCurrentFocus' > "cams/${label}-3-focus.txt"
-    adb logcat -d -v threadtime | grep -i -E "$tag|camera|ActivityTaskManager.*START" | tail -30 > "cams/${label}-3-camera-log.txt"
+    adb logcat -d -v threadtime > "cams/${label}-3-camera-log-full.txt"
+    grep -i -E "$tag|Camera|ActivityTaskManager.*START" "cams/${label}-3-camera-log-full.txt" | tail -40 > "cams/${label}-3-camera-log.txt"
     adb shell input keyevent KEYCODE_BACK
   fi
 }
