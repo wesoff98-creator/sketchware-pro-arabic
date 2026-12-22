@@ -20,7 +20,13 @@ grant_and_run() {
   adb shell am start -W -n "$pkg/.MainActivity"
   sleep 6
   adb exec-out screencap -p > "cams/${label}-1-launch.png"
+  # the capture activity is on top now: press the shutter (centre-bottom of a 1080x2400 screen)
+  sleep 3
+  adb shell input tap 540 2205
+  sleep 6
+  adb exec-out screencap -p > "cams/${label}-1b-after-shutter.png"
   adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-1-launch-log.txt"
+  grep -i 'onActivityResult\|captured image' "cams/${label}-1-launch-log.txt" >> "cams/${label}-1-capture-result.txt"
   # second launch: does it ask for permissions again even though they are granted?
   adb shell am force-stop "$pkg"
   adb logcat -c

@@ -67,6 +67,17 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        Log.i(TAG, "onActivityResult code=" + requestCode + " result=" + resultCode
+                + " hasData=" + (data != null) + " hasExtra=" + (data != null && data.getExtras() != null));
+        if (data != null && data.getExtras() != null && data.getExtras().get("data") != null) {
+            Object bitmap = data.getExtras().get("data");
+            Log.i(TAG, "captured image: " + bitmap.getClass().getName());
+        }
+    }
+
     private void takePicture() {
         Log.i(TAG, "takePicture: launching ACTION_IMAGE_CAPTURE");
         try {
