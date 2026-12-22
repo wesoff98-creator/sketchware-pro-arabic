@@ -97,6 +97,10 @@ done
 adb shell input motionevent UP 400 1000 || true
 sleep 4
 shot 10-canvas-block
+# Android's own drag-and-drop gesture, which holds before moving.
+adb shell input draganddrop 400 1888 400 1000 900 || true
+sleep 4
+shot 10b-canvas-draganddrop
 $UI tap 'menu_block_helper' || true
 sleep 3
 shot 11-block-helper
