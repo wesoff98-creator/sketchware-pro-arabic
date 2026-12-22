@@ -52,6 +52,9 @@ public class BlockSampleActivity extends AppCompatActivity {
         root.addView(label("نفس البلوك مع عكس مواضع الكلمات بعد الرسم (اقتراح ٤):"));
         root.addView(blockMirroredPositions());
 
+        root.addView(label("نفس البلوك بنص معكوس ترتيب كلماته (اقتراح ٥):"));
+        root.addView(blockReversedSpec());
+
         setContentView(root);
     }
 
@@ -96,6 +99,25 @@ public class BlockSampleActivity extends AppCompatActivity {
         int height = block.getMeasuredHeight();
         block.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         container.addView(block, new LinearLayout.LayoutParams(width, height));
+        return container;
+    }
+
+    /** Builds the same block from a spec whose words are written in reverse order. */
+    private ViewGroup blockReversedSpec() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(8, 8, 8, 8);
+        String[] words = SPEC.split(" ");
+        StringBuilder reversed = new StringBuilder();
+        for (int i = words.length - 1; i >= 0; i--) {
+            reversed.append(words[i]);
+            if (i > 0) reversed.append(' ');
+        }
+        Rs block = new Rs(this, -1, reversed.toString(), " ", "", "securitySha256File");
+        block.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        container.addView(block, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return container;
     }
 
