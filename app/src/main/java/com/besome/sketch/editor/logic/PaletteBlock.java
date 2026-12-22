@@ -56,7 +56,7 @@ public class PaletteBlock extends LinearLayout {
         view.setLayoutParams(getLayoutParams(8.0F));
         binding.blockBuilder.addView(view);
         Rs blockView = new Rs(context, -1, var1, var2, var3);
-        blockView.setContentDescription(generateContentDescription(var3));
+        blockView.setContentDescription(arabicDescription(var3));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
         addHelp(var3);
@@ -68,7 +68,7 @@ public class PaletteBlock extends LinearLayout {
         view.setLayoutParams(getLayoutParams(8.0F));
         binding.blockBuilder.addView(view);
         Rs blockView = new Rs(context, -1, var1, var2, var3, var4);
-        blockView.setContentDescription(generateContentDescription(var4));
+        blockView.setContentDescription(arabicDescription(var4));
         blockView.setBlockType(1);
         binding.blockBuilder.addView(blockView);
         addHelp(var4);
@@ -157,6 +157,15 @@ public class PaletteBlock extends LinearLayout {
             exampleView.setPadding((int) (f * 6.0F), 0, (int) (f * 6.0F), (int) (f * 6.0F));
             binding.blockBuilder.addView(exampleView);
         }
+    }
+
+    /**
+     * Screen readers used to get the raw op-code turned into words ("security Sha256 File").
+     * Prefer the Arabic explanation so the palette speaks Arabic like the rest of the app.
+     */
+    private String arabicDescription(String opCode) {
+        String help = BlockHelpAr.forOpCode(context, opCode);
+        return help != null ? help : generateContentDescription(opCode);
     }
 
     private String generateContentDescription(String name) {
