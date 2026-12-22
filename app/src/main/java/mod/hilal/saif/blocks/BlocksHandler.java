@@ -51,10 +51,7 @@ public class BlocksHandler {
                         + "BpWI8U4flOpx8Ke66QTlZYBA_NEusQ7BN-D0wvZs7ArsRfi0.EP3Php97kjdMCs*/");
         hashMap.put("color", "#493F5A");
         hashMap.put("palette", "0");
-        hashMap.put(
-                "spec",
-                "Java Command Block: reference %s distance %d frontend %d backend %d command"
-                        + " %m.Command");
+        hashMap.put("spec", "بلوك أوامر جافا: مرجع %s مسافة %d أمامي %d خلفي %d الأمر %m.Command");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -74,10 +71,7 @@ public class BlocksHandler {
                         + "Ui5_PNTJb21WO6OuGwQ3psk3su1LIvyXo_OAol-kVQBC5jtN_DcPLaRCJ0yXp*/");
         hashMap.put("color", "#493F5A");
         hashMap.put("palette", "0");
-        hashMap.put(
-                "spec",
-                "XML Command Block: reference %s distance %d frontend %d backend %d command"
-                        + " %m.Command xml name %s.inputOnly");
+        hashMap.put("spec", "بلوك أوامر XML: مرجع %s مسافة %d أمامي %d خلفي %d الأمر %m.Command اسم ملف xml %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -94,7 +88,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "When %m.view clicked");
+        hashMap.put("spec", "لما يتم الضغط على %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -109,8 +103,7 @@ public class BlocksHandler {
                         + "_view.setLayoutParams(_lp);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "7");
-        hashMap.put(
-                "spec", "set RecyclerViewLayoutParams width %m.LayoutParam height %m.LayoutParam");
+        hashMap.put("spec", "اضبط مقاسات RecyclerView العرض %m.LayoutParam الطول %m.LayoutParam");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -120,7 +113,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.invalidateViews();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview invalidate views");
+        hashMap.put("spec", "%m.listview حدّث العناصر");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -130,7 +123,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addHeaderView(%s,%s,%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview add Header view %m.view data %s selectable? %b");
+        hashMap.put("spec", "%m.listview ضيف رأس %m.view بيانات %s يتحدد؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -140,7 +133,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addFooterView(%s,%s,%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview add Footer view %m.view data %s selectable? %b");
+        hashMap.put("spec", "%m.listview ضيف تذييل %m.view بيانات %s يتحدد؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -150,7 +143,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeHeaderView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview remove Header %m.view");
+        hashMap.put("spec", "%m.listview شيل الرأس %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -160,7 +153,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeFooterView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview remove Footer %m.view");
+        hashMap.put("spec", "%m.listview شيل التذييل %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -170,7 +163,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s = new ProgressDialog(%s.this);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.progressdialog Create in %m.activity");
+        hashMap.put("spec", "%m.progressdialog اعمل نافذة تحميل في %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -180,7 +173,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelection((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.listview set selection %d");
+        hashMap.put("spec", "%m.listview اختر العنصر رقم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -190,7 +183,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setInputType(InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext disable suggestions");
+        hashMap.put("spec", "%m.edittext اقفل اقتراحات الكيبورد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -200,7 +193,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLines(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set lines %d");
+        hashMap.put("spec", "%m.edittext اضبط عدد السطور %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -210,7 +203,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSingleLine(%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext singleLine? %b");
+        hashMap.put("spec", "%m.edittext سطر واحد؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -220,7 +213,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setError(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext show error %s");
+        hashMap.put("spec", "%m.edittext اعرض رسالة خطأ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -230,7 +223,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).selectAll();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext select all text");
+        hashMap.put("spec", "%m.edittext حدد كل النص");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -240,7 +233,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setSelection((int)%s, (int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set selection start %d end %d");
+        hashMap.put("spec", "%m.edittext اضبط بداية التحديد %d ونهايته %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -250,7 +243,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setMaxLines((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set max lines %d");
+        hashMap.put("spec", "%m.edittext اضبط أقصى عدد سطور %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -260,7 +253,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getSelectionStart()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext get selection start");
+        hashMap.put("spec", "%m.edittext بداية التحديد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -270,7 +263,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getSelectionEnd()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext get selection end");
+        hashMap.put("spec", "%m.edittext نهاية التحديد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -279,7 +272,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.performClick();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.view performClick");
+        hashMap.put("spec", "%m.view نفّذ ضغطة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -289,7 +282,7 @@ public class BlocksHandler {
         hashMap.put("code", "new %s().execute(%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.asynctask execute message %s");
+        hashMap.put("spec", "%m.asynctask نفّذ المهمة برسالة %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -299,7 +292,7 @@ public class BlocksHandler {
         hashMap.put("code", "publishProgress((int)%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "publish progress %d");
+        hashMap.put("spec", "أعلن عن التقدم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -309,7 +302,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCanceledOnTouchOutside(%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.progressdialog setCancelableWhenTouchOutside %b");
+        hashMap.put("spec", "%m.progressdialog تتقفل باللمس برّا؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -321,7 +314,7 @@ public class BlocksHandler {
                         + "datePicker.show(getSupportFragmentManager(), \"datePicker\");");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "DatePickerDialog show");
+        hashMap.put("spec", "اعرض نافذة اختيار التاريخ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -330,7 +323,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.show();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepickerdialog show");
+        hashMap.put("spec", "%m.timepickerdialog اعرض نافذة اختيار الوقت");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -339,7 +332,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.CropImage(this, %s, (int) %s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "CropImageView fromFilePath %s RequestCode %d");
+        hashMap.put("spec", "قص الصورة من المسار %s بكود طلب %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -348,7 +341,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.isConnected(getApplicationContext())");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "isConnected");
+        hashMap.put("spec", "متصل بالنت؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -357,7 +350,7 @@ public class BlocksHandler {
         hashMap.put("code", "import %s;");
         hashMap.put("color", "#EE7D15");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "import %s.import");
+        hashMap.put("spec", "استورد %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -366,7 +359,7 @@ public class BlocksHandler {
         hashMap.put("code", "import %s;");
         hashMap.put("color", "#EE7D15");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "import %m.import");
+        hashMap.put("spec", "استورد %m.import");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -378,10 +371,7 @@ public class BlocksHandler {
                         + " SketchwareUtil.%s);");
         hashMap.put("color", "#8A55D7");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "CustomToast %s textColor %m.color textSize %d bgColor %m.color cornerRadius %d"
-                        + " gravity %m.gravity_t");
+        hashMap.put("spec", "رسالة مخصصة %s لون النص %m.color حجم النص %d لون الخلفية %m.color تدوير الحواف %d المحاذاة %m.gravity_t");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -393,10 +383,7 @@ public class BlocksHandler {
                         + " SketchwareUtil.%s, R.drawable.%s);");
         hashMap.put("color", "#8A55D7");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "CustomToastWithIcon %s textColor %m.color textSize %d bgColor %m.color"
-                        + " cornerRadius %d gravity %m.gravity_t Icon %m.resource");
+        hashMap.put("spec", "رسالة مخصصة بأيقونة %s لون النص %m.color حجم النص %d لون الخلفية %m.color تدوير الحواف %d المحاذاة %m.gravity_t الأيقونة %m.resource");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -408,7 +395,7 @@ public class BlocksHandler {
                         + "getWindow().setStatusBarColor(0xFFFFFFFF);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "LightStatusBar");
+        hashMap.put("spec", "شريط الحالة فاتح");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -417,7 +404,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.hideKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Hide keyboard");
+        hashMap.put("spec", "اقفل الكيبورد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -426,7 +413,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.showKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Show keyboard");
+        hashMap.put("spec", "افتح الكيبورد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -435,7 +422,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTitle(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setTitle %s");
+        hashMap.put("spec", "%m.progressdialog اضبط العنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -444,7 +431,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setMessage(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setMessage %s");
+        hashMap.put("spec", "%m.progressdialog اضبط الرسالة %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -453,7 +440,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setMax((int)%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setMax %d");
+        hashMap.put("spec", "%m.progressdialog اضبط أقصى قيمة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -462,7 +449,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setProgress((int)%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setProgress %d");
+        hashMap.put("spec", "%m.progressdialog اضبط التقدم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -471,7 +458,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCancelable(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setCancelable %b");
+        hashMap.put("spec", "%m.progressdialog تتقفل؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -480,7 +467,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCanceledOnTouchOutside(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setCanceledOnTouchOutside %b");
+        hashMap.put("spec", "%m.progressdialog تتقفل باللمس برّا؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -489,7 +476,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setProgressStyle(ProgressDialog.%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setProgressStyle %m.styleprogress");
+        hashMap.put("spec", "%m.progressdialog اضبط شكل التقدم %m.styleprogress");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -498,7 +485,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.dismiss();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog dismiss");
+        hashMap.put("spec", "%m.progressdialog اقفلها");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -507,7 +494,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.show();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog show");
+        hashMap.put("spec", "%m.progressdialog اعرضها");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -516,7 +503,7 @@ public class BlocksHandler {
         hashMap.put("code", "startService(new Intent(getApplicationContext(), %s.class));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "startService %m.activity");
+        hashMap.put("spec", "شغّل خدمة %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -525,7 +512,7 @@ public class BlocksHandler {
         hashMap.put("code", "stopService(new Intent(getApplicationContext(), %s.class));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "stopService %m.activity");
+        hashMap.put("spec", "وقّف خدمة %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -534,7 +521,7 @@ public class BlocksHandler {
         hashMap.put("code", "sendBroadcast(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sendBroadcast %s");
+        hashMap.put("spec", "ابعت بث %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -543,7 +530,7 @@ public class BlocksHandler {
         hashMap.put("code", "startActivity(Intent.createChooser(%s, %s));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "StartActivity %m.intent with Chooser %s");
+        hashMap.put("spec", "افتح الشاشة %m.intent باختيار %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -552,7 +539,7 @@ public class BlocksHandler {
         hashMap.put("code", "finishAffinity();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Finish Affinity");
+        hashMap.put("spec", "اقفل كل الشاشات");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -561,7 +548,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s ? %s : %s");
         hashMap.put("color", "#E1A928");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%b ? %s : %s");
+        hashMap.put("spec", "%b ؟ %s : %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -570,7 +557,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s ? (int)%s : (int)%s");
         hashMap.put("color", "#E1A928");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%b ? %d : %d");
+        hashMap.put("spec", "%b ؟ %d : %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -579,7 +566,7 @@ public class BlocksHandler {
         hashMap.put("code", "for (%s = %s; %s; %s++) {\r\n%s\r\n}");
         hashMap.put("color", "#E1A928");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "for %m.varInt = %d; %b; %m.varInt++");
+        hashMap.put("spec", "كرر من %m.varInt = %d طالما %b بزيادة %m.varInt++");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -588,7 +575,7 @@ public class BlocksHandler {
         hashMap.put("code", "notifyDataSetChanged();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "RefreshData");
+        hashMap.put("spec", "حدّث البيانات");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -597,7 +584,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getLastVisiblePosition()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview getLastVisiblePosition");
+        hashMap.put("spec", "%m.listview آخر عنصر ظاهر");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -615,7 +602,7 @@ public class BlocksHandler {
         hashMap.put("code", "getMenuInflater().inflate(R.menu.%s, menu);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu get menu from file %m.menu");
+        hashMap.put("spec", "القائمة: هات المنيو من الملف %m.menu");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -624,7 +611,7 @@ public class BlocksHandler {
         hashMap.put("code", "menu.add(0, %s, 0, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu add id %d title %s");
+        hashMap.put("spec", "القائمة: ضيف عنصر رقم %d بعنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -637,9 +624,7 @@ public class BlocksHandler {
                         + "%s.setShowAsAction(MenuItem.%5$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "%m.menuitem add id %d title %s icon %m.resource showAsAction %m.menuaction");
+        hashMap.put("spec", "%m.menuitem ضيف عنصر رقم %d بعنوان %s أيقونة %m.resource مكان العرض %m.menuaction");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -648,7 +633,7 @@ public class BlocksHandler {
         hashMap.put("code", "SubMenu %s = menu.addSubMenu(%s);\r\n%s");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu add %m.submenu title %s;");
+        hashMap.put("spec", "القائمة: ضيف قائمة فرعية %m.submenu بعنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -657,7 +642,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.add(0, %s, 0, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.submenu add id %d title %s");
+        hashMap.put("spec", "%m.submenu ضيف عنصر رقم %d بعنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -666,7 +651,7 @@ public class BlocksHandler {
         hashMap.put("code", "java.io.InputStream %s = getAssets().open(%s);");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.inputstream getFileFromAsset path %s");
+        hashMap.put("spec", "%m.inputstream هات الملف من assets بالمسار %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -681,7 +666,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "rename file path %s to %s");
+        hashMap.put("spec", "غيّر اسم الملف من %s إلى %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -690,7 +675,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.copyFromInputStream(%s)");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.inputstream to String");
+        hashMap.put("spec", "%m.inputstream إلى نص");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -699,7 +684,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.sortListMap(%s, %s, %s, %s);");
         hashMap.put("color", "#CC5B21");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listMap key %s isNumber %b isAscending %b");
+        hashMap.put("spec", "رتّب %m.listMap بالمفتاح %s رقمي؟ %b تصاعدي؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -708,7 +693,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.remove(%1$s);");
         hashMap.put("color", "#CC5B21");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "delete %m.varMap of %m.listMap");
+        hashMap.put("spec", "احذف %m.varMap من %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -718,7 +703,7 @@ public class BlocksHandler {
         hashMap.put("code", "Html.fromHtml(%s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "html %s");
+        hashMap.put("spec", "نص HTML %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -727,7 +712,7 @@ public class BlocksHandler {
         hashMap.put("code", "new StringBuilder(%s).reverse().toString()");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "reverse %s");
+        hashMap.put("spec", "اعكس %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -736,7 +721,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.hashCode()");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "toHashCode %s");
+        hashMap.put("spec", "كود التجزئة لـ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -745,7 +730,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.matches(%s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s matches RegExp %s");
+        hashMap.put("spec", "%s يطابق التعبير %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -754,7 +739,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.replaceFirst(%s, %s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s replace first RegExp %s with %s");
+        hashMap.put("spec", "%s استبدل أول تطابق للتعبير %s بـ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -763,7 +748,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.replaceAll(%s, %s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s replace all RegExp %s with %s");
+        hashMap.put("spec", "%s استبدل كل تطابق للتعبير %s بـ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -772,7 +757,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s = new ArrayList<String>(Arrays.asList(%1$s.split(%2$s)));");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "split %s RegExp %s into %m.listStr");
+        hashMap.put("spec", "قسّم %s بالتعبير %s إلى %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -781,7 +766,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.containsValue(%s)");
         hashMap.put("color", "#EE7D15");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.varMap contain value %s");
+        hashMap.put("spec", "%m.varMap فيه القيمة %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -791,7 +776,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getHeight()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view getHeight");
+        hashMap.put("spec", "%m.view الارتفاع");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -801,7 +786,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getWidth()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view getWidth");
+        hashMap.put("spec", "%m.view العرض");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -811,7 +796,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view removeView %m.view");
+        hashMap.put("spec", "%m.view شيل العنصر %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -821,7 +806,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeAllViews();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view removeAllViews");
+        hashMap.put("spec", "%m.view شيل كل العناصر");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -831,7 +816,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view addView %m.view");
+        hashMap.put("spec", "%m.view ضيف العنصر %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -841,7 +826,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addView(%s, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view addView %m.view index %d");
+        hashMap.put("spec", "%m.view ضيف العنصر %m.view في الترتيب %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -850,7 +835,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setGravity(Gravity.%s | Gravity.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setGravity %m.gravity_v %m.gravity_h");
+        hashMap.put("spec", "%m.view اضبط المحاذاة %m.gravity_v %m.gravity_h");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -862,7 +847,7 @@ public class BlocksHandler {
                         + " getPackageName()));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.imageview set image by name %s");
+        hashMap.put("spec", "%m.imageview اضبط الصورة بالاسم %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -871,7 +856,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setImageResource(R.drawable.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.imageview setImage %m.image");
+        hashMap.put("spec", "%m.imageview اضبط الصورة %m.image");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -880,7 +865,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getRating()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.ratingbar getRating");
+        hashMap.put("spec", "%m.ratingbar التقييم");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -889,7 +874,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRating((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.ratingbar setRating%d");
+        hashMap.put("spec", "%m.ratingbar اضبط التقييم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -898,7 +883,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setNumStars((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.ratingbar setNumStars %d");
+        hashMap.put("spec", "%m.ratingbar اضبط عدد النجوم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -907,7 +892,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStepSize((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.ratingbar setStepSize %d");
+        hashMap.put("spec", "%m.ratingbar اضبط مقدار النقلة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -916,7 +901,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setIs24HourView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepicker setIs24Hour %b");
+        hashMap.put("spec", "%m.timepicker نظام 24 ساعة؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -925,7 +910,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCurrentHour((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepicker setCurrentHour %d");
+        hashMap.put("spec", "%m.timepicker اضبط الساعة الحالية %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -934,7 +919,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCurrentMinute((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepicker setCurrentMinute%d");
+        hashMap.put("spec", "%m.timepicker اضبط الدقيقة الحالية %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -943,7 +928,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setHour((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepicker setHour %d");
+        hashMap.put("spec", "%m.timepicker اضبط الساعة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -952,7 +937,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setMinute((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepicker setMinute%d");
+        hashMap.put("spec", "%m.timepicker اضبط الدقيقة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -964,7 +949,7 @@ public class BlocksHandler {
                         + " android.R.layout.simple_list_item_1, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.actv setListData %m.listStr");
+        hashMap.put("spec", "%m.actv اضبط قائمة الاقتراحات %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -973,7 +958,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setThreshold(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.mactv setThreshold %d");
+        hashMap.put("spec", "%m.mactv اضبط حد الاقتراح %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -982,7 +967,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTokenizer(new MultiAutoCompleteTextView.CommaTokenizer());");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.mactv CommaTokenizer");
+        hashMap.put("spec", "%m.mactv افصل بالفاصلة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -994,7 +979,7 @@ public class BlocksHandler {
                         + " android.R.layout.simple_list_item_1, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.mactv setListData %m.listStr");
+        hashMap.put("spec", "%m.mactv اضبط قائمة الاقتراحات %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1003,7 +988,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelector(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setSelector %m.color");
+        hashMap.put("spec", "%m.listview اضبط لون الاختيار %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1012,7 +997,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setGridCustomViewData %m.listMap");
+        hashMap.put("spec", "%m.gridview اضبط بيانات الشبكة %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1021,7 +1006,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setNumColumns((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setNumColumns %d");
+        hashMap.put("spec", "%m.gridview اضبط عدد الأعمدة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1030,7 +1015,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setColumnWidth((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setColumnWidth %d");
+        hashMap.put("spec", "%m.gridview اضبط عرض العمود %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1039,7 +1024,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setVerticalSpacing((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setVerticalSpacing %d");
+        hashMap.put("spec", "%m.gridview اضبط المسافة الرأسية %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1048,7 +1033,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setHorizontalSpacing((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setHorizontalSpacing %d");
+        hashMap.put("spec", "%m.gridview اضبط المسافة الأفقية %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1057,7 +1042,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStretchMode(GridView.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setStretchMode %m.gridstretchmode");
+        hashMap.put("spec", "%m.gridview اضبط طريقة التمدد %m.gridstretchmode");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1066,7 +1051,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setVideoURI(Uri.parse(%s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview setVideoUri %s");
+        hashMap.put("spec", "%m.videoview اضبط مسار الفيديو %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1075,7 +1060,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.start();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview start");
+        hashMap.put("spec", "%m.videoview شغّل");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1084,7 +1069,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.pause();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview pause");
+        hashMap.put("spec", "%m.videoview وقف مؤقتًا");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1093,7 +1078,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.stopPlayback();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview stopPlayback");
+        hashMap.put("spec", "%m.videoview وقف التشغيل");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1102,7 +1087,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.isPlaying()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview isPlaying");
+        hashMap.put("spec", "%m.videoview شغال؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1111,7 +1096,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.canPause()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview canPause");
+        hashMap.put("spec", "%m.videoview يقدر يوقف مؤقتًا؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1120,7 +1105,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.canSeekForward()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview canSeekForward");
+        hashMap.put("spec", "%m.videoview يتقدم؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1129,7 +1114,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.canSeekBackward()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview canSeekBackward");
+        hashMap.put("spec", "%m.videoview يرجع لورا؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1138,7 +1123,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getDuration()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview getDuration");
+        hashMap.put("spec", "%m.videoview طول الفيديو");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1147,7 +1132,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getCurrentPosition()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.videoview getCurrentPosition");
+        hashMap.put("spec", "%m.videoview مكان التشغيل");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1157,7 +1142,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTranscriptMode(ListView.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setTranscriptMode %m.transcriptmode");
+        hashMap.put("spec", "%m.listview اضبط وضع المتابعة %m.transcriptmode");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1167,7 +1152,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStackFromBottom(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setStackFromBottom %b");
+        hashMap.put("spec", "%m.listview رص من تحت؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1176,7 +1161,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setElevation((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setElevation %d");
+        hashMap.put("spec", "%m.view اضبط الارتفاع %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1185,7 +1170,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTextSize((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textview setTextSize %d");
+        hashMap.put("spec", "%m.textview اضبط حجم النص %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1194,7 +1179,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getBackground().setColorFilter(%s, PorterDuff.Mode.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setColorFilter %m.color with %m.porterduff");
+        hashMap.put("spec", "%m.view اضبط فلتر اللون %m.color بطريقة %m.porterduff");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1207,7 +1192,7 @@ public class BlocksHandler {
                         + " }.getIns((int)%s, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setCornerRadius %d color %m.color");
+        hashMap.put("spec", "%m.view اضبط تدوير الحواف %d واللون %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1219,7 +1204,7 @@ public class BlocksHandler {
                         + " int[] {%s,%s}));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setGradientBackground %m.color and %m.color");
+        hashMap.put("spec", "%m.view خلفية متدرجة بين %m.color و %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1232,7 +1217,7 @@ public class BlocksHandler {
                         + " }.getIns((int)%s, %s, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setStroke %d strokeColor %m.color bgColor %m.color");
+        hashMap.put("spec", "%m.view اضبط الإطار %d لون الإطار %m.color لون الخلفية %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1245,9 +1230,7 @@ public class BlocksHandler {
                         + " this.setColor(d); return this; } }.getIns((int)%s, (int)%s, %s, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "%m.view setCornerRadius %d stroke %d strokeColor %m.color bgColor %m.color");
+        hashMap.put("spec", "%m.view اضبط الحواف %d الإطار %d لون الإطار %m.color لون الخلفية %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1265,7 +1248,7 @@ public class BlocksHandler {
                         + "}).show();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view showSnackbar text %s actionText %s onClick");
+        hashMap.put("spec", "%m.view اعرض شريط رسالة %s زر %s عند الضغط");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1274,7 +1257,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.addTab(%1$s.newTab().setText(%2$s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout addTabTitle %s");
+        hashMap.put("spec", "%m.tablayout ضيف تاب بعنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1283,7 +1266,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setupWithViewPager(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setupWithViewPager %m.viewpager");
+        hashMap.put("spec", "%m.tablayout اربطها بالـ %m.viewpager");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1292,7 +1275,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setInlineLabel(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setInlineLabel %b");
+        hashMap.put("spec", "%m.tablayout العنوان جنب الأيقونة؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1301,7 +1284,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTabTextColors(%s, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setTabTextColors Normal %m.color Selected %m.color");
+        hashMap.put("spec", "%m.tablayout لون نص التاب العادي %m.color والمختار %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1314,7 +1297,7 @@ public class BlocksHandler {
                         + "new int[] {%s}));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setTabRippleColor %m.color");
+        hashMap.put("spec", "%m.tablayout لون نقرة التاب %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1323,7 +1306,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelectedTabIndicatorColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setSelectedTabIndicatorColor %m.color");
+        hashMap.put("spec", "%m.tablayout لون خط التاب المختار %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1332,7 +1315,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelectedTabIndicatorHeight(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setSelectedTabIndicatorHeight %d");
+        hashMap.put("spec", "%m.tablayout سُمك خط التاب المختار %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1341,7 +1324,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return Title %s");
+        hashMap.put("spec", "ارجع بالعنوان %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1350,7 +1333,7 @@ public class BlocksHandler {
         hashMap.put("code", "return new %s();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return Fragment %m.activity");
+        hashMap.put("spec", "ارجع بالشاشة %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1359,7 +1342,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getMenu().add(0, %s, 0, %s).setIcon(R.drawable.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.bottomnavigation add item id %d title %s icon %m.resource");
+        hashMap.put("spec", "%m.bottomnavigation ضيف عنصر رقم %d بعنوان %s أيقونة %m.resource");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1368,7 +1351,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCode(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setCode %s");
+        hashMap.put("spec", "%m.codeview اضبط الكود %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1377,7 +1360,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTheme(Theme.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setTheme %m.cv_theme");
+        hashMap.put("spec", "%m.codeview اضبط الثيم %m.cv_theme");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1386,7 +1369,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLanguage(Language.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setLanguage %m.cv_language");
+        hashMap.put("spec", "%m.codeview اضبط اللغة %m.cv_language");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1395,7 +1378,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.apply();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview apply");
+        hashMap.put("spec", "%m.codeview طبّق");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1404,7 +1387,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB set icon %m.resource");
+        hashMap.put("spec", "الزر العائم: اضبط الأيقونة %m.resource");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1413,7 +1396,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB setSize %m.fabsize");
+        hashMap.put("spec", "الزر العائم: اضبط الحجم %m.fabsize");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1422,7 +1405,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB setVisibility %m.fabvisible");
+        hashMap.put("spec", "الزر العائم: اضبط الظهور %m.fabvisible");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1431,7 +1414,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBackgroundDrawable(getResources().getDrawable(R.drawable.%s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setBackgroundDrawable %m.drawable");
+        hashMap.put("spec", "%m.view اضبط خلفية من %m.drawable");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1440,7 +1423,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCardBackgroundColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCardBackgroundColor %m.color");
+        hashMap.put("spec", "%m.cardview اضبط لون الخلفية %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1449,7 +1432,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRadius((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCornerRadius %d");
+        hashMap.put("spec", "%m.cardview اضبط تدوير الحواف %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1458,7 +1441,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCardElevation((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCardElevation %d");
+        hashMap.put("spec", "%m.cardview اضبط الارتفاع %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1467,7 +1450,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setPreventCornerOverlap(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setPreventCornerOverlap %b");
+        hashMap.put("spec", "%m.cardview امنع تجاوز الحواف؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1476,7 +1459,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setUseCompatPadding(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setUseCompatPadding %b");
+        hashMap.put("spec", "%m.cardview مسافة للظل؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1485,7 +1468,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.spinner setSpinnerCustomViewData %m.listMap");
+        hashMap.put("spec", "%m.spinner اضبط بيانات القائمة %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1494,7 +1477,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimation(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromAsset %s");
+        hashMap.put("spec", "%m.lottie شغّل أنيميشن من assets %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1503,7 +1486,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimationFromJson(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromJson %s");
+        hashMap.put("spec", "%m.lottie شغّل أنيميشن من JSON %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1512,7 +1495,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimationFromUrl(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromUrl %s");
+        hashMap.put("spec", "%m.lottie شغّل أنيميشن من رابط %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1521,7 +1504,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRepeatCount((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setRepeatCount %d");
+        hashMap.put("spec", "%m.lottie اضبط عدد التكرار %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1530,7 +1513,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSpeed((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setSpeed %d");
+        hashMap.put("spec", "%m.lottie اضبط السرعة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1539,7 +1522,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setRecyclerCustomViewData %m.listMap");
+        hashMap.put("spec", "%m.recyclerview اضبط بيانات القائمة %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1548,7 +1531,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLayoutManager(new LinearLayoutManager(this));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setLayoutManager");
+        hashMap.put("spec", "%m.recyclerview اضبط طريقة الترتيب");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1560,7 +1543,7 @@ public class BlocksHandler {
                         + " false));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview set Horizontal LayoutManager");
+        hashMap.put("spec", "%m.recyclerview رتّب أفقي");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1569,7 +1552,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setHasFixedSize(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setHasFixedSize %b");
+        hashMap.put("spec", "%m.recyclerview حجم ثابت؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1578,7 +1561,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.smoothScrollToPosition((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview smoothScrollToPosition %d");
+        hashMap.put("spec", "%m.recyclerview انزل للعنصر %d بحركة ناعمة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1590,7 +1573,7 @@ public class BlocksHandler {
                         + " (int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview scrollToPosition %d offset %d ");
+        hashMap.put("spec", "%m.recyclerview انزل للعنصر %d بمسافة %d ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1617,7 +1600,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setPagerCustomViewData %m.listMap");
+        hashMap.put("spec", "%m.viewpager اضبط بيانات الصفحات %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1626,7 +1609,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.setTabCount(%3$s);\r\n%1$s.setAdapter(%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setFragmentAdapter %m.fragmentAdapter TabCount %d");
+        hashMap.put("spec", "%m.viewpager اضبط الصفحات %m.fragmentAdapter عددها %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1635,7 +1618,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getOffscreenPageLimit()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager getOffscreenPageLimit");
+        hashMap.put("spec", "%m.viewpager عدد الصفحات المحفوظة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1644,7 +1627,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setOffscreenPageLimit((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setOffscreenPageLimit %d");
+        hashMap.put("spec", "%m.viewpager احفظ %d صفحة جنب الحالية");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1653,7 +1636,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getCurrentItem()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager getCurrentItem");
+        hashMap.put("spec", "%m.viewpager رقم الصفحة الحالية");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1662,7 +1645,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCurrentItem((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setCurrentItem %d");
+        hashMap.put("spec", "%m.viewpager افتح الصفحة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1678,7 +1661,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.swiperefreshlayout refreshed");
+        hashMap.put("spec", "لما يتم تحديث %m.swiperefreshlayout");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1687,7 +1670,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRefreshing(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.swiperefreshlayout setRefreshing %b");
+        hashMap.put("spec", "%m.swiperefreshlayout علامة التحديث؟ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1704,7 +1687,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.view long clicked");
+        hashMap.put("spec", "لما يتم الضغط المطوّل على %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1721,7 +1704,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.view touched");
+        hashMap.put("spec", "لما يتم لمس %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1736,7 +1719,7 @@ public class BlocksHandler {
                         + "}});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.checkbox checked");
+        hashMap.put("spec", "لما يتم تعليم %m.checkbox");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1745,7 +1728,7 @@ public class BlocksHandler {
         hashMap.put("code", "isChecked");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "isChecked");
+        hashMap.put("spec", "معلّم؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1754,7 +1737,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getBadgeCount();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview getBadgeCount");
+        hashMap.put("spec", "%m.badgeview رقم الشارة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1763,7 +1746,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBadgeCount(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview setBadgeNumber %d");
+        hashMap.put("spec", "%m.badgeview اضبط رقم الشارة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1772,7 +1755,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBadgeCount(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview setBadgeString %s");
+        hashMap.put("spec", "%m.badgeview اضبط نص الشارة %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1781,7 +1764,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBadgeBackground(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview setBadgeBackground %m.color");
+        hashMap.put("spec", "%m.badgeview اضبط خلفية الشارة %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1790,7 +1773,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTextColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview setBadgeTextColor %m.color");
+        hashMap.put("spec", "%m.badgeview اضبط لون نص الشارة %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1799,7 +1782,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTextSize((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.badgeview setBadgeTextSize %d");
+        hashMap.put("spec", "%m.badgeview اضبط حجم نص الشارة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1808,7 +1791,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCustomLetter(new String[]%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.sidebar setCustomLetter String[] %s.inputOnly");
+        hashMap.put("spec", "%m.sidebar اضبط الحروف المخصصة %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1817,7 +1800,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBubbleColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setBubbleColor %m.color");
+        hashMap.put("spec", "الفقاعة %m.view اضبط لونها %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1826,7 +1809,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStrokeColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setStrokeColor %m.color");
+        hashMap.put("spec", "الفقاعة %m.view اضبط لون إطارها %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1835,7 +1818,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStrokeWidth((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setStrokeWidth %d");
+        hashMap.put("spec", "الفقاعة %m.view اضبط سُمك الإطار %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1844,7 +1827,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCornersRadius((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setCornerRadius %d");
+        hashMap.put("spec", "الفقاعة %m.view اضبط تدوير الحواف %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1853,7 +1836,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowHeight((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowHeight %d");
+        hashMap.put("spec", "الفقاعة %m.view اضبط ارتفاع السهم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1862,7 +1845,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowWidth((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowWidth %d");
+        hashMap.put("spec", "الفقاعة %m.view اضبط عرض السهم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1871,7 +1854,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowPosition((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowPosition %d");
+        hashMap.put("spec", "الفقاعة %m.view اضبط مكان السهم %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1880,7 +1863,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToString(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to String ");
+        hashMap.put("spec", "%m.patternview النمط من %m.listStr كنص ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1889,7 +1872,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToMD5(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to MD5");
+        hashMap.put("spec", "%m.patternview النمط من %m.listStr مشفّر MD5");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1898,7 +1881,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToSha1(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to SHA1");
+        hashMap.put("spec", "%m.patternview النمط من %m.listStr مشفّر SHA1");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1907,7 +1890,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setDotCount((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setDotCount %d ");
+        hashMap.put("spec", "%m.patternview اضبط عدد النقاط %d ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1916,7 +1899,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setNormalStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setNormalStateColor %m.color");
+        hashMap.put("spec", "%m.patternview لون النقاط العادية %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1925,7 +1908,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCorrectStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setCorrectStateColor %m.color");
+        hashMap.put("spec", "%m.patternview لون النقاط الصح %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1934,7 +1917,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setWrongStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setWrongStateColor %m.color");
+        hashMap.put("spec", "%m.patternview لون النقاط الغلط %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1943,7 +1926,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setViewMode(PatternLockView.PatternViewMode.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setViewMode %m.patternviewmode");
+        hashMap.put("spec", "%m.patternview اضبط وضع العرض %m.patternviewmode");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1952,7 +1935,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.clearPattern();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview clearPattern");
+        hashMap.put("spec", "%m.patternview امسح النمط");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1961,7 +1944,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxBackgroundColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxBackgroundColor %m.color");
+        hashMap.put("spec", "%m.textinputlayout لون خلفية الصندوق %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1970,7 +1953,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxStrokeColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxStrokeColor %m.color");
+        hashMap.put("spec", "%m.textinputlayout لون إطار الصندوق %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1979,7 +1962,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxBackgroundMode %m.til_box_mode");
+        hashMap.put("spec", "%m.textinputlayout شكل خلفية الصندوق %m.til_box_mode");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1988,7 +1971,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxCornerRadii((float)%s, (float)%s, (float)%s, (float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxCornerRadius TL %d TR %d BL %d BR %d ");
+        hashMap.put("spec", "%m.textinputlayout تدوير الحواف أعلى يسار %d أعلى يمين %d أسفل يسار %d أسفل يمين %d ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1997,7 +1980,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setError(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setError %s ");
+        hashMap.put("spec", "%m.textinputlayout اضبط رسالة الخطأ %s ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2006,7 +1989,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setErrorEnabled(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setErrorEnabled %b ");
+        hashMap.put("spec", "%m.textinputlayout رسالة الخطأ شغالة؟ %b ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2015,7 +1998,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCounterEnabled(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setCounterEnabled %b ");
+        hashMap.put("spec", "%m.textinputlayout عدّاد الحروف شغال؟ %b ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2024,7 +2007,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCounterMaxLength(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setCounterMaxLength %d ");
+        hashMap.put("spec", "%m.textinputlayout أقصى عدد حروف للعدّاد %d ");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2033,7 +2016,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getCounterMaxLength()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout getCounterMaxLength");
+        hashMap.put("spec", "%m.textinputlayout أقصى عدد حروف للعدّاد");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2042,7 +2025,7 @@ public class BlocksHandler {
         hashMap.put("code", "getLifecycle().addObserver(%1$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.youtubeview getLifecycle");
+        hashMap.put("spec", "%m.youtubeview دورة الحياة");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2061,7 +2044,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.youtubeview addYouTubePlayerListener VideoID %s");
+        hashMap.put("spec", "%m.youtubeview راقب المشغّل بمعرّف الفيديو %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2080,7 +2063,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.youtubeview addYouTubePlayerListener VideoID %s autoplay");
+        hashMap.put("spec", "%m.youtubeview راقب المشغّل بمعرّف الفيديو %s وشغّل تلقائي");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2089,7 +2072,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s = getPackageManager().getLaunchIntentForPackage(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.intent set app package %s");
+        hashMap.put("spec", "%m.intent اضبط اسم حزمة التطبيق %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2105,7 +2088,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.activity set statebar color %m.color");
+        hashMap.put("spec", "%m.activity اضبط لون شريط الحالة %m.color");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2114,7 +2097,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setIcon(R.drawable.%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.dialog setIcon %m.resource_bg");
+        hashMap.put("spec", "%m.dialog اضبط الأيقونة %m.resource_bg");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2123,7 +2106,7 @@ public class BlocksHandler {
         hashMap.put("code", "((PagerAdapter)%s.getAdapter()).notifyDataSetChanged();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager notifyDataSetChanged");
+        hashMap.put("spec", "%m.viewpager بلّغ إن البيانات اتغيرت");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2133,7 +2116,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %m.varMap");
+        hashMap.put("spec", "ارجع بـ %m.varMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2143,7 +2126,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %m.listStr");
+        hashMap.put("spec", "ارجع بـ %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2153,7 +2136,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %m.listMap");
+        hashMap.put("spec", "ارجع بـ %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2163,7 +2146,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %m.view");
+        hashMap.put("spec", "ارجع بـ %m.view");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2173,7 +2156,7 @@ public class BlocksHandler {
         hashMap.put("code", "for (int %2$s = 0; %2$s < (int)(%1$s); %2$s++) {\r\n%3$s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "repeat %d: %s.inputOnly ++");
+        hashMap.put("spec", "كرر %d: %s.inputOnly ++");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2183,7 +2166,7 @@ public class BlocksHandler {
         hashMap.put("code", "while(%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "while %b");
+        hashMap.put("spec", "طالما %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2193,7 +2176,7 @@ public class BlocksHandler {
         hashMap.put("code", "try {\r\n%s\r\n} catch (Exception e) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "try");
+        hashMap.put("spec", "جرّب");
         hashMap.put("spec2", "catch");
         arrayList.add(hashMap);
 
@@ -2204,7 +2187,7 @@ public class BlocksHandler {
         hashMap.put("code", "switch(%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "switch %s");
+        hashMap.put("spec", "اختر بـ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2214,7 +2197,7 @@ public class BlocksHandler {
         hashMap.put("code", "switch((int)%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "switch %d");
+        hashMap.put("spec", "اختر بـ %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2224,7 +2207,7 @@ public class BlocksHandler {
         hashMap.put("code", "case %s: {\r\n%s\r\nbreak;\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "case %s");
+        hashMap.put("spec", "حالة %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2234,7 +2217,7 @@ public class BlocksHandler {
         hashMap.put("code", "case ((int)%s): {\r\n%s\r\nbreak;\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "case %d");
+        hashMap.put("spec", "حالة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2244,7 +2227,7 @@ public class BlocksHandler {
         hashMap.put("code", "default: {\r\n%s\r\nbreak;\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "default");
+        hashMap.put("spec", "الحالة الافتراضية");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2254,7 +2237,7 @@ public class BlocksHandler {
         hashMap.put("code", "return (%s);");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %s");
+        hashMap.put("spec", "ارجع بـ %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2264,7 +2247,7 @@ public class BlocksHandler {
         hashMap.put("code", "return (%s);");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %d");
+        hashMap.put("spec", "ارجع بـ %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2274,7 +2257,7 @@ public class BlocksHandler {
         hashMap.put("code", "return (%s);");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return %b");
+        hashMap.put("spec", "ارجع بـ %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2284,7 +2267,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.reverse(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "reverse %m.list");
+        hashMap.put("spec", "اعكس %m.list");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2294,7 +2277,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.shuffle(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "shuffle %m.list");
+        hashMap.put("spec", "اخلط %m.list");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2304,7 +2287,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.sort(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listStr");
+        hashMap.put("spec", "رتّب %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2314,7 +2297,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.sort(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listInt");
+        hashMap.put("spec", "رتّب %m.listInt");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2324,7 +2307,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.swap(%s, (int)(%s), (int)(%s));");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "swap %m.list position %d with %d");
+        hashMap.put("spec", "%m.list بدّل الموضع %d مع %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2334,7 +2317,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.get((int)(%1$s))");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "get Map at %d of %m.listMap");
+        hashMap.put("spec", "هات العنصر رقم %d من %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2344,7 +2327,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)(%2$s), %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %m.varMap at %d of %m.listMap");
+        hashMap.put("spec", "اضبط %m.varMap في الموضع %d من %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2354,7 +2337,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)%2$s, %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %s at %d of %m.listStr");
+        hashMap.put("spec", "اضبط %s في الموضع %d من %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2364,7 +2347,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)%2$s, %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %d at %d of %m.listInt");
+        hashMap.put("spec", "اضبط %d في الموضع %d من %m.listInt");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2374,7 +2357,7 @@ public class BlocksHandler {
         hashMap.put("code", "new Gson().toJson(%s)");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.list to JSON String");
+        hashMap.put("spec", "%m.list إلى نص JSON");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2387,7 +2370,7 @@ public class BlocksHandler {
                         + " TypeToken<ArrayList<String>>(){}.getType());");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "JSON %s to %m.listStr");
+        hashMap.put("spec", "من JSON %s إلى %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2400,7 +2383,7 @@ public class BlocksHandler {
                         + " TypeToken<ArrayList<Double>>(){}.getType());");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "JSON %s to %m.listInt");
+        hashMap.put("spec", "من JSON %s إلى %m.listInt");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2409,7 +2392,7 @@ public class BlocksHandler {
         hashMap.put("code", "(double)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get number key %s");
+        hashMap.put("spec", "%m.varMap هات رقم بالمفتاح %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2418,7 +2401,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, (int)(%s));");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value int %d");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقيمة صحيحة %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2427,7 +2410,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, (double)(%s));");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value double %d");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقيمة عشرية %d");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2436,7 +2419,7 @@ public class BlocksHandler {
         hashMap.put("code", "(boolean)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get boolean key %s");
+        hashMap.put("spec", "%m.varMap هات منطقي بالمفتاح %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2445,7 +2428,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %b");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقيمة %b");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2454,7 +2437,7 @@ public class BlocksHandler {
         hashMap.put("code", "(HashMap<String,Object>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get Map key %s");
+        hashMap.put("spec", "%m.varMap هات عنصر بالمفتاح %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2463,7 +2446,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %m.varMap");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقيمة %m.varMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2473,7 +2456,7 @@ public class BlocksHandler {
         hashMap.put("code", "(ArrayList<String>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get List String key %s");
+        hashMap.put("spec", "%m.varMap هات قائمة نصوص بالمفتاح %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2482,7 +2465,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %m.listStr");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقائمة نصوص %m.listStr");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2492,7 +2475,7 @@ public class BlocksHandler {
         hashMap.put("code", "(ArrayList<HashMap<String,Object>>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get List Map key %s");
+        hashMap.put("spec", "%m.varMap هات قائمة عناصر بالمفتاح %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2501,7 +2484,7 @@ public class BlocksHandler {
         hashMap.put("color", "#ee7d15");
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.varMap put key %s value %m.listMap");
+        hashMap.put("spec", "%m.varMap اضبط المفتاح %s بقائمة عناصر %m.listMap");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2511,7 +2494,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "add source directly %s.inputOnly");
+        hashMap.put("spec", "ضيف كود مباشر %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2521,7 +2504,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "boolean %s.inputOnly");
+        hashMap.put("spec", "منطقي %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2531,7 +2514,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "number %s.inputOnly");
+        hashMap.put("spec", "رقم %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2541,7 +2524,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "string %s.inputOnly");
+        hashMap.put("spec", "نص %s.inputOnly");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2551,7 +2534,7 @@ public class BlocksHandler {
         hashMap.put("code", "for (int %2$s = ((int) %1$s - 1); %2$s > -1; %2$s--) {\r\n%3$s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "repeat %d: %s.inputOnly --");
+        hashMap.put("spec", "كرر %d: %s.inputOnly --");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2567,7 +2550,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad load in %m.activity");
+        hashMap.put("spec", "%m.interstitialad حمّل الإعلان في %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2584,7 +2567,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad show ad in %m.activity");
+        hashMap.put("spec", "%m.interstitialad اعرض الإعلان في %m.activity");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2594,7 +2577,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s != null");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad is loaded");
+        hashMap.put("spec", "%m.interstitialad اتحمّل؟");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2604,10 +2587,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "%m.interstitialad register fullscreen content callbacks (This Block isn't needed"
-                        + " anymore, please remove it)");
+        hashMap.put("spec", "%m.interstitialad سجّل استدعاءات ملء الشاشة (البلوك ده مش محتاجه خلاص، اشيله)");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2617,10 +2597,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put(
-                "spec",
-                "%m.videoad register fullscreen content callbacks (This Block isn't needed anymore,"
-                        + " please remove it)");
+        hashMap.put("spec", "%m.videoad سجّل استدعاءات ملء الشاشة (البلوك ده مش محتاجه خلاص، اشيله)");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2629,7 +2606,7 @@ public class BlocksHandler {
         hashMap.put("code", "getString(%s)");
         hashMap.put("color", "#7c83db");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "get String from %m.ResString");
+        hashMap.put("spec", "هات النص من %m.ResString");
         arrayList.add(hashMap);
     }
 
