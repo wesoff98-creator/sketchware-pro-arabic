@@ -30,27 +30,26 @@ public class PaletteSelector extends RecyclerView {
     private final Context context;
 
     private final String[] MainCategoriesNames = {
-            Helper.getResString(R.string.block_category_var),
-            Helper.getResString(R.string.block_category_list),
-            Helper.getResString(R.string.block_category_control),
-            Helper.getResString(R.string.block_category_operator),
-            Helper.getResString(R.string.block_category_math),
-            Helper.getResString(R.string.block_category_file),
-            Helper.getResString(R.string.block_category_view_func),
-            Helper.getResString(R.string.block_category_component_func),
-            Helper.getResString(R.string.xml_strings),
-            Helper.getResString(R.string.block_category_moreblock)
+            Helper.getResString(R.string.palette_category_ui),
+            Helper.getResString(R.string.palette_category_permissions),
+            Helper.getResString(R.string.palette_category_storage),
+            Helper.getResString(R.string.palette_category_network),
+            Helper.getResString(R.string.palette_category_services),
+            Helper.getResString(R.string.palette_category_logic),
+            Helper.getResString(R.string.palette_category_media),
+            Helper.getResString(R.string.palette_category_device),
+            Helper.getResString(R.string.palette_category_time)
     };
 
     private final int[] MainCategoriesColors = {
-            0xffee7d16, 0xffcc5b22, 0xffe1a92a,
-            0xff5cb722, 0xff23b9a9, 0xffa1887f,
-            0xff4a6cd4, 0xff2ca5e2, 0xff7c83db,
-            0xff8a55d7
+            0xff4a6cd4, 0xffe1a92a, 0xffa1887f,
+            0xff2ca5e2, 0xff8a55d7, 0xffee7d16,
+            0xff5cb722, 0xffcc5b22, 0xff23b9a9
     };
 
+    // Each entry points at the palette case in ExtraPaletteBlock that fills it.
     private final int[] MainCategoriesIds = {
-            0, 1, 2, 3, 4, 5, 6, 7, -1, 8
+            6, 1, 5, 2, 7, 0, 3, 4, 8
     };
 
     private String searchValue = "";

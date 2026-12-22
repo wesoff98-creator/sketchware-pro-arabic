@@ -429,52 +429,104 @@ public class ExtraPaletteBlock {
                 }
                 return;
             case 0:
+                // المنطق: variables, lists, control flow, operators and math in one place.
                 logicEditor.b(Helper.getResString(R.string.palette_add_variable), "variableAdd");
                 logicEditor.b(Helper.getResString(R.string.palette_add_custom_variable), "variableAddNew", clickListener);
                 logicEditor.b(Helper.getResString(R.string.palette_remove_variable), "variableRemove", clickListener);
                 variables();
-                return;
-
-            case 1:
                 logicEditor.b(Helper.getResString(R.string.palette_add_list), "listAdd");
                 logicEditor.b(Helper.getResString(R.string.palette_add_custom_list), "listAddCustom", clickListener);
                 logicEditor.b(Helper.getResString(R.string.palette_remove_list), "listRemove", clickListener);
                 list();
+                BlocksHandler.primaryBlocksC(logicEditor);
+                BlocksHandler.primaryBlocksD(logicEditor);
+                logicEditor.a(Helper.getResString(R.string.palette_category_math), getTitleBgColor());
+                logicEditor.a(" ", "mathGetDip");
+                logicEditor.a(" ", "mathGetDisplayWidth");
+                logicEditor.a(" ", "mathGetDisplayHeight");
+                logicEditor.a(" ", "mathPi");
+                logicEditor.a(" ", "mathE");
+                logicEditor.a(" ", "mathPow");
+                logicEditor.a(" ", "mathMin");
+                logicEditor.a(" ", "mathMax");
+                logicEditor.a(" ", "mathSqrt");
+                logicEditor.a(" ", "mathAbs");
+                logicEditor.a(" ", "mathRound");
+                logicEditor.a(" ", "mathCeil");
+                logicEditor.a(" ", "mathFloor");
+                logicEditor.a(" ", "mathSin");
+                logicEditor.a(" ", "mathCos");
+                logicEditor.a(" ", "mathTan");
+                logicEditor.a(" ", "mathAsin");
+                logicEditor.a(" ", "mathAcos");
+                logicEditor.a(" ", "mathAtan");
+                logicEditor.a(" ", "mathExp");
+                logicEditor.a(" ", "mathLog");
+                logicEditor.a(" ", "mathLog10");
+                logicEditor.a(" ", "mathToRadian");
+                logicEditor.a(" ", "mathToDegree");
+                return;
+
+            case 1:
+                // الصلاحيات: request, drop and inspect runtime permissions of the built app.
+                logicEditor.a(Helper.getResString(R.string.palette_permission_command_blocks), getTitleBgColor());
+                logicEditor.a(" ", "addPermission");
+                logicEditor.a(" ", "removePermission");
                 return;
 
             case 2:
-                BlocksHandler.primaryBlocksC(logicEditor);
+                // الشبكة: HTTP requests and their headers/params.
+                logicEditor.a(Helper.getResString(R.string.palette_category_network), getTitleBgColor());
+                logicEditor.a(" ", "requestnetworkStartRequestNetwork");
+                logicEditor.a(" ", "requestnetworkSetHeaders");
+                logicEditor.a(" ", "requestnetworkSetParams");
                 return;
 
             case 3:
-                BlocksHandler.primaryBlocksD(logicEditor);
+                // الوسائط: camera, audio playback, speech in and out.
+                logicEditor.a(Helper.getResString(R.string.palette_category_media), getTitleBgColor());
+                logicEditor.a(" ", "camerastarttakepicture");
+                logicEditor.a(" ", "mediaplayerCreate");
+                logicEditor.a(" ", "mediaplayerStart");
+                logicEditor.a(" ", "mediaplayerPause");
+                logicEditor.a(" ", "mediaplayerReset");
+                logicEditor.a(" ", "mediaplayerRelease");
+                logicEditor.a(" ", "mediaplayerSeek");
+                logicEditor.a(" ", "mediaplayerSetLooping");
+                logicEditor.a(" ", "mediaplayerIsPlaying");
+                logicEditor.a(" ", "mediaplayerIsLooping");
+                logicEditor.a(" ", "mediaplayerGetCurrent");
+                logicEditor.a(" ", "mediaplayerGetDuration");
+                logicEditor.a(" ", "soundpoolCreate");
+                logicEditor.a(" ", "soundpoolLoad");
+                logicEditor.a(" ", "soundpoolStreamPlay");
+                logicEditor.a(" ", "soundpoolStreamStop");
+                logicEditor.a(" ", "speechToTextStartListening");
+                logicEditor.a(" ", "speechToTextStopListening");
+                logicEditor.a(" ", "speechToTextShutdown");
+                logicEditor.a(" ", "textToSpeechSpeak");
+                logicEditor.a(" ", "textToSpeechStop");
+                logicEditor.a(" ", "textToSpeechShutdown");
+                logicEditor.a(" ", "textToSpeechIsSpeaking");
+                logicEditor.a(" ", "textToSpeechSetPitch");
+                logicEditor.a(" ", "textToSpeechSetSpeechRate");
                 return;
 
             case 4:
-                logicEditor.a("d", "mathGetDip");
-                logicEditor.a("d", "mathGetDisplayWidth");
-                logicEditor.a("d", "mathGetDisplayHeight");
-                logicEditor.a("d", "mathPi");
-                logicEditor.a("d", "mathE");
-                logicEditor.a("d", "mathPow");
-                logicEditor.a("d", "mathMin");
-                logicEditor.a("d", "mathMax");
-                logicEditor.a("d", "mathSqrt");
-                logicEditor.a("d", "mathAbs");
-                logicEditor.a("d", "mathRound");
-                logicEditor.a("d", "mathCeil");
-                logicEditor.a("d", "mathFloor");
-                logicEditor.a("d", "mathSin");
-                logicEditor.a("d", "mathCos");
-                logicEditor.a("d", "mathTan");
-                logicEditor.a("d", "mathAsin");
-                logicEditor.a("d", "mathAcos");
-                logicEditor.a("d", "mathAtan");
-                logicEditor.a("d", "mathExp");
-                logicEditor.a("d", "mathLog");
-                logicEditor.a("d", "mathLog10");
-                logicEditor.a("d", "mathToRadian");
-                logicEditor.a("d", "mathToDegree");
+                // الجهاز: vibration and Bluetooth.
+                logicEditor.a(Helper.getResString(R.string.palette_category_device), getTitleBgColor());
+                logicEditor.a(" ", "vibratorAction");
+                logicEditor.a(" ", "bluetoothConnectActivateBluetooth");
+                logicEditor.a(" ", "bluetoothConnectIsBluetoothEnabled");
+                logicEditor.a(" ", "bluetoothConnectIsBluetoothActivated");
+                logicEditor.a(" ", "bluetoothConnectGetPairedDevices");
+                logicEditor.a(" ", "bluetoothConnectGetRandomUuid");
+                logicEditor.a(" ", "bluetoothConnectStartConnection");
+                logicEditor.a(" ", "bluetoothConnectStartConnectionToUuid");
+                logicEditor.a(" ", "bluetoothConnectReadyConnection");
+                logicEditor.a(" ", "bluetoothConnectReadyConnectionToUuid");
+                logicEditor.a(" ", "bluetoothConnectSendData");
+                logicEditor.a(" ", "bluetoothConnectStopConnection");
                 return;
 
             case 5:
@@ -1187,25 +1239,18 @@ public class ExtraPaletteBlock {
                 return;
 
             case 8:
-                logicEditor.b(Helper.getResString(R.string.common_word_create), "blockAdd");
-                logicEditor.b(Helper.getResString(R.string.logic_button_import_more_block), "blockImport");
-                if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_SHOW_BUILT_IN_BLOCKS)) {
-                    logicEditor.a(" ", "customToast");
-                    logicEditor.a(" ", "customToastWithIcon");
-                }
-                moreBlocks();
-                if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_SHOW_BUILT_IN_BLOCKS)) {
-                    logicEditor.a(Helper.getResString(R.string.palette_command_blocks), getTitleBgColor());
-                    logicEditor.a("c", "CommandBlockJava");
-                    logicEditor.addDeprecatedBlock("Deprecated: Use XML Command Manager", "c", "CommandBlockXML");
-                    logicEditor.a(Helper.getResString(R.string.palette_permission_command_blocks), getTitleBgColor());
-                    logicEditor.a(" ", "addPermission");
-                    logicEditor.a(" ", "removePermission");
-                    logicEditor.a(Helper.getResString(R.string.palette_other_command_blocks), getTitleBgColor());
-                    logicEditor.a(" ", "addCustomVariable");
-                    logicEditor.a(" ", "addInitializer");
-                    return;
-                }
+                // الوقت: timers and calendar.
+                logicEditor.a(Helper.getResString(R.string.palette_category_time), getTitleBgColor());
+                logicEditor.a(" ", "timerAfter");
+                logicEditor.a(" ", "timerEvery");
+                logicEditor.a(" ", "timerCancel");
+                logicEditor.a(" ", "calendarGetNow");
+                logicEditor.a(" ", "calendarGetTime");
+                logicEditor.a(" ", "calendarSet");
+                logicEditor.a(" ", "calendarSetTime");
+                logicEditor.a(" ", "calendarAdd");
+                logicEditor.a(" ", "calendarDiff");
+                logicEditor.a(" ", "calendarFormat");
                 return;
 
             default:

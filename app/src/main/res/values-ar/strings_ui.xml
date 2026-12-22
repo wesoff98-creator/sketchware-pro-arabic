@@ -512,4 +512,14 @@
     <string name="widgets_creator_select_json_widgets_files">اختار ملفات ودجتات بصيغة .json</string>
     <string name="widgets_creator_widget_missing_keys">مفاتيح مطلوبة ناقصة للودجت: %1$s</string>
     <string name="xmlcommand_reference_value">المرجع: %1$s</string>
+    <string name="palette_category_ui">الواجهة</string>
+    <string name="palette_category_permissions">الصلاحيات</string>
+    <string name="palette_category_storage">التخزين</string>
+    <string name="palette_category_network">الشبكة</string>
+    <string name="palette_category_services">الربط بخدمات</string>
+    <string name="palette_category_logic">المنطق</string>
+    <string name="palette_category_media">الوسائط</string>
+    <string name="palette_category_device">الجهاز</string>
+    <string name="palette_category_time">الوقت</string>
+    <string name="palette_category_math">الحساب</string>
 </resources>
