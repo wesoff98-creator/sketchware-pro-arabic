@@ -8,6 +8,17 @@ adb shell am force-stop pro.sketchware
 adb logcat -c || true
 adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BlockSampleActivity
 sleep 8
+# The launcher ANRs on a software-rendered emulator and its dialog covers the app.
+adb shell uiautomator dump /sdcard/a.xml >/dev/null 2>&1 || true
+adb pull /sdcard/a.xml /tmp/a.xml >/dev/null 2>&1 || true
+if grep -q "isn.t responding" /tmp/a.xml 2>/dev/null; then
+  if C=$(python3 ci/tap.py /tmp/a.xml "Close app"); then
+    adb shell input tap $C
+    sleep 3
+  fi
+fi
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BlockSampleActivity
+sleep 6
 adb exec-out screencap -p > blocks/01-block-rtl-vs-ltr.png
 adb shell uiautomator dump /sdcard/b.xml >/dev/null 2>&1 || true
 adb pull /sdcard/b.xml blocks/01-block.xml >/dev/null 2>&1 || true
