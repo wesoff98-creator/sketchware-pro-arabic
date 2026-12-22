@@ -1,42 +1,30 @@
 #!/usr/bin/env bash
-# Runs the generated-style camera sample (before) and the fixed-emission sample (after) on API 35.
+# Compares the generator's old permission emission with the fixed one, on Android 15.
+# Grants what the user would grant, then checks whether the app still asks again.
 set -x
 mkdir -p cams
 
-dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "$1" >/dev/null 2>&1; }
-tap_labels() { local xml=$1; shift; local c; c=$(python3 ci/tap.py "$xml" "$@") && adb shell input tap $c && return 0; return 1; }
-
-run_app() {
-  local pkg=$1 label=$2 apk=$3 tag=$4
+grant_and_run() {
+  local pkg=$1 label=$2 apk=$3 tag=$4 readperm=$5
   adb install -r "camsample-apk/$apk" 2>&1 | tee "cams/${label}-install.txt"
   adb shell pm clear "$pkg" >/dev/null 2>&1
+  adb shell pm grant "$pkg" android.permission.CAMERA 2>&1 | tee "cams/${label}-grant.txt"
+  adb shell pm grant "$pkg" "android.permission.$readperm" 2>&1 | tee -a "cams/${label}-grant.txt"
   adb logcat -c
   adb shell am start -W -n "$pkg/.MainActivity"
   sleep 6
-  dump "cams/${label}-1-launch.xml"; adb exec-out screencap -p > "cams/${label}-1-launch.png"
-  adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-log-launch.txt"
-  # accept the system permission dialog if it is up
-  tap_labels "cams/${label}-1-launch.xml" "While using the app" "Only this time" "ALLOW" "Allow" || true
-  sleep 4
-  dump "cams/${label}-2-after-allow.xml"; adb exec-out screencap -p > "cams/${label}-2-after-allow.png"
-  # press the camera button
-  if tap_labels "cams/${label}-2-after-allow.xml" "Take picture" "TAKE PICTURE"; then
-    sleep 6
-    adb exec-out screencap -p > "cams/${label}-3-camera.png"
-    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' > "cams/${label}-3-focus.txt"
-    adb shell input keyevent KEYCODE_BACK; sleep 2
-  fi
-  # relaunch: does it ask for permissions again?
+  adb exec-out screencap -p > "cams/${label}-1-launch.png"
+  adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-1-launch-log.txt"
+  # second launch: does it ask for permissions again even though they are granted?
   adb shell am force-stop "$pkg"
+  adb logcat -c
   adb shell am start -W -n "$pkg/.MainActivity"
-  sleep 5
-  dump "cams/${label}-4-relaunch.xml"; adb exec-out screencap -p > "cams/${label}-4-relaunch.png"
-  adb logcat -d -v threadtime > "cams/${label}-logcat-full.txt"
-  grep -i "$tag" "cams/${label}-logcat-full.txt" > "cams/${label}-log-final.txt"
-  grep -i -A 25 'FATAL EXCEPTION' "cams/${label}-logcat-full.txt" > "cams/${label}-crash.txt"
-  adb shell dumpsys package "$pkg" | grep -Ei 'android.permission.(CAMERA|READ|WRITE)' | head -10 > "cams/${label}-perms.txt"
+  sleep 6
+  adb exec-out screencap -p > "cams/${label}-2-relaunch.png"
+  adb logcat -d -v threadtime | grep -i "$tag" > "cams/${label}-2-relaunch-log.txt"
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml "cams/${label}-2-relaunch.xml" >/dev/null 2>&1
+  adb shell dumpsys package "$pkg" | grep -E 'android.permission.(CAMERA|READ|WRITE)' | head -8 > "cams/${label}-perms.txt"
 }
 
-adb uninstall com.sample.camerafixed >/dev/null 2>&1 || true
-run_app com.sample.camera before app-debug.apk CamSample
-run_app com.sample.camerafixed after app-fixed-debug.apk CamSampleFixed
+grant_and_run com.sample.camera before app-debug.apk CamSample READ_EXTERNAL_STORAGE
+grant_and_run com.sample.camerafixed after app-fixed-debug.apk CamSampleFixed READ_MEDIA_IMAGES
