@@ -35,4 +35,4 @@ run_app() {
 }
 
 run_app com.sample.camera before app-debug.apk CamSample
-run_app com.sample.camerafixed after app-debug.apk CamSampleFixed
+run_app com.sample.camerafixed after app-fixed-debug.apk CamSampleFixed
