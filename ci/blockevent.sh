@@ -21,21 +21,21 @@ shot 01-event-editor
 $UI tapin 'fab_toggle_palette' >/dev/null 2>&1 || true
 sleep 3
 shot 02-palette-open
-# Tapping a palette block does not insert it; the editor inserts on drag-and-drop. Both the
-# drag-and-drop input command and a long swipe are tried, and every step is screenshotted.
+# Tapping a palette block does not insert it; the editor inserts on drag-and-drop. Two blocks are
+# dragged in, then the canvas is scrolled so both are inside the view, and screenshotted.
 SIZE=$(adb shell wm size | tr -d '\r' | awk -F' ' '{print $3}')
 W=${SIZE%x*}; H=${SIZE#*x}
-# Centre of the first palette block, and an empty spot on the canvas.
 BX=$(( W * 38 / 100 )); BY=$(( H * 65 / 100 ))
 CX=$(( W * 45 / 100 )); CY=$(( H * 25 / 100 ))
 adb shell input draganddrop $BX $BY $CX $CY 800 || true
 sleep 3
 shot 03-drag-one
-adb shell input swipe $BX $BY $CX $CY 1500 || true
+adb shell input draganddrop $BX $(( BY + H * 9 / 100 )) $CX $(( CY + H * 10 / 100 )) 800 || true
 sleep 3
-shot 04-swipe-one
-adb shell input draganddrop $BX $(( BY + H * 8 / 100 )) $CX $(( CY + H * 12 / 100 )) 800 || true
-sleep 3
-shot 05-drag-two
+shot 04-drag-two
+# Scroll the canvas down a little so the top block is not under the toolbar.
+adb shell input swipe $(( W * 50 / 100 )) $(( H * 22 / 100 )) $(( W * 50 / 100 )) $(( H * 40 / 100 )) 500 || true
+sleep 2
+shot 05-both-blocks
 adb logcat -d -v threadtime > ev/logcat.txt || true
 exit 0
