@@ -31,7 +31,7 @@ $UI tap 'الواجهة' || $UI tap 'Design' || true
 sleep 5
 shot 04-design
 # The design editor itself logs what the project model holds for this screen.
-adb logcat -d -v brief | grep -a 'PROBE' | tee tmpl/probe-views.txt || true
+adb logcat -d -v brief | grep -a 'PROBE' | tee tmpl/probe-views.txt | tee tmpl/design-probe.txt || true
 # Add one widget through the designer and save, so the app writes its own design file.
 $UI tap 'TextView' >/dev/null 2>&1 || true
 sleep 3
@@ -58,7 +58,7 @@ adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestAc
 sleep 8
 adb logcat -d -v brief > tmpl/file-layer-log.txt || true
 grep -a -e 'file-layer' -e 'probe ' tmpl/file-layer-log.txt | tee tmpl/file-layer.txt || true
-grep -a 'probe ' tmpl/file-layer-log.txt > tmpl/probe-views.txt || true
+grep -a 'probe ' tmpl/file-layer-log.txt > tmpl/file-layer-probe.txt || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/logic-after-save.bin 2>/dev/null || true
 
 exit 0
