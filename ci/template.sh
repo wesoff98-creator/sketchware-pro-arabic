@@ -60,6 +60,17 @@ $UI tap 'عرض' >/dev/null 2>&1 || true
 sleep 5
 shot 09-build-log
 adb shell "ls -R /sdcard/.sketchware/data/700" > tmpl/project-files.txt 2>&1 || true
+# The build writes the APK to mysc/<id>/bin. Install it with adb so the proof does not depend on
+# the emulator's install-unknown-apps prompt, then start it and keep the screen.
+adb shell appops set pro.sketchware REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
+adb pull "/storage/emulated/0/.sketchware/mysc/700/bin" tmpl/apk-out 2>/dev/null || true
+APKFILE=$(ls tmpl/apk-out/*.apk 2>/dev/null | head -1)
+if [ -n "$APKFILE" ]; then
+  adb install -r "$APKFILE" > tmpl/install.txt 2>&1 || true
+  adb shell monkey -p com.my.calculator -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true
+  sleep 6
+  shot 10-running-app
+fi
 adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.txt 2>&1 || true
 adb shell "ls -R /storage/emulated/0/.sketchware/mysc/700/app/src/main/res" > tmpl/generated-res.txt 2>&1 || true
 adb pull /sdcard/.sketchware/mysc/list/700/project tmpl/project-after.txt 2>/dev/null || true
