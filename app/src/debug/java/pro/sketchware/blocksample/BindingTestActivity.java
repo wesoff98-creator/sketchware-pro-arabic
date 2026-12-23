@@ -65,6 +65,7 @@ public class BindingTestActivity extends Activity {
         roundTrip("addListInt", Arrays.asList("111", "222"), appSpecs);
         roundTrip("securityAesEncrypt", Arrays.asList("111", "222", "333"), appSpecs);
 
+        projectProbe();
         fileLayer();
 
         dumpSpecOrder();
@@ -172,6 +173,22 @@ public class BindingTestActivity extends Activity {
         } catch (Throwable t) {
             failed = true;
             Log.i(TAG, "file-layer threw " + t);
+        }
+    }
+
+    /** What the app's own project model holds for the template's screen. */
+    private void projectProbe() {
+        try {
+            a.a.a.eC data = a.a.a.jC.a("700");
+            java.util.ArrayList<com.besome.sketch.beans.ViewBean> views = data.d("main");
+            Log.i(TAG, "probe screen=main views=" + (views == null ? -1 : views.size()));
+            if (views != null) {
+                for (com.besome.sketch.beans.ViewBean v : views) {
+                    Log.i(TAG, "probe view id=" + v.id + " type=" + v.type + " parent=" + v.parent);
+                }
+            }
+        } catch (Throwable t) {
+            Log.i(TAG, "probe threw " + t);
         }
     }
 
