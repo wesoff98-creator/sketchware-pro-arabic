@@ -108,6 +108,10 @@ public class MainDrawer extends NavigationView {
             Intent intent = new Intent(activity, AppSettings.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
+        } else if (id == R.id.quick_guide) {
+            if (activity instanceof MainActivity) {
+                ((MainActivity) activity).showFirstRunGuide();
+            }
         } else if (id == R.id.create_release_keystore) {
             Intent intent = new Intent(activity, NewKeyStoreActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);

@@ -21,6 +21,11 @@
         android:title="@string/common_word_create_keystore" />
 
     <item
+        android:id="@+id/quick_guide"
+        android:icon="@drawable/ic_mtrl_update"
+        android:title="@string/first_run_menu" />
+
+    <item
         android:id="@+id/app_settings"
         android:icon="@drawable/ic_mtrl_settings"
         android:title="@string/common_word_settings" />

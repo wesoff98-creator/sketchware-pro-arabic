@@ -282,13 +282,20 @@ public class MainActivity extends BasePermissionAppCompatActivity {
             return;
         }
         firstRunGuideHandled = true;
+        showFirstRunGuide();
+    }
+
+    /**
+     * The guide is a map, not a gate: one tap closes it and it does not come back on its own. It
+     * stays reachable from the drawer, so nothing is hidden from a person who wants it again.
+     */
+    public void showFirstRunGuide() {
         View content = getLayoutInflater().inflate(R.layout.dialog_first_run, null);
-        android.widget.CheckBox neverAgain = content.findViewById(R.id.chk_never_again);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.first_run_title)
                 .setView(content)
                 .setPositiveButton(R.string.first_run_start, (dialog, which) -> {
-                    if (neverAgain != null && neverAgain.isChecked()) {
+                    if (u != null) {
                         u.a("first_run_guide_done", 1);
                     }
                 })
