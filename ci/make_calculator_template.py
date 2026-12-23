@@ -76,7 +76,7 @@ for c in components:
     view += json.dumps(c, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 project = {
-    "custom_icon": False,
+    "custom_icon": True,
     "sc_ver_code": "1",
     "my_ws_name": "الآلة الحاسبة",
     "color_accent": -10455380,
@@ -94,6 +94,16 @@ project = {
 }
 
 write("mysc/list/700/project", json.dumps(project, ensure_ascii=False, separators=(",", ":")))
+# The build only copies a launcher icon when the project says it has a custom one, and without
+# mipmap/ic_launcher the manifest fails with "resource mipmap/ic_launcher not found". The app
+# copies resources/icons/<id>/icon.png into res/mipmap-xhdpi, so ship one, using the app's own
+# launcher icon as the artwork.
+ICON_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                           "app", "src", "main", "res", "mipmap-xhdpi", "ic_launcher.png")
+os.makedirs(os.path.join(OUT, "resources/icons/700"), exist_ok=True)
+with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/700/icon.png"), "wb") as out:
+    out.write(f.read())
+
 # The screen list the app keeps and reads back. Without it the app has no screens for the project,
 # so it drops every generated component and rewrites the design file down to the default button.
 screen_list = "@activity\n" + json.dumps({
