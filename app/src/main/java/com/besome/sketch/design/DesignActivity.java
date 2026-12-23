@@ -138,6 +138,8 @@ import pro.sketchware.utility.apk.ApkSignatures;
 
 public class DesignActivity extends BaseAppCompatActivity implements View.OnClickListener {
     public static String sc_id;
+    /** True while a design editor is open, so other screens know a project is held in memory. */
+    public static boolean isOpen;
     public DesignBinding binding;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final FirebaseCrashlytics crashlytics = FirebaseCrashlytics.getInstance();
@@ -466,6 +468,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        isOpen = true;
         enableEdgeToEdgeNoContrast();
         super.onCreate(savedInstanceState);
         binding = DesignBinding.inflate(getLayoutInflater());
@@ -688,6 +691,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     @Override
     public void onDestroy() {
+        isOpen = false;
         super.onDestroy();
         if (buildCancelReceiverRegistered) {
             unregisterReceiver(buildCancelReceiver);

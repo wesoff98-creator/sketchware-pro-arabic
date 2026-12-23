@@ -23,14 +23,14 @@ public class ReadyScreens {
     public static final String[] NAMES = {"login", "list", "dashboard"};
     public static final String[] LABELS = {"تسجيل الدخول", "قائمة", "لوحة التحكم"};
 
-    /** Returns true when the project has changes that are not on disk yet. */
-    public static boolean hasUnsavedChanges(String scId) {
-        try {
-            return jC.b(scId).g() || jC.a(scId).d() || jC.a(scId).c() || jC.c(scId).g() || jC.d(scId).q();
-        } catch (Throwable t) {
-            // If the state cannot be read, treat it as dirty and do nothing.
-            return true;
-        }
+    /**
+     * True while a design editor is open. That is the state in which the editor holds the project
+     * in memory and would write its own copy back over anything we changed, so it is the state to
+     * refuse. The managers' own change flags were tried first and are not usable: they report
+     * changes for a project that was never opened.
+     */
+    public static boolean isProjectOpen() {
+        return com.besome.sketch.design.DesignActivity.isOpen;
     }
 
     public static boolean alreadyHas(String scId, String screenName) {
@@ -48,17 +48,7 @@ public class ReadyScreens {
     public static String add(String scId, int which) {
         if (which < 0 || which >= NAMES.length) return "الشاشة غير معروفة.";
         String screenName = NAMES[which];
-        // Load the project's managers before asking whether it has unsaved changes. Asking first
-        // creates them empty, and an empty manager reports changes that do not exist, which made
-        // this refuse a project that was never even opened.
-        try {
-            jC.a(scId);
-            jC.b(scId);
-            jC.c(scId);
-            jC.d(scId);
-        } catch (Throwable ignored) {
-        }
-        if (hasUnsavedChanges(scId)) {
+        if (isProjectOpen()) {
             return "افتح المشروع واحفظه الأول، وبعدها ضيف الشاشة.";
         }
         if (alreadyHas(scId, screenName)) {
