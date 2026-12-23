@@ -82,6 +82,18 @@ project = {
 }
 
 write("mysc/list/700/project", json.dumps(project, ensure_ascii=False, separators=(",", ":")))
+# The screen list the app keeps and reads back. Without it the app has no screens for the project,
+# so it drops every generated component and rewrites the design file down to the default button.
+screen_list = "@activity\n" + json.dumps({
+    "fileName": SCREEN,
+    "fileType": 0,
+    "keyboardSetting": 0,
+    "options": 1,
+    "orientation": 0,
+    "theme": -1,
+}, separators=(",", ":")) + "\n@customview\n"
+write("data/700/file", screen_list)
+write("bak/700/file", screen_list)
 # The app stores the whole project's design and logic in two files, not one per screen.
 write("data/700/view", view)
 write("data/700/logic", "")
