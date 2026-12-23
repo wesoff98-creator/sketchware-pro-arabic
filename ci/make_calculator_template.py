@@ -33,7 +33,12 @@ def component(cid, ctype, index, text, text_size, width, height, gravity=0):
             "paddingLeft": 0, "paddingRight": 0, "paddingTop": 0, "weight": 0, "weightSum": 0,
             "width": width,
         },
-        "max": 100, "parentAttributes": {}, "parentType": -1,
+        # Every widget needs a parent: the screen's root layout, which the app itself supplies
+        # from its default root (pro.sketchware.managers.inject.InjectRootLayoutManager, a
+        # vertical LinearLayout with the id "root"). With a null parent the design editor's tree
+        # builder throws a NullPointerException and the app crashes on open.
+        "parent": "root", "parentType": 0,
+        "max": 100, "parentAttributes": {},
         "preIndex": 0, "preParentType": 0,
         "progress": 0, "progressStyle": "?android:progressBarStyle", "scaleX": 1.0, "scaleY": 1.0,
         "spinnerMode": 1,
