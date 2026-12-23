@@ -79,9 +79,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             });
         }
 
-        final String wrapTextLabel = "Wrap text";
-        final String monospacedFontLabel = "Monospaced font";
-        final String fontSizeLabel = "Font size";
+        final String wrapTextLabel = "لف النص";
+        final String monospacedFontLabel = "خط ثابت العرض";
+        final String fontSizeLabel = "حجم الخط";
 
         PopupMenu options = new PopupMenu(this, binding.formatButton);
         options.getMenu().add(wrapTextLabel).setCheckable(true).setChecked(getWrappedTextPreference());
@@ -157,7 +157,8 @@ public class CompileLogActivity extends BaseAppCompatActivity {
     }
 
     private boolean getWrappedTextPreference() {
-        return logViewerPreferences.getBoolean(PREFERENCE_WRAPPED_TEXT, false);
+        // Wrapped by default: a failed build's reason sits at the end of a long path line.
+        return logViewerPreferences.getBoolean(PREFERENCE_WRAPPED_TEXT, true);
     }
 
     private boolean getMonospacedFontPreference() {
