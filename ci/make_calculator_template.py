@@ -177,4 +177,37 @@ os.makedirs(os.path.join(OUT, "resources/icons/%s" % BROKEN_ID), exist_ok=True)
 with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % BROKEN_ID), "wb") as out:
     out.write(f.read())
 
+
+# A fourth project with a single screen, clean and buildable: the ready-made screen menu needs a
+# project that does not already contain the screen being added, so the CI proof can show the add,
+# the untouched comparison and the running screen for real.
+EMPTY_ID = "702"
+empty_project = dict(project)
+empty_project["sc_id"] = EMPTY_ID
+empty_project["my_ws_name"] = "مشروع فاضي"
+empty_project["my_app_name"] = "مشروع فاضي"
+empty_project["my_sc_pkg_name"] = "com.my.empty"
+empty_view = "@main.xml\n" + json.dumps(screens[SCREEN][0], ensure_ascii=False, separators=(",", ":")) + "\n"
+empty_list = "@activity\n" + json.dumps({
+    "fileName": SCREEN,
+    "fileType": 0,
+    "keyboardSetting": 0,
+    "options": 1,
+    "orientation": 0,
+    "theme": -1,
+}, separators=(",", ":")) + "\n@customview\n"
+write("mysc/list/%s/project" % EMPTY_ID, json.dumps(empty_project, ensure_ascii=False, separators=(",", ":")))
+write("data/%s/view" % EMPTY_ID, empty_view)
+write("bak/%s/view" % EMPTY_ID, empty_view)
+write("data/%s/logic" % EMPTY_ID, "")
+write("bak/%s/logic" % EMPTY_ID, "")
+write("data/%s/file" % EMPTY_ID, empty_list)
+write("bak/%s/file" % EMPTY_ID, empty_list)
+os.makedirs(os.path.join(OUT, "data/%s" % EMPTY_ID), exist_ok=True)
+open(os.path.join(OUT, "data/%s/project_config" % EMPTY_ID), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
+open(os.path.join(OUT, "data/%s/permission" % EMPTY_ID), "w").write("")
+os.makedirs(os.path.join(OUT, "resources/icons/%s" % EMPTY_ID), exist_ok=True)
+with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % EMPTY_ID), "wb") as out:
+    out.write(f.read())
+
 print("written to", OUT)

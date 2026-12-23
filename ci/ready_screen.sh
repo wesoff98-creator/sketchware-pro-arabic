@@ -15,7 +15,7 @@ K=$(printf 'sketchwaresecure' | xxd -p)
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "rs/$1.png"; $UI dump "rs/$1.xml" > "rs/$1.txt" 2>&1 || true; }
 
 pull_view() {
-  adb pull /sdcard/.sketchware/data/700/view "rs/$1.bin" >/dev/null 2>&1 || true
+  adb pull /sdcard/.sketchware/data/702/view "rs/$1.bin" >/dev/null 2>&1 || true
   if [ -f "rs/$1.bin" ]; then
     openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in "rs/$1.bin" 2>/dev/null > "rs/$1.txt" || true
   fi
@@ -26,6 +26,7 @@ pull_view view-before
 
 adb shell am force-stop $PKG || true
 adb shell am force-stop com.my.calculator || true
+adb shell am force-stop com.my.empty || true
 adb shell input keyevent KEYCODE_HOME || true
 sleep 2
 adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
@@ -33,8 +34,11 @@ sleep 6
 $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
 sleep 2
 
-# The menu lives on the project card, so long-press it.
-adb shell input swipe 540 800 540 800 800 || true
+# The menu lives on the project card of «مشروع فاضي», the one-screen project, so scroll to it and
+# long-press that card.
+adb shell input swipe 540 1700 540 700 300 || true
+sleep 2
+adb shell input swipe 540 900 540 900 800 || true
 sleep 3
 shot 01-project-options
 $UI tap 'ضيف شاشة جاهزة' >/dev/null 2>&1 || true
@@ -49,7 +53,7 @@ sleep 2
 # The design must load for the new screen: open the project, open the design, pick the screen and
 # read the editor's own probe line.
 adb logcat -c || true
-$UI tap 'الآلة الحاسبة' >/dev/null 2>&1 || true
+$UI tap 'مشروع فاضي' >/dev/null 2>&1 || true
 sleep 6
 $UI tap 'لأ' >/dev/null 2>&1 || true
 sleep 2
@@ -68,11 +72,11 @@ $UI tap 'كمّل' >/dev/null 2>&1 || true
 sleep 100
 shot 05-built
 adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
-APKPATH=$(adb shell "ls /storage/emulated/0/.sketchware/mysc/700/bin/*.apk 2>/dev/null" | tr -d '\r' | head -1)
+APKPATH=$(adb shell "ls /storage/emulated/0/.sketchware/mysc/702/bin/*.apk 2>/dev/null" | tr -d '\r' | head -1)
 if [ -n "$APKPATH" ]; then adb pull "$APKPATH" rs/built.apk >/dev/null 2>&1 || true; fi
 if [ -f rs/built.apk ]; then
   adb install -r rs/built.apk > rs/install.txt 2>&1 || true
-  adb shell am start -n com.my.calculator/.LoginActivity > rs/start-login.txt 2>&1 || true
+  adb shell am start -n com.my.empty/.LoginActivity > rs/start-login.txt 2>&1 || true
   sleep 6
   shot 06-login-running
 fi
