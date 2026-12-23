@@ -27,15 +27,6 @@ sleep 6
 $UI tap 'لأ' >/dev/null 2>&1 || true
 sleep 2
 shot 03-project-opened
-# What the app's own model holds for the screen right after it opened the project.
-adb logcat -c || true
-adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
-sleep 6
-adb logcat -d -v brief | grep -a 'probe ' | tee tmpl/probe-views.txt || true
-adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
-sleep 4
-$UI tap 'الآلة الحاسبة' >/dev/null 2>&1 || true
-sleep 5
 $UI tap 'الواجهة' || $UI tap 'Design' || true
 sleep 5
 shot 04-design
@@ -64,7 +55,8 @@ adb logcat -c || true
 adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
 sleep 8
 adb logcat -d -v brief > tmpl/file-layer-log.txt || true
-grep -a 'file-layer' tmpl/file-layer-log.txt | tee tmpl/file-layer.txt || true
+grep -a -e 'file-layer' -e 'probe ' tmpl/file-layer-log.txt | tee tmpl/file-layer.txt || true
+grep -a 'probe ' tmpl/file-layer-log.txt > tmpl/probe-views.txt || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/logic-after-save.bin 2>/dev/null || true
 
 exit 0
