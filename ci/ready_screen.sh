@@ -2,9 +2,9 @@
 # Proves the "new project from a ready screen" route end to end:
 #   1. the projects screen offers «مشروع جديد من شاشة جاهزة» and the dialog lists the three screens,
 #   2. picking «تسجيل الدخول» puts a new project in the list,
-#   3. that project's design file holds main.xml and login.xml, its main.xml section is the same as
-#      a fresh project's, and its login screen has its four components,
-#   4. it builds, installs and starts the login activity, and the login screen is what is on screen.
+#   3. that project has exactly one screen, its key is main.xml, and it holds the four login
+#      components - the ready screen is the project's own main screen,
+#   4. it builds, installs and starts, and the login screen is what is on screen.
 # The design file is read from disk after the app is restarted, so nothing in memory can explain it.
 # Every check prints PASS or FAIL and the script exits 1 on the first FAIL: a green run cannot lie.
 set -x
@@ -74,46 +74,22 @@ adb pull "/sdcard/.sketchware/mysc/list/$NEWID/project" rs/new-project.bin >/dev
 if [ -f rs/new-project.bin ]; then
   openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in rs/new-project.bin 2>/dev/null > rs/new-project.txt || true
 fi
-# the fresh-project reference is project 702 «مشروع فاضي»: main screen and nothing else
-adb pull "/sdcard/.sketchware/data/702/view" rs/fresh-view.bin >/dev/null 2>&1 || true
-if [ -f rs/fresh-view.bin ]; then
-  openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in rs/fresh-view.bin 2>/dev/null > rs/fresh-view.txt || true
+adb pull "/sdcard/.sketchware/data/$NEWID/file" rs/new-file.bin >/dev/null 2>&1 || true
+if [ -f rs/new-file.bin ]; then
+  openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in rs/new-file.bin 2>/dev/null > rs/new-file.txt || true
 fi
-python3 - <<'PY' > rs/design-check.txt 2>&1
-import os
-
-
-def sections(path):
-    out, key = {}, None
-    if not os.path.exists(path):
-        return out
-    for line in open(path, encoding='utf-8', errors='ignore'):
-        line = line.rstrip('\n')
-        if line.startswith('@'):
-            key = line[1:]
-            out[key] = []
-        elif key and line.strip():
-            out[key].append(line)
-    return out
-
-
-new = sections('rs/new-view.txt')
-fresh = sections('rs/fresh-view.txt')
-print('screens in the new project:', list(new.keys()))
-print('login component count:', len(new.get('login.xml', [])))
-print('main component count:', len(new.get('main.xml', [])))
-print('fresh project screens:', list(fresh.keys()))
-print('main.xml identical to a fresh project main:', new.get('main.xml') == fresh.get('main.xml'))
-PY
+python3 ci/ready_check.py > rs/design-check.txt 2>&1 || true
 cat rs/design-check.txt
-grep -q "screens in the new project: \['main.xml', 'login.xml'\]" rs/design-check.txt || fail "the new project's screens are not [main.xml, login.xml]"
-pass "the new project holds main.xml and login.xml"
-grep -q "login component count: 4" rs/design-check.txt || fail "the login screen does not hold its four components"
-pass "the login screen holds its four components"
-grep -q "main.xml identical to a fresh project main: True" rs/design-check.txt || fail "the new project's main screen is not the fresh one"
-pass "main.xml is byte-identical to a fresh project's main"
+grep -q "screens in the new project: \['main.xml'\]" rs/design-check.txt || fail "the new project's single screen is not main.xml"
+pass "the new project's single screen is keyed main.xml"
+grep -q "screen count: 1" rs/design-check.txt || fail "the new project has more than one screen"
+pass "the new project has exactly one screen and no second one"
+grep -q "main component count: 4" rs/design-check.txt || fail "main.xml does not hold the login screen's four components"
+pass "main.xml holds the login screen's four components"
+grep -q "activity list: \['main'\]" rs/design-check.txt || fail "the project's screen list does not hold exactly main"
+pass "the project's screen list holds exactly main"
 
-# 4. build, install and start the login screen
+# 4. build, install and start the app
 $UI tap 'مشروع تسجيل الدخول' >/dev/null 2>&1 || true
 sleep 6
 $UI tap 'لأ' >/dev/null 2>&1 || true
@@ -121,17 +97,10 @@ sleep 2
 $UI tap 'الواجهة' >/dev/null 2>&1 || true
 sleep 5
 shot 05-design
-# the design editor opens on main.xml; open the screen list and pick the ready screen there
-$UI tap 'main.xml' >/dev/null 2>&1 || true
-sleep 3
-shot 05b-screens
-grep -q 'login.xml' rs/05b-screens.txt || fail "the design editor does not list the login screen"
-pass "the design editor lists login.xml beside main.xml"
-$UI tap 'login.xml' >/dev/null 2>&1 || true
-sleep 5
-shot 05c-login-design
-grep -q 'دخول' rs/05c-login-design.txt || fail "the login screen does not show its components in the design editor"
-pass "the login screen opens in the design editor with its components"
+grep -q 'main.xml' rs/05-design.txt || fail "the design editor did not open on main.xml"
+pass "the design editor opens on the project's main.xml"
+grep -q 'دخول' rs/05-design.txt || fail "the design editor does not show the login components on main.xml"
+pass "the design editor shows the login components on main.xml"
 
 adb logcat -c || true
 $UI tap 'تشغيل' >/dev/null 2>&1 || true
@@ -157,18 +126,14 @@ adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
 adb install -r rs/built.apk > rs/install.txt 2>&1 || true
 grep -q 'Success' rs/install.txt || fail "the APK did not install"
 pass "the APK installed"
-PKGNAME=$(python3 -c "
-import json,os
-p='rs/new-project.txt'
-print(json.load(open(p))['my_sc_pkg_name'] if os.path.exists(p) else '')
-" 2>/dev/null)
+PKGNAME=$(python3 ci/ready_pkg.py 2>/dev/null)
 [ -n "$PKGNAME" ] || fail "the project's package name could not be read"
 adb shell am force-stop $PKGNAME >/dev/null 2>&1 || true
-adb shell am start -W -n "$PKGNAME/.LoginActivity" > rs/start-login.txt 2>&1 || true
+adb shell am start -W -n "$PKGNAME/.MainActivity" > rs/start-app.txt 2>&1 || true
 sleep 8
-shot 07-login-running
-grep -q 'دخول' rs/07-login-running.txt || fail "$PKGNAME/.LoginActivity did not show the login screen"
-pass "the built app starts on $PKGNAME/.LoginActivity and shows the login screen"
+shot 07-app-running
+grep -q 'دخول' rs/07-app-running.txt || fail "$PKGNAME/.MainActivity did not show the login screen"
+pass "the built app starts on $PKGNAME/.MainActivity and shows the login screen"
 
 echo "ALL PROOFS PASSED" | tee -a rs/verdict.txt
 exit 0

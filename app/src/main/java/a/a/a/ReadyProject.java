@@ -17,10 +17,11 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * Creates a brand-new project that already contains one of the ready-made screens, plus the main
- * screen. It writes the project files directly, once, before the project has ever existed in the
- * app - so there is no in-memory copy that could be written back over it. That is the whole reason
- * this is a "new project" action and not an "add to my project" action.
+ * Creates a brand-new project whose one and only screen, main.xml, is the ready-made screen the
+ * person picked - so the app opens straight into it. It writes the project files directly, once,
+ * before the project has ever existed in the app, so there is no in-memory copy that could be
+ * written back over it. That is the whole reason this is a "new project" action and not an "add to
+ * my project" action.
  */
 public class ReadyProject {
 
@@ -50,8 +51,8 @@ public class ReadyProject {
             String packageName = "com.my.app" + scId;
 
             writeEnc(new File(root, "mysc/list/" + scId + "/project"), projectJson(scId, projectName, packageName));
-            writeEnc(new File(root, "data/" + scId + "/file"), screenList(screen));
-            writeEnc(new File(root, "bak/" + scId + "/file"), screenList(screen));
+            writeEnc(new File(root, "data/" + scId + "/file"), screenList());
+            writeEnc(new File(root, "bak/" + scId + "/file"), screenList());
             writeEnc(new File(root, "data/" + scId + "/view"), design(screen));
             writeEnc(new File(root, "bak/" + scId + "/view"), design(screen));
             writeEnc(new File(root, "data/" + scId + "/logic"), "");
@@ -104,31 +105,28 @@ public class ReadyProject {
         return o.toString();
     }
 
-    private static String screenList(String screen) throws Exception {
+    /**
+     * One screen, named main: the ready screen is the project's own main screen, so the app opens
+     * straight into it with no second activity and nothing to wire up.
+     */
+    private static String screenList() throws Exception {
         StringBuilder sb = new StringBuilder("@activity\n");
-        for (String name : new String[]{"main", screen}) {
-            JSONObject f = new JSONObject();
-            f.put("fileName", name);
-            f.put("fileType", 0);
-            f.put("keyboardSetting", 0);
-            f.put("options", 1);
-            f.put("orientation", 0);
-            f.put("theme", -1);
-            sb.append(f).append("\n");
-        }
+        JSONObject f = new JSONObject();
+        f.put("fileName", "main");
+        f.put("fileType", 0);
+        f.put("keyboardSetting", 0);
+        f.put("options", 1);
+        f.put("orientation", 0);
+        f.put("theme", -1);
+        sb.append(f).append("\n");
         sb.append("@customview\n");
         return sb.toString();
     }
 
-    /**
-     * One "@main.xml" section then one "@<screen>.xml" section. The main section carries no
-     * components, so the new project's main screen is byte-for-byte what a fresh project has; the
-     * ready screen lives beside it and nothing is added to main.
-     */
+    /** The ready screen's components, and nothing else, under the single "@main.xml" section. */
     private static String design(String screen) throws Exception {
         StringBuilder sb = new StringBuilder();
         sb.append("@main.xml\n");
-        sb.append("@").append(screen).append(".xml\n");
         int i = 0;
         for (String[] c : componentsFor(screen)) {
             sb.append(component(c[0], Integer.parseInt(c[1]), i++, c[2], Integer.parseInt(c[3]))).append("\n");
