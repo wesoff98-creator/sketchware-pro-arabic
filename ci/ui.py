@@ -148,6 +148,17 @@ def main():
             time.sleep(3)
         print("DISMISSED")
         sys.exit(0)
+    if cmd == "longpress":
+        # Press and hold the node whose text or content description matches, at its own centre.
+        n = find(dump_xml(), arg, ("text", "desc"))
+        if not n:
+            print("NOTFOUND %s" % arg)
+            sys.exit(1)
+        x1, y1, x2, y2 = n["bounds"]
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+        sh("adb shell input swipe %d %d %d %d 900" % (cx, cy, cx, cy))
+        print("LONGPRESSED %s" % arg)
+        sys.exit(0)
     if cmd == "type":
         sh("adb shell input text '%s'" % arg.replace(" ", "%s"))
         sys.exit(0)

@@ -34,11 +34,9 @@ sleep 6
 $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
 sleep 2
 
-# The menu lives on the project card of «مشروع فاضي», the one-screen project, so scroll to it and
-# long-press that card.
-adb shell input swipe 540 1700 540 700 300 || true
-sleep 2
-adb shell input swipe 540 900 540 900 800 || true
+# The menu lives on the project card of «مشروع فاضي», the one-screen project. Press and hold that
+# card by name, so the target does not depend on where a swipe happens to land.
+$UI longpress 'مشروع فاضي' >/dev/null 2>&1 || true
 sleep 3
 shot 01-project-options
 $UI tap 'ضيف شاشة جاهزة' >/dev/null 2>&1 || true
