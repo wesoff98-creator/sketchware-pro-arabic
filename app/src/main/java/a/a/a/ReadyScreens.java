@@ -48,6 +48,16 @@ public class ReadyScreens {
     public static String add(String scId, int which) {
         if (which < 0 || which >= NAMES.length) return "الشاشة غير معروفة.";
         String screenName = NAMES[which];
+        // Load the project's managers before asking whether it has unsaved changes. Asking first
+        // creates them empty, and an empty manager reports changes that do not exist, which made
+        // this refuse a project that was never even opened.
+        try {
+            jC.a(scId);
+            jC.b(scId);
+            jC.c(scId);
+            jC.d(scId);
+        } catch (Throwable ignored) {
+        }
         if (hasUnsavedChanges(scId)) {
             return "افتح المشروع واحفظه الأول، وبعدها ضيف الشاشة.";
         }
