@@ -197,6 +197,10 @@ public class ProjectsFragment extends DA {
                 }
             }
 
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                return false;
+            }
         };
 
         requireActivity().addMenuProvider(menuProvider);
