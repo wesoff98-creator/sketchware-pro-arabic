@@ -60,6 +60,10 @@ $UI tap 'عرض' >/dev/null 2>&1 || true
 sleep 5
 shot 09-build-log
 adb shell "ls -R /sdcard/.sketchware/data/700" > tmpl/project-files.txt 2>&1 || true
+adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.txt 2>&1 || true
+adb shell "ls -R /storage/emulated/0/.sketchware/mysc/700/app/src/main/res" > tmpl/generated-res.txt 2>&1 || true
+adb pull /sdcard/.sketchware/mysc/list/700/project tmpl/project-after.txt 2>/dev/null || true
+
 adb logcat -d -v brief > tmpl/build-log.txt 2>/dev/null || true
 grep -a -i -e 'BUILD SUCCESSFUL' -e 'BUILD FAILED' -e 'error:' -e 'Compilation' tmpl/build-log.txt > tmpl/build-result.txt 2>/dev/null || true
 adb shell "ls -l /sdcard/.sketchware/data/700/bin" > tmpl/bin-dir.txt 2>&1 || true
