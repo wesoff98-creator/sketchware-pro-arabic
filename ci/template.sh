@@ -39,6 +39,18 @@ shot 05-widget-added
 $UI tap 'حفظ المشروع' >/dev/null 2>&1 || true
 sleep 4
 shot 06-saved
+# Build the ready-made project, so "the template works" rests on a build result and not only on
+# the design loading. The design editor's run button is the same one a person taps.
+adb logcat -c || true
+$UI tap 'تشغيل' >/dev/null 2>&1 || true
+sleep 75
+shot 07-build
+sleep 20
+shot 08-build-done
+adb logcat -d -v brief > tmpl/build-log.txt 2>/dev/null || true
+grep -a -i -e 'BUILD SUCCESSFUL' -e 'BUILD FAILED' -e 'error:' -e 'Compilation' tmpl/build-log.txt > tmpl/build-result.txt 2>/dev/null || true
+adb shell "ls -l /sdcard/.sketchware/data/700/bin" > tmpl/bin-dir.txt 2>&1 || true
+adb pull /sdcard/.sketchware/data/700/bin tmpl/bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/700/view tmpl/live-view.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/700/file tmpl/live-file.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/data/700/resource tmpl/live-resource.bin 2>/dev/null || true
