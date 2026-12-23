@@ -79,8 +79,12 @@ adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.tx
 adb shell am force-stop pro.sketchware || true
 adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
 sleep 6
+# The second project sits below the first on the project list, so scroll before tapping it.
+adb shell input swipe 540 1700 540 700 300 || true
+sleep 2
 $UI tap 'مشروع فيه خطأ' >/dev/null 2>&1 || true
-sleep 5
+sleep 6
+shot 11-broken-project
 $UI tap 'الواجهة' >/dev/null 2>&1 || true
 sleep 5
 $UI tap 'تشغيل' >/dev/null 2>&1 || true

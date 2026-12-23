@@ -55,15 +55,38 @@ SCREEN = "main"
 # app's own design file has no name/parent/preId/preParent keys, and writing them made the app
 # reject every generated component and rewrite the file down to the default button.
 # Sketchware names its widgets by type and number: textview1, edittext1, button1.
-components = [
-    component("textview1", 4, 0, "0", 28, -1, -2),
-    component("edittext1", 5, 1, "", 18, -1, -2),
-    component("edittext2", 5, 2, "", 18, -1, -2),
-    component("button1", 3, 3, "+", 18, -1, -2),
-    component("button2", 3, 4, "-", 18, -1, -2),
-    component("button3", 3, 5, "×", 18, -1, -2),
-    component("button4", 3, 6, "÷", 18, -1, -2),
-]
+# Type numbers: 0 linear layout, 3 button, 4 text view, 5 edit text, 9 list view.
+screens = {
+    # The calculator itself.
+    SCREEN: [
+        component("textview1", 4, 0, "0", 28, -1, -2),
+        component("edittext1", 5, 1, "", 18, -1, -2),
+        component("edittext2", 5, 2, "", 18, -1, -2),
+        component("button1", 3, 3, "+", 18, -1, -2),
+        component("button2", 3, 4, "-", 18, -1, -2),
+        component("button3", 3, 5, "×", 18, -1, -2),
+        component("button4", 3, 6, "÷", 18, -1, -2),
+    ],
+    # A ready-made login screen: a title, two fields and a button.
+    "login": [
+        component("textview1", 4, 0, "تسجيل الدخول", 24, -1, -2),
+        component("edittext1", 5, 1, "البريد الإلكتروني", 16, -1, -2),
+        component("edittext2", 5, 2, "كلمة السر", 16, -1, -2),
+        component("button1", 3, 3, "دخول", 18, -1, -2),
+    ],
+    # A ready-made list screen: one full-height list to fill with data.
+    "list": [
+        component("textview1", 4, 0, "العناصر", 22, -1, -2),
+        component("listview1", 9, 1, "", 16, -1, -1),
+    ],
+    # A ready-made dashboard: a title and three buttons to hang sections off.
+    "dashboard": [
+        component("textview1", 4, 0, "لوحة التحكم", 24, -1, -2),
+        component("button1", 3, 1, "الحساب", 18, -1, -2),
+        component("button2", 3, 2, "الطلبات", 18, -1, -2),
+        component("button3", 3, 3, "الإعدادات", 18, -1, -2),
+    ],
+}
 
 # The design file is keyed by screen, not by component: one "@main.xml" line, then one JSON
 # line per component of that screen. Read straight out of the closed class eC: its writer
@@ -71,9 +94,11 @@ components = [
 # gets a suffix, "_fab"), and its reader d(xmlName) looks the list up by the screen's xml name.
 # Writing one "@main.xml<componentId>" line per component made every one of them land under an
 # unknown key, so the screen read back as zero views and the app rewrote the file down to the fab.
-view = "@%s.xml\n" % SCREEN
-for c in components:
-    view += json.dumps(c, ensure_ascii=False, separators=(",", ":")) + "\n"
+view = ""
+for screen_name, screen_components in screens.items():
+    view += "@%s.xml\n" % screen_name
+    for c in screen_components:
+        view += json.dumps(c, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 project = {
     "custom_icon": True,
@@ -106,14 +131,17 @@ with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/700/i
 
 # The screen list the app keeps and reads back. Without it the app has no screens for the project,
 # so it drops every generated component and rewrites the design file down to the default button.
-screen_list = "@activity\n" + json.dumps({
-    "fileName": SCREEN,
-    "fileType": 0,
-    "keyboardSetting": 0,
-    "options": 1,
-    "orientation": 0,
-    "theme": -1,
-}, separators=(",", ":")) + "\n@customview\n"
+screen_list = "@activity\n"
+for screen_name in screens:
+    screen_list += json.dumps({
+        "fileName": screen_name,
+        "fileType": 0,
+        "keyboardSetting": 0,
+        "options": 1,
+        "orientation": 0,
+        "theme": -1,
+    }, separators=(",", ":")) + "\n"
+screen_list += "@customview\n"
 write("data/700/file", screen_list)
 write("bak/700/file", screen_list)
 # The app stores the whole project's design and logic in two files, not one per screen.
