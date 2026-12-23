@@ -43,9 +43,14 @@ shot 06-saved
 # the design loading. The design editor's run button is the same one a person taps.
 adb logcat -c || true
 $UI tap 'تشغيل' >/dev/null 2>&1 || true
-sleep 75
+sleep 8
+shot 07-build-confirm
+# The app shows its own security check before building (allowBackup / cleartext warnings); the
+# confirm button is «كفل البناء». Without this tap the build never starts.
+$UI tap 'كفل البناء' >/dev/null 2>&1 || true
+sleep 100
 shot 07-build
-sleep 20
+sleep 60
 shot 08-build-done
 adb logcat -d -v brief > tmpl/build-log.txt 2>/dev/null || true
 grep -a -i -e 'BUILD SUCCESSFUL' -e 'BUILD FAILED' -e 'error:' -e 'Compilation' tmpl/build-log.txt > tmpl/build-result.txt 2>/dev/null || true
