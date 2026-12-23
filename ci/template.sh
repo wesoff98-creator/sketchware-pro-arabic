@@ -49,4 +49,13 @@ adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.ProjectFormat
 sleep 5
 adb logcat -d -v threadtime > tmpl/logcat.txt || true
 grep -i 'PROBE\|ProjectFormatDump' tmpl/logcat.txt > tmpl/probe.txt || true
+# The project is open now, so the app's project data holds it. Save a block with two known values
+# through that data and read the encrypted logic file back, decrypted, inside the app.
+adb logcat -c || true
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
+sleep 8
+adb logcat -d -v brief > tmpl/file-layer-log.txt || true
+grep -a 'file-layer' tmpl/file-layer-log.txt | tee tmpl/file-layer.txt || true
+adb pull /sdcard/.sketchware/data/700/logic tmpl/logic-after-save.bin 2>/dev/null || true
+
 exit 0
