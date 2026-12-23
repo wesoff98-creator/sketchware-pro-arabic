@@ -287,6 +287,16 @@ public class ViewEditorFragment extends qA {
     }
 
     public void e() {
+        // Debug probe: what the project model holds for this screen when the design editor opens.
+        try {
+            java.util.ArrayList<com.besome.sketch.beans.ViewBean> vs =
+                    a.a.a.jC.a.c.get(projectFileBean.getJavaName());
+            android.util.Log.i("PROBE", "design-open file=" + projectFileBean.getXmlName()
+                    + " keys=" + a.a.a.jC.a.c.keySet()
+                    + " views=" + (vs == null ? -1 : vs.size()));
+        } catch (Throwable t) {
+            android.util.Log.i("PROBE", "design-open threw " + t);
+        }
         viewEditor.removeWidgetsAndLayouts();
         viewEditor.setPaletteLayoutVisible(View.VISIBLE);
         viewEditor.addWidgetLayout(PaletteWidget.a.a, "");
