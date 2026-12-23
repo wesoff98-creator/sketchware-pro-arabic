@@ -313,7 +313,7 @@ public class ViewEditorFragment extends qA {
         viewEditor.extraWidget("إدخال باقتراحات", "AutoCompleteTextView", "AutoCompleteTextView");
         viewEditor.extraWidget("إدخال باقتراحات متعددة", "MultiAutoCompleteTextView", "MultiAutoCompleteTextView");
         viewEditor.addWidget(PaletteWidget.b.a, "", "زر", "Button");
-        viewEditor.extraWidget("زر", "MaterialButton", "MaterialButton");
+        viewEditor.extraWidget("زر بارز", "MaterialButton", "MaterialButton");
         viewEditor.addWidget(PaletteWidget.b.d, "", "صورة", "default_image");
         viewEditor.extraWidget("صورة دايرة", "CircleImageView", "default_image");
         viewEditor.addWidget(PaletteWidget.b.g, "", "اختيار", "CheckBox");
