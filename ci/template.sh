@@ -30,6 +30,11 @@ shot 03-project-opened
 $UI tap 'الواجهة' || $UI tap 'Design' || true
 sleep 5
 shot 04-design
+$UI tap 'main.xml' >/dev/null 2>&1 || true
+sleep 3
+shot 04b-screens
+adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+sleep 2
 # The design editor itself logs what the project model holds for this screen.
 adb logcat -d -v brief | grep -a 'PROBE' | tee tmpl/probe-views.txt | tee tmpl/design-probe.txt || true
 # Add one widget through the designer and save, so the app writes its own design file.
@@ -76,6 +81,9 @@ adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.tx
 # open the second project, whose package name is deliberately invalid, build it, and tap the app's
 # own «عرض» on the failure snackbar. The log screen itself is not exported, so it cannot be started
 # directly from the shell.
+adb shell am force-stop com.my.calculator || true
+adb shell input keyevent KEYCODE_HOME || true
+sleep 2
 adb shell am force-stop pro.sketchware || true
 adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
 sleep 6
