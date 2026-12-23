@@ -15,7 +15,7 @@ public class IconTextView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_formattext);
-        setWidgetName("TextView");
+        setWidgetName("نص");
     }
 
     @Override

@@ -15,7 +15,7 @@ public class IconEditText extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_edittext);
-        setWidgetName("EditText");
+        setWidgetName("إدخال نص");
     }
 
     @Override

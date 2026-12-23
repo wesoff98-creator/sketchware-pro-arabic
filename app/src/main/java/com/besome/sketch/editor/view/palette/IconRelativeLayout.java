@@ -15,7 +15,7 @@ public class IconRelativeLayout extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_view_relative);
-        setWidgetName("RelativeLayout");
+        setWidgetName("نسبي");
     }
 
     @Override

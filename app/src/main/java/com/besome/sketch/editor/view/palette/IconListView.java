@@ -15,7 +15,7 @@ public class IconListView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_list);
-        setWidgetName("ListView");
+        setWidgetName("قائمة");
     }
 
     @Override

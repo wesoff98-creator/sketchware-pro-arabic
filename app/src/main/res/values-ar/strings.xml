@@ -683,7 +683,7 @@
     <string name="strings_xml">strings.xml</string>
     <string name="xml_strings">نصوص XML</string>
 
-    <string name="create_new_widget">اعمل ودجت</string>
+    <string name="create_new_widget">أضف</string>
     <string name="import_widgets">استيراد ودجتات</string>
     <string name="export_widgets">تصدير ودجتات</string>
     <string name="widget_editor">محرر الودجت</string>

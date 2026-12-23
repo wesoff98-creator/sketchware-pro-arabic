@@ -15,7 +15,7 @@ public class IconScrollViewVertical extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_swipe_vertical);
-        setWidgetName("Scroll(V)");
+        setWidgetName("تمرير رأسي");
     }
 
     @Override

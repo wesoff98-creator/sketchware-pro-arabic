@@ -15,7 +15,7 @@ public class IconMapView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_map);
-        setWidgetName("MapView");
+        setWidgetName("خريطة");
     }
 
     @Override

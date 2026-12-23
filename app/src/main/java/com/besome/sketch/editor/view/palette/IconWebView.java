@@ -15,7 +15,7 @@ public class IconWebView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_web);
-        setWidgetName("WebView");
+        setWidgetName("صفحة ويب");
     }
 
     @Override

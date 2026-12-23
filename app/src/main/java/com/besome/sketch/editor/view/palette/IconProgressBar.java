@@ -15,7 +15,7 @@ public class IconProgressBar extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_progress_bar);
-        setWidgetName("ProgressBar");
+        setWidgetName("شريط تقدم");
     }
 
     @Override

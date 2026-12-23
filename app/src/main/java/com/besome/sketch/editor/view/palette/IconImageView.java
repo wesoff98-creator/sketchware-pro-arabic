@@ -16,7 +16,7 @@ public class IconImageView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_image);
-        setWidgetName("ImageView");
+        setWidgetName("صورة");
     }
 
     @Override

@@ -16,7 +16,7 @@ public class IconButton extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_button_click);
-        setWidgetName("Button");
+        setWidgetName("زر");
     }
 
     @Override

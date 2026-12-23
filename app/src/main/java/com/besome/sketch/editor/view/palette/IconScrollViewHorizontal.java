@@ -15,7 +15,7 @@ public class IconScrollViewHorizontal extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_swipe_horizontal);
-        setWidgetName("Scroll(H)");
+        setWidgetName("تمرير أفقي");
     }
 
     @Override

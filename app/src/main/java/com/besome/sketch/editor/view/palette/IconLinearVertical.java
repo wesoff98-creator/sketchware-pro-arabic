@@ -15,7 +15,7 @@ public class IconLinearVertical extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_view_vertical);
-        setWidgetName("Linear(V)");
+        setWidgetName("خطي رأسي");
     }
 
     @Override

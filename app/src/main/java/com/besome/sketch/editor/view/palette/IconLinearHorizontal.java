@@ -15,7 +15,7 @@ public class IconLinearHorizontal extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_view_horizontal);
-        setWidgetName("Linear(H)");
+        setWidgetName("خطي أفقي");
     }
 
     @Override

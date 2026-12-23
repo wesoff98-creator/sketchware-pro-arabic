@@ -15,7 +15,7 @@ public class IconAdView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_ad);
-        setWidgetName("AdView");
+        setWidgetName("إعلان");
     }
 
     @Override

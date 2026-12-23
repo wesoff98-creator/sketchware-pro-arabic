@@ -16,7 +16,7 @@ public class IconSwitch extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_toggle);
-        setWidgetName("Switch");
+        setWidgetName("مفتاح");
     }
 
     @Override

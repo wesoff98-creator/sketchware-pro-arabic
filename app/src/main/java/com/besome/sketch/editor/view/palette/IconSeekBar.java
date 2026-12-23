@@ -15,7 +15,7 @@ public class IconSeekBar extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_seekbar);
-        setWidgetName("SeekBar");
+        setWidgetName("شريط تمرير");
     }
 
     @Override

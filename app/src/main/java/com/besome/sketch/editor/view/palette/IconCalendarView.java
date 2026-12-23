@@ -15,7 +15,7 @@ public class IconCalendarView extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_calendar);
-        setWidgetName("CalendarView");
+        setWidgetName("تقويم");
     }
 
     @Override

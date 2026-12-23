@@ -15,7 +15,7 @@ public class IconCheckBox extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_checkbox);
-        setWidgetName("CheckBox");
+        setWidgetName("اختيار");
     }
 
     @Override

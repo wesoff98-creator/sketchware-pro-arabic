@@ -15,7 +15,7 @@ public class IconSpinner extends IconBase {
 
     private void initialize() {
         setWidgetImage(R.drawable.ic_mtrl_spinner);
-        setWidgetName("Spinner");
+        setWidgetName("قائمة منسدلة");
     }
 
     @Override
