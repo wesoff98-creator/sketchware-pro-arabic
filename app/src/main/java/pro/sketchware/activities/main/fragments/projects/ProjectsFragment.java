@@ -195,6 +195,10 @@ public class ProjectsFragment extends DA {
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.newReadyProject) {
+                    showNewReadyProjectDialog();
+                    return true;
+                }
                 return false;
             }
         };
@@ -211,6 +215,34 @@ public class ProjectsFragment extends DA {
         } else {
             requireActivity().addMenuProvider(menuProvider);
         }
+    }
+
+    /**
+     * A new project that already contains one of the ready-made screens. It is created as files,
+     * once, before the project has ever been opened, so there is no in-memory copy that could be
+     * written back over it.
+     */
+    private void showNewReadyProjectDialog() {
+        if (getContext() == null) return;
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.ready_project_title)
+                .setItems(a.a.a.ReadyProject.labels(), (dialog, which) -> {
+                    String label = a.a.a.ReadyProject.labels()[which];
+                    String name = "مشروع " + label;
+                    String error = a.a.a.ReadyProject.create(requireContext(), name, which);
+                    if (error == null) {
+                        pro.sketchware.utility.SketchwareUtil.toast("تم عمل «" + name + "» وفيها شاشة " + label + ".");
+                        refreshProjectsList();
+                    } else {
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                                .setTitle(R.string.ready_project_title)
+                                .setMessage(error)
+                                .setPositiveButton(R.string.common_word_ok, null)
+                                .show();
+                    }
+                })
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
     }
 
     public void refreshProjectsList() {

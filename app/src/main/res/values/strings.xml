@@ -968,4 +968,6 @@ ACTION_VIEW
     <string name="compile_error_arabic_header">Explained in Arabic:</string>
     <string name="ready_screen_menu">Add a ready-made screen</string>
     <string name="ready_screen_title">Ready-made screen</string>
+    <string name="ready_project_menu">New project from a ready screen</string>
+    <string name="ready_project_title">Ready-made screen</string>
 </resources>

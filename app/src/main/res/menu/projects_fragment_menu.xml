@@ -3,6 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <item
+        android:id="@+id/newReadyProject"
+        android:title="@string/ready_project_menu"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/searchProjects"
         android:icon="@drawable/ic_mtrl_search"
         android:title="@string/search_menu_title"
