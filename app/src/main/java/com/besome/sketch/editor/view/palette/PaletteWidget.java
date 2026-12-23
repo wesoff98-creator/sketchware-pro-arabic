@@ -216,7 +216,9 @@ public class PaletteWidget extends LinearLayout {
             iconBase.setTag(tag);
         }
 
-        iconBase.setText(title);
+        // The caller passes the class name as the title (it selects the icon above) and the Arabic
+        // name as the tag, so the row shows the tag when there is one.
+        iconBase.setText(tag != null && !tag.isEmpty() ? tag : title);
         iconBase.setName(name);
         widgetsContainer.addView(iconBase);
         return iconBase;
