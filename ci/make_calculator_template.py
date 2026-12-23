@@ -33,8 +33,8 @@ def component(cid, ctype, index, text, text_size, width, height, gravity=0):
             "paddingLeft": 0, "paddingRight": 0, "paddingTop": 0, "weight": 0, "weightSum": 0,
             "width": width,
         },
-        "max": 100, "name": cid, "parent": "root", "parentAttributes": {}, "parentType": -1,
-        "preId": "", "preIndex": 0, "preParent": "", "preParentType": 0,
+        "max": 100, "parentAttributes": {}, "parentType": -1,
+        "preIndex": 0, "preParentType": 0,
         "progress": 0, "progressStyle": "?android:progressBarStyle", "scaleX": 1.0, "scaleY": 1.0,
         "spinnerMode": 1,
         "text": {
@@ -46,6 +46,9 @@ def component(cid, ctype, index, text, text_size, width, height, gravity=0):
     }
 
 SCREEN = "main"
+# The component JSON carries exactly the fields the app writes for a widget it created itself: the
+# app's own design file has no name/parent/preId/preParent keys, and writing them made the app
+# reject every generated component and rewrite the file down to the default button.
 # Sketchware names its widgets by type and number: textview1, edittext1, button1.
 components = [
     component("textview1", 4, 0, "0", 28, -1, -2),
