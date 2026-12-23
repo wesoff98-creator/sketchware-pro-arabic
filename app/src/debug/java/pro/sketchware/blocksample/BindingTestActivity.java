@@ -135,7 +135,21 @@ public class BindingTestActivity extends Activity {
     private void fileLayer() {
         try {
             String scId = "700";
+            a.a.a.eC data = a.a.a.jC.a(scId);
+            // Use the screen the project actually has, not a guessed class name.
             String javaName = "MainActivity";
+            try {
+                java.util.ArrayList<String> names = new java.util.ArrayList<>();
+                for (Object pf : data.b()) {
+                    String name = ((com.besome.sketch.beans.ProjectFileBean) pf).getJavaName();
+                    names.add(name);
+                }
+                Log.i(TAG, "file-layer project screens=" + names);
+                if (!names.isEmpty()) {
+                    javaName = names.get(0);
+                }
+            } catch (Throwable ignored) {
+            }
             String eventKey = "textview1_initializeLogic";
 
             BlockBean bean = new BlockBean();
@@ -148,7 +162,6 @@ public class BindingTestActivity extends Activity {
             ArrayList<BlockBean> blocks = new ArrayList<>();
             blocks.add(bean);
 
-            a.a.a.eC data = a.a.a.jC.a(scId);
             data.a(javaName, eventKey, blocks);
             data.k();
 
