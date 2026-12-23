@@ -947,6 +947,6 @@
     <string name="ready_screen_menu">ضيف شاشة جاهزة</string>
     <string name="ready_screen_title">شاشة جاهزة</string>
     <string name="ready_project_menu">مشروع جديد من شاشة جاهزة</string>
-    <string name="ready_project_menu_desc">تسجيل دخول، قائمة، أو لوحة تحكم — تبدأ منها على طول</string>
+    <string name="ready_project_menu_desc">تسجيل دخول أو قائمة أو لوحة تحكم، جاهزة على طول</string>
     <string name="ready_project_title">شاشة جاهزة</string>
 </resources>
