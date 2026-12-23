@@ -180,11 +180,14 @@ public class BindingTestActivity extends Activity {
     private void projectProbe() {
         try {
             a.a.a.eC data = a.a.a.jC.a("700");
-            java.util.ArrayList<com.besome.sketch.beans.ViewBean> views = data.d("main");
-            Log.i(TAG, "probe screen=main views=" + (views == null ? -1 : views.size()));
-            if (views != null) {
-                for (com.besome.sketch.beans.ViewBean v : views) {
-                    Log.i(TAG, "probe view id=" + v.id + " type=" + v.type + " parent=" + v.parent);
+            Log.i(TAG, "probe model keys=" + data.c.keySet());
+            for (String key : data.c.keySet()) {
+                java.util.ArrayList<com.besome.sketch.beans.ViewBean> views = data.c.get(key);
+                Log.i(TAG, "probe key=" + key + " views=" + (views == null ? -1 : views.size()));
+                if (views != null) {
+                    for (com.besome.sketch.beans.ViewBean v : views) {
+                        Log.i(TAG, "probe view id=" + v.id + " type=" + v.type);
+                    }
                 }
             }
         } catch (Throwable t) {
