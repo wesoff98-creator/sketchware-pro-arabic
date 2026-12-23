@@ -14,7 +14,7 @@ public class IconCodeView extends IconBase {
     public IconCodeView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_terminal);
-        setWidgetName("CodeView");
+        setWidgetName("عارض كود");
     }
 
     @Override

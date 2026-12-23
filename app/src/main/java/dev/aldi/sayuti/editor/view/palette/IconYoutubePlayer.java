@@ -14,7 +14,7 @@ public class IconYoutubePlayer extends IconBase {
     public IconYoutubePlayer(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_youtube);
-        setWidgetName("YoutubePlayer");
+        setWidgetName("مشغل يوتيوب");
     }
 
     @Override

@@ -14,7 +14,7 @@ public class IconBadgeView extends IconBase {
     public IconBadgeView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_badge);
-        setWidgetName("BadgeView");
+        setWidgetName("شارة");
     }
 
     @Override

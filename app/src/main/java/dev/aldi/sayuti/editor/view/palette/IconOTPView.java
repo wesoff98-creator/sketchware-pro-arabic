@@ -14,7 +14,7 @@ public class IconOTPView extends IconBase {
     public IconOTPView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_password);
-        setWidgetName("OTPView");
+        setWidgetName("كود تحقق");
     }
 
     @Override

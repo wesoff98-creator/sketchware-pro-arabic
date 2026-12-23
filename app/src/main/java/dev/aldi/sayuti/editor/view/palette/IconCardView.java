@@ -15,7 +15,7 @@ public class IconCardView extends IconBase implements AndroidxOrMaterialView {
     public IconCardView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_rectangle);
-        setWidgetName("CardView");
+        setWidgetName("كارت");
     }
 
     @Override

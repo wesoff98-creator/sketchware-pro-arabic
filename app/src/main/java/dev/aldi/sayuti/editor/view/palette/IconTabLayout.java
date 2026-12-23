@@ -15,7 +15,7 @@ public class IconTabLayout extends IconBase implements AndroidxOrMaterialView {
     public IconTabLayout(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_tabs);
-        setWidgetName("TabLayout");
+        setWidgetName("تابات");
     }
 
     @Override

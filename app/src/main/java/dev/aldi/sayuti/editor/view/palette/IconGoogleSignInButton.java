@@ -14,7 +14,7 @@ public class IconGoogleSignInButton extends IconBase {
     public IconGoogleSignInButton(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_login);
-        setWidgetName("SignInButton");
+        setWidgetName("زر تسجيل الدخول");
     }
 
     @Override

@@ -17,7 +17,7 @@ public class IconMaterialButton extends IconBase implements AndroidxOrMaterialVi
     public IconMaterialButton(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_button_click);
-        setWidgetName("MaterialButton");
+        setWidgetName("زر");
     }
 
     @Override

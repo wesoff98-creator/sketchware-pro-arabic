@@ -15,7 +15,7 @@ public class IconTextInputLayout extends IconBase implements AndroidxOrMaterialV
     public IconTextInputLayout(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_edittext);
-        setWidgetName("TextInputLayout");
+        setWidgetName("حقل إدخال");
     }
 
     @Override

@@ -15,7 +15,7 @@ public class IconViewPager extends IconBase implements AndroidxOrMaterialView {
     public IconViewPager(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_viewpager);
-        setWidgetName("ViewPager");
+        setWidgetName("صفحات بتتسحب");
     }
 
     @Override

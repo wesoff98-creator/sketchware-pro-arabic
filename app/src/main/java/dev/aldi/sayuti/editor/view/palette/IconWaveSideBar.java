@@ -14,7 +14,7 @@ public class IconWaveSideBar extends IconBase {
     public IconWaveSideBar(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_sidebar);
-        setWidgetName("WaveSideBar");
+        setWidgetName("شريط جانبي");
     }
 
     @Override

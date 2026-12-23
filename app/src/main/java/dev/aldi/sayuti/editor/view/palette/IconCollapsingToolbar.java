@@ -15,7 +15,7 @@ public class IconCollapsingToolbar extends IconBase implements AndroidxOrMateria
     public IconCollapsingToolbar(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_collapsing_toolbar);
-        setWidgetName("CollapsingToolbar");
+        setWidgetName("شريط بيتطوى");
     }
 
     @Override

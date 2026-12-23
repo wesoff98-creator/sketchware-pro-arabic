@@ -15,7 +15,7 @@ public class IconCircleImageView extends IconBase {
     public IconCircleImageView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_camera);
-        setWidgetName("CircleImageView");
+        setWidgetName("صورة دايرة");
     }
 
     @Override

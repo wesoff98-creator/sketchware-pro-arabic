@@ -18,7 +18,7 @@ public class IconBottomNavigationView extends IconBase implements AndroidxOrMate
     public IconBottomNavigationView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_bottom_navigation);
-        setWidgetName("BottomNavigationView");
+        setWidgetName("شريط سفلي");
         ViewCompat.setOnApplyWindowInsetsListener(this, (v, insets) -> WindowInsetsCompat.CONSUMED);
     }
 

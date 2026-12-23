@@ -14,7 +14,7 @@ public class IconLottieAnimation extends IconBase {
     public IconLottieAnimation(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_animation);
-        setWidgetName("Lottie");
+        setWidgetName("حركة Lottie");
     }
 
     @Override

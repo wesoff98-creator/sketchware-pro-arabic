@@ -15,7 +15,7 @@ public class IconSwipeRefreshLayout extends IconBase implements AndroidxOrMateri
     public IconSwipeRefreshLayout(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_refresh);
-        setWidgetName("SwipeRefreshLayout");
+        setWidgetName("سحب للتحديث");
     }
 
     @Override

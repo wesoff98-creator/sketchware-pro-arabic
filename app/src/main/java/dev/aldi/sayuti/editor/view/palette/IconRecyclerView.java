@@ -15,7 +15,7 @@ public class IconRecyclerView extends IconBase implements AndroidxOrMaterialView
     public IconRecyclerView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_list);
-        setWidgetName("RecyclerView");
+        setWidgetName("قائمة متكررة");
     }
 
     @Override

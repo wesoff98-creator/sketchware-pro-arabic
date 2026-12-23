@@ -14,7 +14,7 @@ public class IconPatternLockView extends IconBase {
     public IconPatternLockView(Context context) {
         super(context);
         setWidgetImage(R.drawable.ic_mtrl_pattern);
-        setWidgetName("PatternLockView");
+        setWidgetName("قفل بالنمط");
     }
 
     @Override
