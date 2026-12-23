@@ -966,4 +966,6 @@ ACTION_VIEW
     <string name="first_run_step5">There is also a ready-made project, "Calculator", you can open to see how everything is done.</string>
     <string name="first_run_menu">Quick guide</string>
     <string name="compile_error_arabic_header">Explained in Arabic:</string>
+    <string name="ready_screen_menu">Add a ready-made screen</string>
+    <string name="ready_screen_title">Ready-made screen</string>
 </resources>

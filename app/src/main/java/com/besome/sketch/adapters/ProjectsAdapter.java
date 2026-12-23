@@ -19,6 +19,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import pro.sketchware.utility.SketchwareUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -230,6 +231,32 @@ public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, Projec
         return new ProjectViewHolder(binding);
     }
 
+    /**
+     * Adds one of the ready-made screens to a project from the projects list, where no project is
+     * open. Nothing existing is touched, and a project with unsaved changes is refused instead of
+     * guessed at.
+     */
+    private void showReadyScreenDialog(HashMap<String, Object> projectMap) {
+        String scId = MapUtils.c(projectMap, "sc_id");
+        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
+        dialog.setTitle(R.string.ready_screen_title);
+        dialog.setItems(a.a.a.ReadyScreens.LABELS, (d, which) -> {
+            String error = a.a.a.ReadyScreens.add(scId, which);
+            if (error == null) {
+                SketchwareUtil.toast("تمت إضافة الشاشة «" + a.a.a.ReadyScreens.LABELS[which] + "».");
+                notifyDataSetChanged();
+            } else {
+                new MaterialAlertDialogBuilder(activity)
+                        .setTitle(R.string.ready_screen_title)
+                        .setMessage(error)
+                        .setPositiveButton(R.string.common_word_ok, null)
+                        .show();
+            }
+        });
+        dialog.setNegativeButton(R.string.common_word_cancel, null);
+        dialog.show();
+    }
+
     private void deleteProject(HashMap<String, Object> projectMap, int position) {
         LoadingDialog progressDialog = new LoadingDialog(activity);
         progressDialog.show();
@@ -294,6 +321,11 @@ public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, Projec
 
         binding.title.setText(MapUtils.c(projectMap, "my_ws_name"));
         binding.tvProjectId.setText(MapUtils.c(projectMap, "sc_id"));
+
+        binding.addReadyScreen.setOnClickListener(v -> {
+            projectOptionsBSD.dismiss();
+            showReadyScreenDialog(projectMap);
+        });
 
         binding.projectSettings.setOnClickListener(v -> {
             toProjectSettingOrRequestPermission(projectMap, position);
