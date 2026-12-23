@@ -69,6 +69,18 @@ adb shell "ls -R /sdcard/.sketchware/data/700" > tmpl/project-files.txt 2>&1 || 
 # the emulator's install-unknown-apps prompt, then start it and keep the screen.
 adb shell appops set pro.sketchware REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
 adb pull "/storage/emulated/0/.sketchware/mysc/700/bin" tmpl/apk-out 2>/dev/null || true
+python3 - <<'PY' > tmpl/screens-check.txt 2>&1 || true
+import glob, zipfile
+apk = glob.glob("tmpl/apk-out/*.apk")
+if not apk:
+    print("no apk built")
+else:
+    z = zipfile.ZipFile(apk[0])
+    m = z.read("AndroidManifest.xml")
+    for act in ("MainActivity", "LoginActivity", "ListActivity", "DashboardActivity"):
+        print(act, act.encode("utf-16-le") in m)
+PY
+
 APKFILE=$(ls tmpl/apk-out/*.apk 2>/dev/null | head -1)
 if [ -n "$APKFILE" ]; then
   adb install -r "$APKFILE" > tmpl/install.txt 2>&1 || true
@@ -92,6 +104,8 @@ adb shell input swipe 540 1700 540 700 300 || true
 sleep 2
 $UI tap 'مشروع فيه خطأ' >/dev/null 2>&1 || true
 sleep 6
+$UI tap 'لأ' >/dev/null 2>&1 || true
+sleep 2
 shot 11-broken-project
 $UI tap 'الواجهة' >/dev/null 2>&1 || true
 sleep 5
