@@ -322,11 +322,6 @@ public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, Projec
         binding.title.setText(MapUtils.c(projectMap, "my_ws_name"));
         binding.tvProjectId.setText(MapUtils.c(projectMap, "sc_id"));
 
-        binding.addReadyScreen.setOnClickListener(v -> {
-            projectOptionsBSD.dismiss();
-            showReadyScreenDialog(projectMap);
-        });
-
         binding.projectSettings.setOnClickListener(v -> {
             toProjectSettingOrRequestPermission(projectMap, position);
             projectOptionsBSD.dismiss();
