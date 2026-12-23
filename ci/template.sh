@@ -45,9 +45,10 @@ adb logcat -c || true
 $UI tap 'تشغيل' >/dev/null 2>&1 || true
 sleep 8
 shot 07-build-confirm
-# The app shows its own security check before building (allowBackup / cleartext warnings); the
-# confirm button is «كفل البناء». Without this tap the build never starts.
-$UI tap 'كفل البناء' >/dev/null 2>&1 || true
+# The app shows its own security check before building (allowBackup / cleartext warnings). Its
+# confirm button reads «كمّل البناء» (with the shadda); tapping anything else leaves the dialog up
+# and the build never starts. Tap on the verb alone, since the title also contains «البناء».
+$UI tap 'كمّل' >/dev/null 2>&1 || true
 sleep 100
 shot 07-build
 sleep 60
