@@ -962,5 +962,8 @@ ACTION_VIEW
     <string name="first_run_note">Nothing is required, and you can undo any step.</string>
     <string name="first_run_never">Do not show this again</string>
     <string name="first_run_start">Got it, let us start</string>
+    <string name="first_run_step4">4. Tap "Run" when you are done; the app is built and installed on the device.</string>
+    <string name="first_run_step5">There is also a ready-made project, "Calculator", you can open to see how everything is done.</string>
+    <string name="first_run_menu">Quick guide</string>
     <string name="compile_error_arabic_header">Explained in Arabic:</string>
 </resources>
