@@ -296,7 +296,8 @@ public class MainActivity extends BasePermissionAppCompatActivity {
                 .setView(content)
                 .setPositiveButton(R.string.first_run_start, (dialog, which) -> {
                     if (u != null) {
-                        u.a("first_run_guide_done", 1);
+                        // Integer.valueOf forces the setter overload; a(String, int) is the getter.
+                        u.a("first_run_guide_done", Integer.valueOf(1));
                     }
                 })
                 .show();

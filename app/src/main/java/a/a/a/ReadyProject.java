@@ -120,11 +120,14 @@ public class ReadyProject {
         return sb.toString();
     }
 
-    /** One "@main.xml" section then one "@<screen>.xml" section, components under each. */
+    /**
+     * One "@main.xml" section then one "@<screen>.xml" section. The main section carries no
+     * components, so the new project's main screen is byte-for-byte what a fresh project has; the
+     * ready screen lives beside it and nothing is added to main.
+     */
     private static String design(String screen) throws Exception {
         StringBuilder sb = new StringBuilder();
         sb.append("@main.xml\n");
-        sb.append(component("textview1", 4, 0, "الشاشة الرئيسية", 24)).append("\n");
         sb.append("@").append(screen).append(".xml\n");
         int i = 0;
         for (String[] c : componentsFor(screen)) {
