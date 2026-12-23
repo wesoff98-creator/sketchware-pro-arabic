@@ -421,6 +421,17 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci/blockevent.sh
+      - name: Read the saved logic back
+        if: always()
+        run: |
+          pip install cryptography
+          for f in ev/logic.bin ev/bak-logic.bin; do
+            if [ -s "$f" ]; then
+              echo "=== $f"
+              python3 ci/sk_decrypt.py d "$f" | tr -d '\000' | head -c 20000
+              echo
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
