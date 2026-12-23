@@ -37,6 +37,14 @@ shot 04-drag-two
 adb shell input swipe $(( W * 50 / 100 )) $(( H * 22 / 100 )) $(( W * 50 / 100 )) $(( H * 40 / 100 )) 500 || true
 sleep 2
 shot 05-both-blocks
+# The person-shaped path: the editor saves its blocks in onSaveInstanceState, so backgrounding the
+# app with HOME is what makes a real save happen. Then the logic file is pulled and decrypted.
+adb shell input keyevent 3 || true
+sleep 4
+shot 06-home-pressed
+adb pull /sdcard/.sketchware/data/700/logic ev/logic.bin 2>/dev/null || true
+ls -la ev/logic.bin 2>/dev/null || true
+
 # The on-disk path: a block with two known values is saved through the app's own project data and
 # the encrypted logic file is read back and decrypted inside the app.
 adb shell am force-stop pro.sketchware || true
