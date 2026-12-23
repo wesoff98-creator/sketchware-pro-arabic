@@ -125,4 +125,28 @@ write("bak/700/logic", "")
 os.makedirs(os.path.join(OUT, "data/700"), exist_ok=True)
 open(os.path.join(OUT, "data/700/project_config"), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
 open(os.path.join(OUT, "data/700/permission"), "w").write("")
+
+# A second project whose package name is deliberately invalid, so the harness can reach the build
+# failure path and check the Arabic build-log screen with a real compiler error. It is never the
+# project a person opens first: it is named so it is obvious what it is.
+BROKEN_ID = "701"
+broken_project = dict(project)
+broken_project["sc_id"] = BROKEN_ID
+broken_project["my_ws_name"] = "مشروع فيه خطأ"
+broken_project["my_app_name"] = "مشروع فيه خطأ"
+broken_project["my_sc_pkg_name"] = "com.my.broken."
+write("mysc/list/%s/project" % BROKEN_ID, json.dumps(broken_project, ensure_ascii=False, separators=(",", ":")))
+write("data/%s/view" % BROKEN_ID, view)
+write("bak/%s/view" % BROKEN_ID, view)
+write("data/%s/logic" % BROKEN_ID, "")
+write("bak/%s/logic" % BROKEN_ID, "")
+write("data/%s/file" % BROKEN_ID, screen_list)
+write("bak/%s/file" % BROKEN_ID, screen_list)
+os.makedirs(os.path.join(OUT, "data/%s" % BROKEN_ID), exist_ok=True)
+open(os.path.join(OUT, "data/%s/project_config" % BROKEN_ID), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
+open(os.path.join(OUT, "data/%s/permission" % BROKEN_ID), "w").write("")
+os.makedirs(os.path.join(OUT, "resources/icons/%s" % BROKEN_ID), exist_ok=True)
+with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % BROKEN_ID), "wb") as out:
+    out.write(f.read())
+
 print("written to", OUT)

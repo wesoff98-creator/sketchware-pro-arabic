@@ -72,14 +72,25 @@ if [ -n "$APKFILE" ]; then
   shot 10-running-app
 fi
 adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.txt 2>&1 || true
-# The build log screen is what a person sees when a build fails, so check it with a deliberately
-# long line: write a log with one path-heavy error line and open the screen directly.
-adb shell "printf 'شرح بالعربي:\n/storage/emulated/0/.sketchware/mysc/700/app/src/main/java/com/my/calculator/MainActivity.java:5: error: resource mipmap/ic_launcher not found.\n' > /sdcard/.sketchware/data/700/compile_log" || true
-adb shell am start -W -n pro.sketchware/com.besome.sketch.tools.CompileLogActivity --es sc_id 700 >/dev/null 2>&1 || true
+# The build log screen is what a person sees when a build fails, so reach it the way a person does:
+# open the second project, whose package name is deliberately invalid, build it, and tap the app's
+# own «عرض» on the failure snackbar. The log screen itself is not exported, so it cannot be started
+# directly from the shell.
+adb shell am force-stop pro.sketchware || true
+adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
+sleep 6
+$UI tap 'مشروع فيه خطأ' >/dev/null 2>&1 || true
 sleep 5
-shot 11-build-log-wrap
-adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-sleep 2
+$UI tap 'الواجهة' >/dev/null 2>&1 || true
+sleep 5
+$UI tap 'تشغيل' >/dev/null 2>&1 || true
+sleep 8
+$UI tap 'كمّل' >/dev/null 2>&1 || true
+sleep 100
+shot 11-broken-build
+$UI tap 'عرض' >/dev/null 2>&1 || true
+sleep 5
+shot 12-broken-build-log
 
 adb shell "ls -R /storage/emulated/0/.sketchware/mysc/700/app/src/main/res" > tmpl/generated-res.txt 2>&1 || true
 adb pull /sdcard/.sketchware/mysc/list/700/project tmpl/project-after.txt 2>/dev/null || true
