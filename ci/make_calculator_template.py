@@ -60,11 +60,15 @@ components = [
     component("button4", 3, 6, "÷", 18, -1, -2),
 ]
 
-view = ""
+# The design file is keyed by screen, not by component: one "@main.xml" line, then one JSON
+# line per component of that screen. Read straight out of the closed class eC: its writer
+# b(StringBuffer) appends "@" + entry.getKey() once per screen (the fab map is the only one that
+# gets a suffix, "_fab"), and its reader d(xmlName) looks the list up by the screen's xml name.
+# Writing one "@main.xml<componentId>" line per component made every one of them land under an
+# unknown key, so the screen read back as zero views and the app rewrote the file down to the fab.
+view = "@%s.xml\n" % SCREEN
 for c in components:
-    # The key is the screen name, then ".xml", then the component id: for the default
-    # floating button the id is "_fab", which is why the file reads "@main.xml_fab".
-    view += "@%s.xml%s\n%s\n" % (SCREEN, c["id"], json.dumps(c, ensure_ascii=False, separators=(",", ":")))
+    view += json.dumps(c, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 project = {
     "custom_icon": False,
