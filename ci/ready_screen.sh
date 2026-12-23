@@ -37,8 +37,13 @@ start_app
 
 # 1. the menu and the dialog
 shot 01-projects
-grep -q 'newReadyProject' rs/01-projects.txt || fail "the projects menu has no «مشروع جديد من شاشة جاهزة» row"
-pass "the projects menu offers the ready-screen row"
+HINTCOUNT=$(grep -c 'ابحث في المشاريع' rs/01-projects.txt || true)
+[ "$HINTCOUNT" = "1" ] || fail "the projects header does not hold the search hint exactly once (found $HINTCOUNT)"
+pass "the projects header holds the search hint alone, exactly once"
+grep -q 'newReadyProject' rs/01-projects.txt && fail "the ready-screen entry is still drawn in the toolbar"
+pass "the toolbar carries no ready-screen text over the search hint"
+grep -q 'ready_action' rs/01-projects.txt || fail "the ready-screen row is not on the projects screen"
+pass "the ready-screen row sits on the projects screen, under the restore card"
 $UI tap 'مشروع جديد من شاشة جاهزة' >/dev/null 2>&1 || true
 sleep 3
 shot 02-ready-dialog

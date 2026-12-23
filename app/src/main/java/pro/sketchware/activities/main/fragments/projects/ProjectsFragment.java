@@ -156,6 +156,7 @@ public class ProjectsFragment extends DA {
 
         binding.myprojects.post(this::refreshProjectsList); // wait for RecyclerView to be ready
         UI.addSystemWindowInsetToPadding(binding.specialActionContainer, true, false, true, false);
+        UI.addSystemWindowInsetToPadding(binding.readyActionContainer, true, false, true, false);
         UI.addSystemWindowInsetToPadding(binding.loadingContainer, true, false, true, true);
         UI.addSystemWindowInsetToPadding(binding.titleContainer, true, false, true, false);
         UI.addSystemWindowInsetToPadding(binding.myprojects, true, false, true, true);
@@ -170,6 +171,7 @@ public class ProjectsFragment extends DA {
 
         binding.iconSort.setOnClickListener(v -> showProjectSortingDialog());
         binding.specialAction.getRoot().setOnClickListener(v -> restoreProject());
+        binding.readyAction.getRoot().setOnClickListener(v -> showNewReadyProjectDialog());
 
         menuProvider = new MenuProvider() {
             @Override
@@ -195,14 +197,6 @@ public class ProjectsFragment extends DA {
                 }
             }
 
-            @Override
-            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                if (menuItem.getItemId() == R.id.newReadyProject) {
-                    showNewReadyProjectDialog();
-                    return true;
-                }
-                return false;
-            }
         };
 
         requireActivity().addMenuProvider(menuProvider);

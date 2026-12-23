@@ -11,6 +11,11 @@
                     <include android:id="@+id/special_action" layout="@layout/myprojects_item_special"/>
                 </FrameLayout>
 
+                <FrameLayout android:id="@+id/ready_action_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                    <include android:id="@+id/ready_action" layout="@layout/myprojects_item_ready"/>
+                </FrameLayout>
+
                 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
 
                     <LinearLayout android:id="@+id/title_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" android:layout_marginStart="16dp" android:layout_marginEnd="4dp" android:gravity="center_vertical" android:orientation="horizontal">
