@@ -147,8 +147,6 @@ grep -a -e 'file-layer' -e 'probe ' tmpl/file-layer-log.txt | tee tmpl/file-laye
 grep -a 'probe ' tmpl/file-layer-log.txt > tmpl/file-layer-probe.txt || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/logic-after-save.bin 2>/dev/null || true
 
-exit 0
-
 # The ready-made screen menu, proven end to end (add, open, build, install, untouched screens).
 bash ci/ready_screen.sh || true
 mkdir -p tmpl/rs && cp -r rs/. tmpl/rs/ 2>/dev/null || true
