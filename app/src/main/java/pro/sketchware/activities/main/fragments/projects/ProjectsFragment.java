@@ -22,6 +22,8 @@ import androidx.core.view.MenuProvider;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 
+import a.a.a.ReadyProject;
+
 import com.besome.sketch.adapters.ProjectsAdapter;
 import com.besome.sketch.design.DesignActivity;
 import com.besome.sketch.editor.manage.library.ProjectComparator;
@@ -38,6 +40,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
+import ReadyProject;
 import a.a.a.DA;
 import a.a.a.DB;
 import a.a.a.lC;
@@ -226,10 +229,10 @@ public class ProjectsFragment extends DA {
         if (getContext() == null) return;
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.ready_project_title)
-                .setItems(a.a.a.ReadyProject.labels(), (dialog, which) -> {
-                    String label = a.a.a.ReadyProject.labels()[which];
+                .setItems(ReadyProject.labels(), (dialog, which) -> {
+                    String label = ReadyProject.labels()[which];
                     String name = "مشروع " + label;
-                    String error = a.a.a.ReadyProject.create(requireContext(), name, which);
+                    String error = ReadyProject.create(requireContext(), name, which);
                     if (error == null) {
                         pro.sketchware.utility.SketchwareUtil.toast("تم عمل «" + name + "» وفيها شاشة " + label + ".");
                         refreshProjectsList();
