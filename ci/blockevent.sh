@@ -37,24 +37,14 @@ shot 04-drag-two
 adb shell input swipe $(( W * 50 / 100 )) $(( H * 22 / 100 )) $(( W * 50 / 100 )) $(( H * 40 / 100 )) 500 || true
 sleep 2
 shot 05-both-blocks
-# Set a value on the block's first field, then save the project, so the parameter travels through
-# the on-disk logic file and can be read back after decryption.
-$UI tap 'textview1|نص|إدخال' >/dev/null 2>&1 || true
-sleep 2
-$UI tap 'et_input|EditText' >/dev/null 2>&1 || true
-sleep 1
-$UI type '111' >/dev/null 2>&1 || true
-sleep 1
-shot 06-value-typed
-$UI tap 'ok|موافق|حسنا' >/dev/null 2>&1 || true
-sleep 2
-shot 07-value-set
-# Back saves the event's blocks into the project.
-adb shell input keyevent 4 || true
-sleep 3
-adb shell input keyevent 4 || true
-sleep 3
-shot 08-after-save
+# The on-disk path: a block with two known values is saved through the app's own project data and
+# the encrypted logic file is read back and decrypted inside the app.
+adb shell am force-stop pro.sketchware || true
+adb logcat -c || true
+adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
+sleep 8
+adb logcat -d -v brief > ev/file-layer-log.txt || true
+grep -a 'file-layer' ev/file-layer-log.txt | tee ev/file-layer.txt || true
 adb pull /sdcard/.sketchware/data/700/logic ev/logic.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/bak/700/logic ev/bak-logic.bin 2>/dev/null || true
 adb logcat -d -v threadtime > ev/logcat.txt || true

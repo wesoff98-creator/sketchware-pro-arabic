@@ -65,6 +65,8 @@ public class BindingTestActivity extends Activity {
         roundTrip("addListInt", Arrays.asList("111", "222"), appSpecs);
         roundTrip("securityAesEncrypt", Arrays.asList("111", "222", "333"), appSpecs);
 
+        fileLayer();
+
         dumpSpecOrder();
         Log.i(TAG, failed ? "RESULT FAIL" : "RESULT PASS");
         finish();
@@ -123,6 +125,60 @@ public class BindingTestActivity extends Activity {
                 Log.i(TAG, "generated: could not format code: " + t);
             }
         }
+    }
+
+    /**
+     * The on-disk path a user's own project takes: put a block with two known values into a
+     * project through the app's own project data, save it the way the editor does, then read the
+     * encrypted logic file back and decrypt it here. Proves the values survive the file layer.
+     */
+    private void fileLayer() {
+        try {
+            String scId = "700";
+            String javaName = "MainActivity";
+            String eventKey = "textview1_initializeLogic";
+
+            BlockBean bean = new BlockBean();
+            bean.id = "1";
+            bean.opCode = "addListInt";
+            bean.type = " ";
+            bean.typeName = "";
+            bean.spec = "";
+            bean.parameters = new ArrayList<>(Arrays.asList("111", "222"));
+            ArrayList<BlockBean> blocks = new ArrayList<>();
+            blocks.add(bean);
+
+            a.a.a.eC data = a.a.a.jC.a(scId);
+            data.a(javaName, eventKey, blocks);
+            data.k();
+
+            java.io.File file = new java.io.File(android.os.Environment.getExternalStorageDirectory(),
+                    ".sketchware/data/" + scId + "/logic");
+            byte[] raw = new byte[(int) file.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(file);
+            int read = in.read(raw);
+            in.close();
+
+            String plain = decrypt(raw);
+            int first = plain.indexOf("111");
+            int second = plain.indexOf("222");
+            boolean pass = read > 0 && first >= 0 && second > 0 && first < second;
+            failed |= !pass;
+            Log.i(TAG, "file-layer bytes=" + read + " firstValueAt=" + first + " secondValueAt=" + second
+                    + " -> " + (pass ? "PASS" : "FAIL"));
+            Log.i(TAG, "file-layer plain=" + plain.substring(0, Math.min(700, plain.length())));
+        } catch (Throwable t) {
+            failed = true;
+            Log.i(TAG, "file-layer threw " + t);
+        }
+    }
+
+    private String decrypt(byte[] data) throws Exception {
+        javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+        byte[] key = "sketchwaresecure".getBytes("UTF-8");
+        cipher.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(key, "AES"),
+                new javax.crypto.spec.IvParameterSpec(key));
+        return new String(cipher.doFinal(data), "UTF-8");
     }
 
     /** Opens a stored bean into a block and saves it again, then does the same for a pasted copy. */
