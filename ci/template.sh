@@ -53,6 +53,13 @@ sleep 100
 shot 07-build
 sleep 60
 shot 08-build-done
+# The build result is not in logcat; the app reports it in a snackbar whose action opens its own
+# build log. Tap «عرض» and keep that screen, and list the project directory to see where the APK
+# lands.
+$UI tap 'عرض' >/dev/null 2>&1 || true
+sleep 5
+shot 09-build-log
+adb shell "ls -R /sdcard/.sketchware/data/700" > tmpl/project-files.txt 2>&1 || true
 adb logcat -d -v brief > tmpl/build-log.txt 2>/dev/null || true
 grep -a -i -e 'BUILD SUCCESSFUL' -e 'BUILD FAILED' -e 'error:' -e 'Compilation' tmpl/build-log.txt > tmpl/build-result.txt 2>/dev/null || true
 adb shell "ls -l /sdcard/.sketchware/data/700/bin" > tmpl/bin-dir.txt 2>&1 || true
