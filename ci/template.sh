@@ -154,6 +154,7 @@ mkdir -p tmpl/rs && cp -r rs/. tmpl/rs/ 2>/dev/null || true
 
 # The design editor's named values: before/after on the same component, and the raw value in the file.
 bash ci/property_values.sh
-mkdir -p tmpl/pv && cp -r pv/. tmpl/pv/ 2>/dev/null || true
+mkdir -p tmpl/pv
+for f in pv/*; do case "$f" in *.apk) ;; *) cp "$f" tmpl/pv/ 2>/dev/null || true ;; esac; done
 
 exit 0

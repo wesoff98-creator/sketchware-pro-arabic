@@ -41,6 +41,7 @@ open_props() {
   sleep 2
   adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
   sleep 6
+  dismiss_install_prompt
   $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
   sleep 2
   $UI tap 'الآلة الحاسبة' >/dev/null 2>&1 || true
@@ -52,11 +53,31 @@ open_props() {
   $UI tap 'مكون' >/dev/null 2>&1 || true
   sleep 3
   shot "$1-components"
-  $UI tap 'textview1' >/dev/null 2>&1 || $UI tap '0' >/dev/null 2>&1 || true
+  # The component list gives the widget by name; if that does not open its properties, tap the
+  # widget on the canvas instead. Whichever works becomes the frame the proof reads.
+  $UI tap 'textview1' >/dev/null 2>&1 || true
   sleep 4
   shot "$1"
-  grep -q 'العرض' "pv/$1.txt" || fail "the property list of the component did not open ($1)"
+  PANEL_TXT="pv/$1.txt"
+  if ! grep -q 'العرض' "$PANEL_TXT"; then
+    $UI tap '0' >/dev/null 2>&1 || true
+    sleep 3
+    shot "$1-canvas"
+    PANEL_TXT="pv/$1-canvas.txt"
+    grep -q 'العرض' "$PANEL_TXT" || fail "the property list of the component did not open ($1)"
+  fi
 }
+
+# A build in an earlier proof leaves the system's own install prompt sitting on top of everything,
+# and every tap lands on it instead of the app. Cancel it before anything else.
+dismiss_install_prompt() {
+  for label in 'Cancel' 'إلغاء' 'Update' 'تحديث'; do
+    $UI tap "$label" >/dev/null 2>&1 && sleep 2
+  done
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
+}
+dismiss_install_prompt
 
 # 1. the app as it is today
 if [ ! -f pv/old.apk ]; then
@@ -65,22 +86,24 @@ fi
 adb install -r -d pv/old.apk > pv/install-old.txt 2>&1 || fail "the released APK did not install"
 pass "the released build installed"
 open_props 01-before
-grep -q 'match_parent' pv/01-before.txt || fail "the before frame does not show the raw value match_parent, so the comparison proves nothing"
+BEFORE_TXT=$PANEL_TXT
+grep -q 'match_parent' "$BEFORE_TXT" || fail "the before frame does not show the raw value match_parent, so the comparison proves nothing"
 pass "before: the property list shows the raw value match_parent"
-grep -q 'normal' pv/01-before.txt || fail "the before frame does not show the raw value normal"
+grep -q 'normal' "$BEFORE_TXT" || fail "the before frame does not show the raw value normal"
 pass "before: the property list shows the raw value normal"
 
 # 2. the build under test
 adb install -r apk/*.apk > pv/install-new.txt 2>&1 || fail "the build under test did not install"
 pass "the build under test installed"
 open_props 02-after
-grep -q 'match_parent' pv/02-after.txt && fail "the raw value match_parent is still on screen"
+AFTER_TXT=$PANEL_TXT
+grep -q 'match_parent' "$AFTER_TXT" && fail "the raw value match_parent is still on screen"
 pass "after: no raw match_parent on screen"
-grep -q 'على قد الشاشة' pv/02-after.txt || fail "the Arabic name for match_parent is not on screen"
+grep -q 'على قد الشاشة' "$AFTER_TXT" || fail "the Arabic name for match_parent is not on screen"
 pass "after: match_parent reads «على قد الشاشة»"
-grep -q 'على قد المحتوى' pv/02-after.txt || fail "the Arabic name for wrap_content is not on screen"
+grep -q 'على قد المحتوى' "$AFTER_TXT" || fail "the Arabic name for wrap_content is not on screen"
 pass "after: wrap_content reads «على قد المحتوى»"
-grep -q 'عادي' pv/02-after.txt || fail "the Arabic name for the normal text style is not on screen"
+grep -q 'عادي' "$AFTER_TXT" || fail "the Arabic name for the normal text style is not on screen"
 pass "after: the normal text style reads «عادي»"
 
 # 3. pick a choice and check the file keeps the raw value
