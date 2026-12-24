@@ -55,12 +55,14 @@ open_props() {
   sleep 8
   adb shell pidof "$pkg" > "pv/$1-pid.txt" 2>&1 || true
   shot "$1-start"
-  if ! grep -q 'Sketchware Pro' "pv/$1-start.txt"; then
+  # On a clean install the first-run guide covers the projects screen, so either the toolbar or
+  # the guide proves the app is in front.
+  if ! grep -qE 'Sketchware Pro|أهلاً بيك في سكتشوير' "pv/$1-start.txt"; then
     adb logcat -d > "pv/$1-logcat.txt" 2>&1 || true
     adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > "pv/$1-monkey.txt" 2>&1 || true
     sleep 8
     shot "$1-start2"
-    grep -q 'Sketchware Pro' "pv/$1-start2.txt" || fail "the app did not come to the front ($1)"
+    grep -qE 'Sketchware Pro|أهلاً بيك في سكتشوير' "pv/$1-start2.txt" || fail "the app did not come to the front ($1)"
   fi
   $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
   sleep 2
