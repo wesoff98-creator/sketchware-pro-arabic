@@ -27,6 +27,7 @@ ALLOWED = {
     "true", "false", "null", "MB", "KB", "GB", "dp", "px", "sp",
 }
 LATIN_RUN = re.compile(r'[A-Za-z][A-Za-z0-9\-]*')
+FIELD = re.compile(r'%m\.[A-Za-z]+')
 
 failed = 0
 
@@ -50,6 +51,9 @@ def arabic_problem(text):
     # Anything inside «...» is a literal the person types (a file name, a path, a folder), and a
     # one-letter token is a maths symbol such as e; neither is an untranslated word.
     prose = re.sub(r'«[^»]*»', ' ', text)
+    # %m.<key> is a field that takes a value (a variable, a colour, a choice). It reads as its key
+    # until something is picked, which is a placeholder in the block, not a word of the name.
+    prose = FIELD.sub(' ', prose)
     for token in LATIN_RUN.findall(prose):
         if len(token) == 1:
             continue
@@ -108,6 +112,8 @@ def check_specs(specs_path, java_path):
                 bad("%s %s: %s -> %s" % (category, code, problem, text))
             else:
                 ok("%s %s: %s" % (category, code, text))
+            for field in FIELD.findall(text):
+                print("INFO  %s %s: field %s has no value picked yet" % (category, code, field))
 
 
 def dump_rows(xml_path):

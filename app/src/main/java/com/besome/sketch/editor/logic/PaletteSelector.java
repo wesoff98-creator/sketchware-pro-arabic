@@ -78,7 +78,19 @@ public class PaletteSelector extends RecyclerView {
     private void logEveryBlockSpec() {
         Executors.newSingleThreadExecutor().execute(() -> {
             StringBuilder out = new StringBuilder();
-            for (java.util.Map.Entry<String, String> entry : a.a.a.xB.allSpecs(context).entrySet()) {
+            java.util.HashMap<String, String> all = new java.util.HashMap<>(a.a.a.xB.allSpecs(context));
+            // The extra-blocks table holds blocks the built-in spec table does not, and the palette
+            // draws them too; without them the dump would call those blocks textless.
+            java.util.ArrayList<java.util.HashMap<String, Object>> extra = new java.util.ArrayList<>();
+            mod.hilal.saif.blocks.BlocksHandler.builtInBlocks(extra);
+            for (java.util.HashMap<String, Object> block : extra) {
+                Object name = block.get("name");
+                Object spec = block.get("spec");
+                if (name instanceof String && spec instanceof String && !all.containsKey(name)) {
+                    all.put((String) name, a.a.a.ArabicSpecOrder.display((String) name, (String) spec));
+                }
+            }
+            for (java.util.Map.Entry<String, String> entry : all.entrySet()) {
                 String line = entry.getKey() + " = " + entry.getValue();
                 android.util.Log.i("BLOCKSPEC", line);
                 out.append(line).append('\n');

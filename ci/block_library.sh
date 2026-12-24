@@ -25,7 +25,8 @@ adb install -r apk/*.apk
 # from the device instead of assuming one.
 PKG=$(adb shell pm list packages | tr -d '\r' | sed 's/^package://' | grep -i 'sketchware' | head -1)
 echo "package under test: $PKG"
-ACT=$PKG.activities.main.activities.MainActivity
+ACT=$(adb shell cmd package resolve-activity --brief "$PKG" | tr -d '\r' | tail -1)
+echo "activity under test: $ACT"
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT

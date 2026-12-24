@@ -651,7 +651,7 @@ public class BlocksHandler {
         hashMap.put("code", "java.io.InputStream %s = getAssets().open(%s);");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.inputstream هات الملف من assets بالمسار %s");
+        hashMap.put("spec", "%m.inputstream هات الملف من «assets» بالمسار %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
