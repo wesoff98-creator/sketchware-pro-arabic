@@ -629,4 +629,7 @@
     <string name="security_check_optional_note">ده مجرد تنبيه. تقدر تكمّل البناء عادي، مفيش حاجة هنا بتمنعك.</string>
     <string name="security_check_build_anyway">كمّل البناء</string>
     <string name="security_template_checkbox">قالب مشروع آمن (اختياري)</string>
+    <string name="block_library_title">مكتبة البلوكات</string>
+    <string name="block_library_coming">شرح البلوكات دي بيتضاف في التحديث الجاي.</string>
+    <string name="block_library_example">مثال: %1$s</string>
 </resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  شرح البلوكات: سطر واحد يقول البلوك بيعمل إيه، ومثال بجملة واحدة.
+  المفاتيح على اسم البلوك بحروف صغيرة وبينها شرطة سفلية: block_help_<name>_what و _example.
+-->
+<resources>
+    <!-- المنطق -->
+    <string name="block_help_math_get_dip_what">بيحوّل رقم من dp (وحدة مستقلة عن كثافة الشاشة) لبكسل حقيقي على الشاشة.</string>
+    <string name="block_help_math_get_dip_example">حوّل ١٦ dp وشوف طلعوا كام بكسل على الجهاز ده.</string>
+
+    <string name="block_help_math_get_display_width_what">بيرجّع عرض الشاشة بالبكسل.</string>
+    <string name="block_help_math_get_display_width_example">اعرف عرض الشاشة وحطّه في متغير، وبعدها اقسم عليه عرض صورة عشان تعرف تناسبها إزاي.</string>
+
+    <string name="block_help_math_get_display_height_what">بيرجّع ارتفاع الشاشة بالبكسل.</string>
+    <string name="block_help_math_get_display_height_example">قارن ارتفاع الشاشة بارتفاع صورة قبل ما تعرضها.</string>
+
+    <string name="block_help_math_pi_what">بيديك قيمة باي (π) اللي هي ٣.١٤ تقريبًا.</string>
+    <string name="block_help_math_pi_example">احسب محيط دايرة: ٢ × π × نصف القطر.</string>
+
+    <string name="block_help_math_e_what">بيديك قيمة e اللي هي ٢.٧٢ تقريبًا.</string>
+    <string name="block_help_math_e_example">استخدمها في حسابات النمو والفوائد المركبة.</string>
+
+    <string name="block_help_math_pow_what">بيرفع رقم لأُس: ٢ أس ٣ يعني ٢ × ٢ × ٢.</string>
+    <string name="block_help_math_pow_example">ارفع ٢ للأس ١٠ عشان تجيب ١٠٢٤.</string>
+
+    <string name="block_help_math_min_what">بيرجّع الأصغر من رقمين.</string>
+    <string name="block_help_math_min_example">خد الأصغر بين الصحة والدرع عشان تعرف الخسارة الحقيقية.</string>
+
+    <string name="block_help_math_max_what">بيرجّع الأكبر من رقمين.</string>
+    <string name="block_help_math_max_example">خد الأكبر بين نتيجة اللاعب ونتيجة صاحبه.</string>
+
+    <string name="block_help_math_sqrt_what">بيرجّع الجذر التربيعي لرقم.</string>
+    <string name="block_help_math_sqrt_example">جذر ٩٥ = ٩.٧ تقريبًا.</string>
+
+    <string name="block_help_math_abs_what">بيرجّع القيمة المطلقة، يعني بيشيل الإشارة السالبة.</string>
+    <string name="block_help_math_abs_example">القيمة المطلقة لـ -٥ هي ٥.</string>
+
+    <string name="block_help_math_round_what">بيقرّب الرقم لأقرب عدد صحيح.</string>
+    <string name="block_help_math_round_example">٤.٦ تبقى ٥، و٤.٤ تبقى ٤.</string>
+
+    <string name="block_help_math_ceil_what">بيقرّب الرقم لأقرب عدد صحيح أكبر منه.</string>
+    <string name="block_help_math_ceil_example">٤.١ تبقى ٥، عشان تحسب عدد الصفحات المطلوبة.</string>
+
+    <string name="block_help_math_floor_what">بيقرّب الرقم لأقرب عدد صحيح أصغر منه.</string>
+    <string name="block_help_math_floor_example">٤.٩ تبقى ٤.</string>
+
+    <string name="block_help_math_sin_what">بيرجّع جيب الزاوية، والزاوية بالراديان.</string>
+    <string name="block_help_math_sin_example">جيب ٣٠ درجة (٠.٥٢ راديان) = ٠.٥.</string>
+
+    <string name="block_help_math_cos_what">بيرجّع جيب تمام الزاوية، والزاوية بالراديان.</string>
+    <string name="block_help_math_cos_example">جيب تمام ٦٠ درجة = ٠.٥.</string>
+
+    <string name="block_help_math_tan_what">بيرجّع ظل الزاوية، والزاوية بالراديان.</string>
+    <string name="block_help_math_tan_example">ظل ٤٥ درجة = ١.</string>
+
+    <string name="block_help_math_asin_what">بيجيب الزاوية اللي جيبها الرقم اللي بتديه.</string>
+    <string name="block_help_math_asin_example">قوس الجيب ٠.٥ = ٣٠ درجة.</string>
+
+    <string name="block_help_math_acos_what">بيجيب الزاوية اللي جيب تمامها الرقم اللي بتديه.</string>
+    <string name="block_help_math_acos_example">قوس جيب التمام ٠ = ٩٠ درجة.</string>
+
+    <string name="block_help_math_atan_what">بيجيب الزاوية اللي ظلها الرقم اللي بتديه.</string>
+    <string name="block_help_math_atan_example">قوس الظل ١ = ٤٥ درجة.</string>
+
+    <string name="block_help_math_exp_what">بيرفع e للأس اللي بتديه.</string>
+    <string name="block_help_math_exp_example">e أس ١ = ٢.٧٢ تقريبًا.</string>
+
+    <string name="block_help_math_log_what">بيرجّع اللوغاريتم الطبيعي، يعني للأساس e.</string>
+    <string name="block_help_math_log_example">اللوغاريتم الطبيعي لـ ١٠ = ٢.٣ تقريبًا.</string>
+
+    <string name="block_help_math_log10_what">بيرجّع اللوغاريتم للأساس ١٠.</string>
+    <string name="block_help_math_log10_example">لوغاريتم ١٠٠ للأساس ١٠ = ٢.</string>
+
+    <string name="block_help_math_to_radian_what">بيحوّل زاوية من درجة لراديان.</string>
+    <string name="block_help_math_to_radian_example">١٨٠ درجة = ٣.١٤ راديان، يعني π.</string>
+
+    <string name="block_help_math_to_degree_what">بيحوّل زاوية من راديان لدرجة.</string>
+    <string name="block_help_math_to_degree_example">π راديان = ١٨٠ درجة.</string>
+</resources>

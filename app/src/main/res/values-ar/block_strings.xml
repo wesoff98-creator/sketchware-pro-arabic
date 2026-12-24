@@ -267,8 +267,8 @@
     <string name="block_math_min_body_1">و</string>
     <string name="block_math_min_head">الأصغر من</string>
     <string name="block_math_pi_head">PI(π)</string>
+    <string name="block_math_pow_head">ارفع</string>
     <string name="block_math_pow_body_1">أس</string>
-    <string name="block_math_pow_tail">القوة</string>
     <string name="block_math_round_head">قرّب</string>
     <string name="block_math_sin_head">الجيب</string>
     <string name="block_math_sqrt_head">الجذر التربيعي لـ</string>

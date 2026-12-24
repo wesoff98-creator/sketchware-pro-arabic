@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line saying what the block does, and one example sentence, keyed by block name. -->
+<resources>
+    <!-- Logic -->
+    <string name="block_help_math_get_dip_what">Converts a dp value (independent of screen density) into real pixels on this screen.</string>
+    <string name="block_help_math_get_dip_example">Convert 16 dp and see how many pixels that is on this device.</string>
+
+    <string name="block_help_math_get_display_width_what">Returns the screen width in pixels.</string>
+    <string name="block_help_math_get_display_width_example">Read the screen width into a variable, then compare an image width to it.</string>
+
+    <string name="block_help_math_get_display_height_what">Returns the screen height in pixels.</string>
+    <string name="block_help_math_get_display_height_example">Compare the screen height with an image height before showing it.</string>
+
+    <string name="block_help_math_pi_what">Gives the value of pi (π), about 3.14.</string>
+    <string name="block_help_math_pi_example">Work out a circle's circumference: 2 × π × radius.</string>
+
+    <string name="block_help_math_e_what">Gives the value of e, about 2.72.</string>
+    <string name="block_help_math_e_example">Use it for growth and compound interest sums.</string>
+
+    <string name="block_help_math_pow_what">Raises a number to a power: 2 to the 3 is 2 × 2 × 2.</string>
+    <string name="block_help_math_pow_example">Raise 2 to the 10 to get 1024.</string>
+
+    <string name="block_help_math_min_what">Returns the smaller of two numbers.</string>
+    <string name="block_help_math_min_example">Take the smaller of health and shield to find the real damage.</string>
+
+    <string name="block_help_math_max_what">Returns the larger of two numbers.</string>
+    <string name="block_help_math_max_example">Take the larger of the player's score and their friend's.</string>
+
+    <string name="block_help_math_sqrt_what">Returns the square root of a number.</string>
+    <string name="block_help_math_sqrt_example">The square root of 95 is about 9.7.</string>
+
+    <string name="block_help_math_abs_what">Returns the absolute value, so a minus sign is dropped.</string>
+    <string name="block_help_math_abs_example">The absolute value of -5 is 5.</string>
+
+    <string name="block_help_math_round_what">Rounds a number to the nearest whole number.</string>
+    <string name="block_help_math_round_example">4.6 becomes 5, and 4.4 becomes 4.</string>
+
+    <string name="block_help_math_ceil_what">Rounds a number up to the next whole number.</string>
+    <string name="block_help_math_ceil_example">4.1 becomes 5, which is how you count pages you need.</string>
+
+    <string name="block_help_math_floor_what">Rounds a number down to the whole number below it.</string>
+    <string name="block_help_math_floor_example">4.9 becomes 4.</string>
+
+    <string name="block_help_math_sin_what">Returns the sine of an angle, and the angle is in radians.</string>
+    <string name="block_help_math_sin_example">The sine of 30 degrees (0.52 radians) is 0.5.</string>
+
+    <string name="block_help_math_cos_what">Returns the cosine of an angle, and the angle is in radians.</string>
+    <string name="block_help_math_cos_example">The cosine of 60 degrees is 0.5.</string>
+
+    <string name="block_help_math_tan_what">Returns the tangent of an angle, and the angle is in radians.</string>
+    <string name="block_help_math_tan_example">The tangent of 45 degrees is 1.</string>
+
+    <string name="block_help_math_asin_what">Returns the angle whose sine is the number you give it.</string>
+    <string name="block_help_math_asin_example">The arcsine of 0.5 is 30 degrees.</string>
+
+    <string name="block_help_math_acos_what">Returns the angle whose cosine is the number you give it.</string>
+    <string name="block_help_math_acos_example">The arccosine of 0 is 90 degrees.</string>
+
+    <string name="block_help_math_atan_what">Returns the angle whose tangent is the number you give it.</string>
+    <string name="block_help_math_atan_example">The arctangent of 1 is 45 degrees.</string>
+
+    <string name="block_help_math_exp_what">Raises e to the power you give it.</string>
+    <string name="block_help_math_exp_example">e to the 1 is about 2.72.</string>
+
+    <string name="block_help_math_log_what">Returns the natural logarithm, which is base e.</string>
+    <string name="block_help_math_log_example">The natural logarithm of 10 is about 2.3.</string>
+
+    <string name="block_help_math_log10_what">Returns the logarithm to base 10.</string>
+    <string name="block_help_math_log10_example">The base 10 logarithm of 100 is 2.</string>
+
+    <string name="block_help_math_to_radian_what">Converts an angle from degrees to radians.</string>
+    <string name="block_help_math_to_radian_example">180 degrees is 3.14 radians, which is π.</string>
+
+    <string name="block_help_math_to_degree_what">Converts an angle from radians to degrees.</string>
+    <string name="block_help_math_to_degree_example">π radians is 180 degrees.</string>
+</resources>
