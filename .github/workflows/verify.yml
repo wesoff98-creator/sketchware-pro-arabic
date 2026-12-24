@@ -236,12 +236,21 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
-          script: bash ci/perms.sh
+          script: |
+            bash ci/perms.sh; state=$?
+            bash ci/perms_runtime.sh; runtime=$?
+            test $state -eq 0 -a $runtime -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: perms
           path: perms/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perms-runtime
+          path: perms-rt/
           if-no-files-found: warn
 
   palette:
