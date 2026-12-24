@@ -1090,7 +1090,6 @@ public class ExtraPaletteBlock {
                         || extraBlocks.isCustomVarUsed("Dialog")) {
                     logicEditor.a("النوافذ", getTitleBgColor());
                     logicEditor.a(" ", "dialogSetTitle");
-                    logicEditor.a(" ", "Dialog SetIcon");
                     logicEditor.a(" ", "dialogSetMessage");
                     logicEditor.a("c", "dialogOkButton");
                     logicEditor.a("c", "dialogCancelButton");

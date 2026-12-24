@@ -174,10 +174,30 @@ public final class BlockLibrary {
     }
 
     /**
-     * A field such as %m.color or %m.listStr is a Latin run inside an Arabic sentence, and on its
-     * own the leading % jumps to the other end of the word («m.color%»). Wrapping the token in
-     * first-strong isolates keeps it reading as one left-to-right piece wherever it sits.
+     * A field that has not resolved shows its key: %m.color, %m.listStr. In the library that reads
+     * as a piece of code inside an Arabic sentence, so the key becomes the Arabic word for the
+     * field. The block keeps its field; only the label the reader sees changes.
      */
+    /**
+     * The Arabic word for a field whose key has no label of its own, so the block never reads as
+     * %m.something. A key not in this table is shown as the word «حقل», never as its key.
+     */
+    private static String fieldWord(String key) {
+        switch (key) {
+            case "listStr": return "\u0642\u0627\u0626\u0645\u0629";
+            case "inputstream": return "\u0645\u0644\u0641 \u0645\u0641\u062a\u0648\u062d";
+            case "directoryType": return "\u0646\u0648\u0639 \u0627\u0644\u0645\u062c\u0644\u062f";
+            case "color": return "\u0627\u0644\u0644\u0648\u0646";
+            case "drawable": return "\u0631\u0633\u0645\u0629";
+            case "visible": return "\u0627\u0644\u0638\u0647\u0648\u0631";
+            case "view": return "\u0627\u0644\u0639\u0646\u0635\u0631";
+            case "varStr": return "\u0645\u062a\u063a\u064a\u0631 \u0646\u0635\u064a";
+            case "varBool": return "\u0645\u062a\u063a\u064a\u0631 \u0645\u0646\u0637\u0642\u064a";
+            case "varInt": return "\u0645\u062a\u063a\u064a\u0631 \u0631\u0642\u0645\u064a";
+            default: return "\u062d\u0642\u0644";
+        }
+    }
+
     private static String neutraliseFields(String text) {
         if (text == null || text.indexOf("%m.") < 0) {
             return text;
@@ -200,7 +220,7 @@ public final class BlockLibrary {
                 }
             }
             out.append(text, index, start);
-            out.append('\u2068').append(text, start, end).append('\u2069');
+            out.append(fieldWord(text.substring(start + 3, end)));
             index = end;
         }
         return out.toString();
