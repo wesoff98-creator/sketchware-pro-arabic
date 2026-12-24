@@ -23,7 +23,7 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 adb install -r permsample-apk/*.apk 2>&1 | tail -2
 
-ALLOW='^(السماح|Allow)$|While using the app|أثناء استخدام التطبيق'
+ALLOW='^(السماح|Allow)$|Allow all|Allow limited access|السماح بالكل|السماح بالوصول المحدود|While using the app|أثناء استخدام التطبيق'
 DENY='عدم السماح|Don.t allow|^رفض$|Deny'
 
 # answer <allow|deny> [times] : taps the system dialog when it is up, and says how many it answered

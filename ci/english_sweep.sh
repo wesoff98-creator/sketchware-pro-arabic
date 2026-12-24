@@ -37,15 +37,23 @@ $UI tap 'ok_button' || $UI tap 'إنشاء|Create' || true
 sleep 14
 dump 04-project-opened
 
-# The project's own tabs
-for tab in 'تصميم' 'حدث' 'مكوّن' 'الموارد'; do
-  $UI tap "$tab" >/dev/null 2>&1 || true
-  sleep 3
-  dump "05-tab-$tab"
-done
+# The project's own tabs. The event tab is reached by its resource id, the way the palette proof
+# does it, because the tab labels also appear inside the panel and a text tap lands on the wrong one.
+$UI tap 'property_group_design|تصميم' >/dev/null 2>&1 || true
+sleep 3
+dump 05-tab-design
+$UI tap 'property_group_event|حدث' >/dev/null 2>&1 || true
+sleep 3
+dump 05-tab-event
+$UI tap 'property_group_component|مكوّن' >/dev/null 2>&1 || true
+sleep 3
+dump 05-tab-component
+$UI tap 'property_group_resource|الموارد' >/dev/null 2>&1 || true
+sleep 3
+dump 05-tab-resource
 
 # The logic editor, and the library from it
-$UI tap 'حدث' >/dev/null 2>&1 || true
+$UI tap 'property_group_event|حدث' >/dev/null 2>&1 || true
 sleep 2
 $UI tap 'onCreate' || $UI tapin 'event_list' || true
 sleep 6
@@ -61,19 +69,16 @@ dump 08-library
 adb shell input keyevent KEYCODE_BACK || true
 sleep 2
 
-# Back out to the projects screen and open the side menu and settings
-adb shell input keyevent KEYCODE_BACK || true
+# Back out to the projects screen and open its own overflow menu, which is where settings live.
+for _ in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK || true; sleep 2; done
+dump 09-projects-again
+$UI taprid 'overflow' >/dev/null 2>&1 || $UI tap 'More options|المزيد من الخيارات|المزيد' >/dev/null 2>&1
 sleep 2
-adb shell input keyevent KEYCODE_BACK || true
-sleep 3
-dump 09-after-back
-$UI tap 'menu|المزيد|Navigation menu|فتح القائمة' >/dev/null 2>&1 || true
-sleep 2
-dump 10-side-menu
+dump 10-home-menu
 $UI tap 'الإعدادات|Settings' >/dev/null 2>&1 || true
 sleep 3
 dump 11-settings
-$UI tap 'حول|About' >/dev/null 2>&1 || true
+$UI tap 'حول|About|عن التطبيق' >/dev/null 2>&1 || true
 sleep 3
 dump 12-about
 
