@@ -84,6 +84,9 @@ adb logcat -d -v threadtime > shots/logcat.txt
 # The app prints every block's built text (tag BLOCKSPEC) when the palette opens, so the proof can
 # read what each block actually says instead of guessing from a screenshot.
 grep -a 'BLOCKSPEC' shots/logcat.txt | sed -e 's/.*BLOCKSPEC *: *//' > shots/specs.txt || true
+# The app also writes the same list to a file, which survives a rotated log buffer.
+adb pull /sdcard/.sketchware/ci-block-specs.txt shots/specs-file.txt >/dev/null 2>&1 || true
+if [ -s shots/specs-file.txt ]; then cp shots/specs-file.txt shots/specs.txt; fi
 wc -l shots/specs.txt
 
 # 7. Try to get one block onto the canvas. Three ways, because the palette's own scrolling

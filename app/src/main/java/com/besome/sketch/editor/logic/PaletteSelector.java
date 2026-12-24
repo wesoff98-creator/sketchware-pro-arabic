@@ -78,8 +78,20 @@ public class PaletteSelector extends RecyclerView {
     private void logEveryBlockSpec() {
         if (!pro.sketchware.BuildConfig.DEBUG) return;
         Executors.newSingleThreadExecutor().execute(() -> {
+            StringBuilder out = new StringBuilder();
             for (java.util.Map.Entry<String, String> entry : a.a.a.xB.allSpecs(context).entrySet()) {
-                android.util.Log.i("BLOCKSPEC", entry.getKey() + " = " + entry.getValue());
+                String line = entry.getKey() + " = " + entry.getValue();
+                android.util.Log.i("BLOCKSPEC", line);
+                out.append(line).append('\n');
+            }
+            // A file as well as the log: the CI pulls it, so a rotated log buffer cannot hide it.
+            try {
+                java.io.File file = new java.io.File(
+                        android.os.Environment.getExternalStorageDirectory(), ".sketchware/ci-block-specs.txt");
+                java.io.FileOutputStream stream = new java.io.FileOutputStream(file);
+                stream.write(out.toString().getBytes("UTF-8"));
+                stream.close();
+            } catch (Exception ignored) {
             }
         });
     }
