@@ -253,7 +253,6 @@
     <string name="block_math_atan_head" translatable="false">arctan</string>
     <string name="block_math_ceil_head" translatable="false">ceil</string>
     <string name="block_math_cos_head" translatable="false">cos</string>
-    <string name="block_math_e_head" translatable="false">E(e)</string>
     <string name="block_math_exp_head" translatable="false">exp</string>
     <string name="block_math_floor_head" translatable="false">floor</string>
     <string name="block_math_get_dip_head" translatable="false">getDip</string>
@@ -266,6 +265,7 @@
     <string name="block_math_min_body_1" translatable="false">and</string>
     <string name="block_math_min_head" translatable="false">minimum of</string>
     <string name="block_math_pi_head" translatable="false">PI(π)</string>
+    <string name="block_math_e_head" translatable="false">E(e)</string>
     <string name="block_math_pow_body_1" translatable="false">to the</string>
     <string name="block_math_pow_tail" translatable="false">power</string>
     <string name="block_math_round_head" translatable="false">round</string>

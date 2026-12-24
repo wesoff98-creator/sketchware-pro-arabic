@@ -254,7 +254,7 @@
     <string name="block_math_atan_head">قوس الظل</string>
     <string name="block_math_ceil_head">أقرب عدد أعلى</string>
     <string name="block_math_cos_head">جيب التمام</string>
-    <string name="block_math_e_head">E(e)</string>
+    <string name="block_math_e_head">قيمة e (2.718)</string>
     <string name="block_math_exp_head">الأس</string>
     <string name="block_math_floor_head">أقرب عدد أقل</string>
     <string name="block_math_get_dip_head">حوّل dp</string>
@@ -266,8 +266,9 @@
     <string name="block_math_max_head">الأكبر من</string>
     <string name="block_math_min_body_1">و</string>
     <string name="block_math_min_head">الأصغر من</string>
-    <string name="block_math_pi_head">PI(π)</string>
+    <string name="block_math_pi_head">قيمة باي (π)</string>
     <string name="block_math_pow_head">ارفع</string>
+    <string name="block_math_pow_tail"></string>
     <string name="block_math_pow_body_1">أس</string>
     <string name="block_math_round_head">قرّب</string>
     <string name="block_math_sin_head">الجيب</string>

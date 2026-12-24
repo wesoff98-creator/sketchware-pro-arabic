@@ -10,9 +10,12 @@ import com.besome.sketch.editor.logic.BlockHelpAr;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
+import a.a.a.ArabicSpecOrder;
 import a.a.a.xB;
+import mod.hilal.saif.blocks.BlocksHandler;
 import pro.sketchware.R;
 
 /**
@@ -145,9 +148,36 @@ public final class BlockLibrary {
                 .show();
     }
 
-    /** The block's own text, exactly as the palette draws it. */
+    /**
+     * The block's own text, exactly as the palette draws it. A few blocks are not in the built-in
+     * spec table at all; their text lives in the extra-blocks table the palette also draws from, so
+     * that is the next place to look before falling back to the op-code.
+     */
     private static String blockName(Context context, String opCode) {
         String spec = xB.allSpecs(context).get(opCode);
-        return TextUtils.isEmpty(spec) ? opCode : spec;
+        if (!TextUtils.isEmpty(spec)) {
+            return spec;
+        }
+        String extra = extraSpec(context, opCode);
+        return TextUtils.isEmpty(extra) ? opCode : extra;
+    }
+
+    private static HashMap<String, String> extraSpecs;
+
+    private static String extraSpec(Context context, String opCode) {
+        if (extraSpecs == null) {
+            HashMap<String, String> loaded = new HashMap<>();
+            ArrayList<HashMap<String, Object>> blocks = new ArrayList<>();
+            BlocksHandler.builtInBlocks(blocks);
+            for (HashMap<String, Object> block : blocks) {
+                Object name = block.get("name");
+                Object spec = block.get("spec");
+                if (name instanceof String && spec instanceof String) {
+                    loaded.put((String) name, ArabicSpecOrder.display((String) name, (String) spec));
+                }
+            }
+            extraSpecs = loaded;
+        }
+        return extraSpecs.get(opCode);
     }
 }
