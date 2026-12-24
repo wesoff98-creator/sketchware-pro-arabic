@@ -1477,7 +1477,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimation(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie شغّل أنيميشن من assets %s");
+        hashMap.put("spec", "%m.lottie شغّل أنيميشن من «assets» %s");
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();

@@ -35,7 +35,7 @@ ALLOWED = {
     "Authorization",
 }
 LATIN_RUN = re.compile(r'[A-Za-z][A-Za-z0-9\-]*')
-FIELD = re.compile(r'%m\.[A-Za-z]+')
+FIELD = re.compile(r'%[msd]\.[A-Za-z0-9_]+')
 
 failed = 0
 
