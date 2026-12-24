@@ -69,8 +69,14 @@ dump 08-library
 adb shell input keyevent KEYCODE_BACK || true
 sleep 2
 
-# Back out to the projects screen and open its own overflow menu, which is where settings live.
-for _ in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK || true; sleep 2; done
+# Back out to the projects screen. Leaving the editor raises «تحب تحفظ التغييرات قبل الخروج؟»,
+# which otherwise sits on top of every later tap, so it is answered by name and the result checked.
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+$UI tap 'خروج|Exit|حفظ وخروج' >/dev/null 2>&1 || true
+sleep 3
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
 dump 09-projects-again
 $UI taprid 'overflow' >/dev/null 2>&1 || $UI tap 'More options|المزيد من الخيارات|المزيد' >/dev/null 2>&1
 sleep 2
