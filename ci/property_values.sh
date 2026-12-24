@@ -90,14 +90,21 @@ open_props() {
   tap_or_scroll 'شوف الكل' || fail "the widget sheet has no «شوف الكل» ($1)"
   sleep 4
   shot "$1"
-  PANEL_TXT="pv/$1.txt"
+  # The list is longer than the screen: scroll once and read both frames together, so a value that
+  # sits below the fold still counts as shown.
+  adb shell input swipe 360 1300 360 800 300 >/dev/null 2>&1 || true
+  sleep 2
+  shot "$1-scroll"
+  cat "pv/$1.txt" "pv/$1-scroll.txt" > "pv/$1-all.txt"
+  PANEL_TXT="pv/$1-all.txt"
   if ! grep -q 'العرض' "$PANEL_TXT"; then
     tap_or_scroll 'مكو' >/dev/null 2>&1 || true
     sleep 3
     tap_or_scroll 'textview1' >/dev/null 2>&1 || true
     sleep 4
     shot "$1-list"
-    PANEL_TXT="pv/$1-list.txt"
+    cat "pv/$1.txt" "pv/$1-scroll.txt" "pv/$1-list.txt" > "pv/$1-all.txt"
+    PANEL_TXT="pv/$1-all.txt"
   fi
   grep -q 'العرض' "$PANEL_TXT" || fail "the property list of the component did not open ($1)"
 }
