@@ -21,8 +21,11 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 
 adb install -r apk/*.apk
-PKG=pro.sketchware
-ACT=pro.sketchware.activities.main.activities.MainActivity
+# The APK under test may be the release build retargeted to its own package, so read the package
+# from the device instead of assuming one.
+PKG=$(adb shell pm list packages | tr -d '\r' | sed 's/^package://' | grep -i 'sketchware' | head -1)
+echo "package under test: $PKG"
+ACT=$PKG.activities.main.activities.MainActivity
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT
