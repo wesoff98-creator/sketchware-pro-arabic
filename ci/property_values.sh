@@ -142,9 +142,15 @@ grep -q 'عريض' pv/03-style-dialog.txt || fail "the text style dialog does no
 pass "the text style dialog offers Arabic choices"
 tap_or_scroll 'عريض' || fail "the text style dialog does not offer «عريض» to tap"
 sleep 2
-$UI tap 'اختيار' >/dev/null 2>&1 || true
+# The dialog's confirm button reads «اختار».
+$UI tap 'اختا' >/dev/null 2>&1 || fail "the text style dialog has no confirm button"
 sleep 3
 shot 04-picked
+grep -q 'نمط النص' pv/04-picked.txt && fail "the text style dialog did not close after confirming"
+# The property list is its own screen; go back to the design editor, then save the project.
+$UI tap 'التنقل إلى أعلى' >/dev/null 2>&1 || true
+sleep 3
+shot 04b-back
 $UI tap 'حفظ المشروع' >/dev/null 2>&1 || true
 sleep 4
 shot 05-saved
