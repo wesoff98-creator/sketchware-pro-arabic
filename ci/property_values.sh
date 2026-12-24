@@ -73,21 +73,20 @@ open_props() {
   $UI tap 'الواجهة' >/dev/null 2>&1 || true
   sleep 5
   shot "$1-design"
-  # The tab reads «مكوّن» with a shadda, so match the letters without the diacritic.
-  $UI tap 'مكو' >/dev/null 2>&1 || true
-  sleep 3
-  shot "$1-components"
-  # The component list gives the widget by name; if that does not open its properties, tap the
-  # widget on the canvas instead. Whichever works becomes the frame the proof reads.
-  $UI tap 'textview1' >/dev/null 2>&1 || true
+  # Tapping the widget on the canvas selects it, and the right-hand panel becomes its properties.
+  # Its text is "0" in this project, anchored so it cannot match the project id in the header.
+  $UI tap '^0$' >/dev/null 2>&1 || true
   sleep 4
   shot "$1"
   PANEL_TXT="pv/$1.txt"
   if ! grep -q 'العرض' "$PANEL_TXT"; then
-    $UI tap '0' >/dev/null 2>&1 || true
+    # Fallback: the component tab («مكوّن» with a shadda) lists the selected screen's widgets.
+    $UI tap 'مكو' >/dev/null 2>&1 || true
     sleep 3
-    shot "$1-canvas"
-    PANEL_TXT="pv/$1-canvas.txt"
+    $UI tap 'textview1' >/dev/null 2>&1 || true
+    sleep 4
+    shot "$1-list"
+    PANEL_TXT="pv/$1-list.txt"
     grep -q 'العرض' "$PANEL_TXT" || fail "the property list of the component did not open ($1)"
   fi
 }
