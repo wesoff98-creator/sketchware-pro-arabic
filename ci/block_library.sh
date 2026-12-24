@@ -29,9 +29,18 @@ ACT=$(adb shell cmd package resolve-activity --brief "$PKG" | tr -d '\r' | tail 
 echo "activity under test: $ACT"
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell am force-stop $PKG
-adb shell am start -W -n $PKG/$ACT
+# resolve-activity already answers "package/activity", so it is used as it comes.
+adb shell am start -W -n "$ACT"
 sleep 8
 shot 01-home
+if grep -q "$PKG" shots/01-home.txt 2>/dev/null; then
+  pass "the app under test ($PKG) is on screen"
+else
+  fail "the app under test ($PKG) did not come to the screen, so nothing below can be checked"
+  adb logcat -d -v threadtime > shots/logcat.txt || true
+  echo "RESULT FAIL: the app never started"
+  exit 1
+fi
 $UI tap 'تمام، يلا نبدأ|Got it, let us start' || true
 sleep 2
 
