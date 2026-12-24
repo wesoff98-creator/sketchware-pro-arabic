@@ -2,12 +2,15 @@
 # Proves the design editor shows named Arabic choices instead of raw values, and that the raw value
 # is still what gets written.
 #
-#   1. the released build (ar-v8) is installed first, so the "before" frame is the app as it is
-#      today and not a description of it;
-#   2. the build under test is installed, the same component is opened, and its property list is
-#      dumped again: the raw words must be gone and the Arabic names must be there;
+#   1. the released build (ar-v8) is installed on a clean app, so the "before" frame is the app as
+#      it is today and not a description of it;
+#   2. the build under test is installed the same way, the same component is opened, and its
+#      property list is dumped again: the raw words must be gone and the Arabic names must be there;
 #   3. one choice is picked by hand («عريض» for the text style), the project is saved, and the
 #      design file pulled off the device must hold the raw value (textType 1) with no Arabic in it.
+#
+# Each build is installed after an uninstall, so nothing from the other build and no queued install
+# session can sit in the way. The projects live on external storage and survive the uninstall.
 set -x
 mkdir -p pv
 UI="python3 ci/ui.py"
@@ -31,26 +34,29 @@ keep_evidence() {
 
 : > pv/verdict.txt
 
-open_props() {
-  # An install prompt from an earlier step can sit over everything; clear it before touching the app.
-  adb shell am force-stop com.android.packageinstaller >/dev/null 2>&1 || true
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-  sleep 1
-  adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
+install_clean() {
   adb shell am force-stop $PKG >/dev/null 2>&1 || true
+  adb uninstall $PKG > pv/uninstall-$1.txt 2>&1 || true
   sleep 2
-  adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
-  sleep 6
-  # A build from an earlier proof leaves the app's own "update this app?" dialog queued, and it
-  # comes back on top of the app every time the app is started. Cancel it until the app is in front.
-  for _ in 1 2 3 4 5; do
-    shot "$1-start"
-    grep -q 'Sketchware Pro' "pv/$1-start.txt" && break
-    $UI tap 'Cancel' >/dev/null 2>&1 || true
-    $UI tap 'إلغاء' >/dev/null 2>&1 || true
-    sleep 3
-  done
-  grep -q 'Sketchware Pro' "pv/$1-start.txt" || fail "the app did not come to the front ($1)"
+  adb install "$2" > pv/install-$1.txt 2>&1 || fail "the $1 build did not install"
+  adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
+  adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
+  pass "the $1 build installed on a clean app"
+}
+
+open_props() {
+  adb logcat -c >/dev/null 2>&1 || true
+  adb shell am start -W -n $PKG/$ACT > "pv/$1-start-log.txt" 2>&1 || true
+  sleep 8
+  adb shell pidof $PKG > "pv/$1-pid.txt" 2>&1 || true
+  shot "$1-start"
+  if ! grep -q 'Sketchware Pro' "pv/$1-start.txt"; then
+    adb logcat -d > "pv/$1-logcat.txt" 2>&1 || true
+    adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > "pv/$1-monkey.txt" 2>&1 || true
+    sleep 8
+    shot "$1-start2"
+    grep -q 'Sketchware Pro' "pv/$1-start2.txt" || fail "the app did not come to the front ($1)"
+  fi
   $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
   sleep 2
   $UI tap 'الآلة الحاسبة' >/dev/null 2>&1 || true
@@ -59,6 +65,7 @@ open_props() {
   sleep 2
   $UI tap 'الواجهة' >/dev/null 2>&1 || true
   sleep 5
+  shot "$1-design"
   $UI tap 'مكون' >/dev/null 2>&1 || true
   sleep 3
   shot "$1-components"
@@ -77,22 +84,11 @@ open_props() {
   fi
 }
 
-# A build in an earlier proof leaves the system's own install prompt sitting on top of everything,
-# and every tap lands on it instead of the app. Cancel it before anything else.
-dismiss_install_prompt() {
-  # Cancel only, and no BACK: BACK on the app itself walks out to the launcher.
-  for label in 'Cancel' 'إلغاء'; do
-    $UI tap "$label" >/dev/null 2>&1 && sleep 2
-  done
-}
-dismiss_install_prompt
-
 # 1. the app as it is today
 if [ ! -f pv/old.apk ]; then
   curl -sL "$OLDAPK_URL" -o pv/old.apk || fail "could not download the released APK"
 fi
-adb install -r -d pv/old.apk > pv/install-old.txt 2>&1 || fail "the released APK did not install"
-pass "the released build installed"
+install_clean old pv/old.apk
 open_props 01-before
 BEFORE_TXT=$PANEL_TXT
 grep -q 'match_parent' "$BEFORE_TXT" || fail "the before frame does not show the raw value match_parent, so the comparison proves nothing"
@@ -101,8 +97,7 @@ grep -q 'normal' "$BEFORE_TXT" || fail "the before frame does not show the raw v
 pass "before: the property list shows the raw value normal"
 
 # 2. the build under test
-adb install -r apk/*.apk > pv/install-new.txt 2>&1 || fail "the build under test did not install"
-pass "the build under test installed"
+install_clean new apk/*.apk
 open_props 02-after
 AFTER_TXT=$PANEL_TXT
 grep -q 'match_parent' "$AFTER_TXT" && fail "the raw value match_parent is still on screen"
