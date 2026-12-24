@@ -17,11 +17,26 @@ K=$(printf 'sketchwaresecure' | xxd -p)
 OLDAPK_URL=https://github.com/wesoff98-creator/sketchware-pro-arabic/releases/download/ar-v8/Sketchware-Pro-7.1.0-arabic-ar-v8.apk
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "pv/$1.png"; $UI dump "pv/$1.xml" > "pv/$1.txt" 2>&1 || true; }
 pass() { echo "PASS: $*" | tee -a pv/verdict.txt; }
-fail() { echo "FAIL: $*" | tee -a pv/verdict.txt; mkdir -p tmpl/pv && cp -r pv/. tmpl/pv/ 2>/dev/null || true; exit 1; }
+fail() { echo "FAIL: $*" | tee -a pv/verdict.txt; keep_evidence; exit 1; }
+# The APK we downloaded is not evidence and it is 126 MB, so it stays out of the artifact.
+keep_evidence() {
+  mkdir -p tmpl/pv
+  for f in pv/*; do
+    case "$f" in
+      *.apk) ;;
+      *) cp "$f" tmpl/pv/ 2>/dev/null || true ;;
+    esac
+  done
+}
 
 : > pv/verdict.txt
 
 open_props() {
+  # An install prompt from an earlier step can sit over everything; clear it before touching the app.
+  adb shell am force-stop com.android.packageinstaller >/dev/null 2>&1 || true
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 1
+  adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
   adb shell am force-stop $PKG >/dev/null 2>&1 || true
   sleep 2
   adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
@@ -40,6 +55,7 @@ open_props() {
   $UI tap 'textview1' >/dev/null 2>&1 || $UI tap '0' >/dev/null 2>&1 || true
   sleep 4
   shot "$1"
+  grep -q 'العرض' "pv/$1.txt" || fail "the property list of the component did not open ($1)"
 }
 
 # 1. the app as it is today
@@ -90,6 +106,6 @@ pass "the design file holds the raw value textType 1 after picking «عريض»"
 grep -q 'عريض' pv/view-after.txt && fail "an Arabic label leaked into the design file"
 pass "no Arabic label leaked into the design file"
 
-mkdir -p tmpl/pv && cp -r pv/. tmpl/pv/ 2>/dev/null || true
+keep_evidence
 echo "ALL PROOFS PASSED" | tee -a pv/verdict.txt
 exit 0
