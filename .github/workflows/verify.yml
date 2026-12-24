@@ -19,6 +19,10 @@ on:
         description: 'Capture the nine block-palette categories on API 35'
         type: boolean
         default: false
+      run_library:
+        description: 'Check the block library on API 35'
+        type: boolean
+        default: false
       run_telegram:
         description: 'Compile the Telegram block templates as generated code'
         type: boolean
@@ -53,7 +57,7 @@ on:
 jobs:
   build:
     name: Build release APK
-    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette || inputs.app_id != '' }}
+    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette || inputs.run_library || inputs.app_id != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -266,6 +270,39 @@ jobs:
         if: always()
         with:
           name: palette-shots
+          path: shots/
+          if-no-files-found: warn
+
+  library:
+    name: Block library on API 35
+    needs: build
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_library }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Check the library on the device
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/block_library.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-shots
           path: shots/
           if-no-files-found: warn
 

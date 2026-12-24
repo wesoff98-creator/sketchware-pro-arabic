@@ -135,6 +135,18 @@ def main():
         inside.sort(key=lambda n: (n["bounds"][1], n["bounds"][0]))
         tap(inside[0])
         sys.exit(0)
+    if cmd == "taprow":
+        # Tap the nth text row in a dump, counted top to bottom. Used for dialogs whose rows are
+        # lists of Arabic block names, where matching by text is not practical.
+        xml = open(sys.argv[2], encoding="utf-8").read()
+        index = int(sys.argv[3])
+        rows = [n for n in nodes(xml) if n["text"].strip()]
+        rows.sort(key=lambda n: (n["bounds"][1], n["bounds"][0]))
+        if index >= len(rows):
+            print("NOTFOUND row %d of %d" % (index, len(rows)))
+            sys.exit(1)
+        tap(rows[index])
+        sys.exit(0)
     if cmd == "dismiss":
         # Clear an "isn't responding" system dialog, which otherwise eats every later tap.
         for _ in range(3):

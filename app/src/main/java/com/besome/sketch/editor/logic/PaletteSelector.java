@@ -76,7 +76,6 @@ public class PaletteSelector extends RecyclerView {
      * block instead of guessing from screenshots. Debug builds only.
      */
     private void logEveryBlockSpec() {
-        if (!pro.sketchware.BuildConfig.DEBUG) return;
         Executors.newSingleThreadExecutor().execute(() -> {
             StringBuilder out = new StringBuilder();
             for (java.util.Map.Entry<String, String> entry : a.a.a.xB.allSpecs(context).entrySet()) {

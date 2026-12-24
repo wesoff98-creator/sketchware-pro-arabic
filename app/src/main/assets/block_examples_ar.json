@@ -347,7 +347,7 @@
  "fileutilisdir": "مثال: لو المسار مجلد، اعرض محتواه.",
  "fileutilisfile": "مثال: لو المسار ملف، اقرأه.",
  "fileutillength": "مثال: اعرض حجم الملف بالكيلو بايت.",
- "fileutilStartsWith": "مثال: اعرض الملفات اللي مسارها بيبدأ بـ /sdcard/DCIM.",
+ "fileutilStartsWith": "مثال: اعرض الملفات اللي مسارها بيبدأ بـ «/sdcard/DCIM».",
  "fileutilEndsWith": "مثال: اعرض ملفات PNG بس.",
  "fileutilGetLastSegmentPath": "مثال: اعرض اسم الملف من المسار الكامل.",
  "getPackageDataDir": "مثال: احفظ الإعدادات في مجلد بيانات التطبيق.",
