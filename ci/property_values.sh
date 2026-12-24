@@ -25,6 +25,14 @@ shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "pv/$1.png"; $UI dump "pv
 pass() { echo "PASS: $*" | tee -a pv/verdict.txt; }
 fail() { echo "FAIL: $*" | tee -a pv/verdict.txt; keep_evidence; exit 1; }
 # The APK we downloaded is not evidence and it is 126 MB, so it stays out of the artifact.
+tap_or_scroll() {
+  for _ in 1 2 3 4 5; do
+    $UI tap "$1" >/dev/null 2>&1 && return 0
+    adb shell input swipe 360 1300 360 700 300 >/dev/null 2>&1 || true
+    sleep 2
+  done
+  return 1
+}
 keep_evidence() {
   mkdir -p tmpl/pv
   for f in pv/*; do
@@ -73,22 +81,25 @@ open_props() {
   $UI tap 'الواجهة' >/dev/null 2>&1 || true
   sleep 5
   shot "$1-design"
-  # Tapping the widget on the canvas selects it, and the right-hand panel becomes its properties.
-  # Its text is "0" in this project, anchored so it cannot match the project id in the header.
+  # Tapping the widget on the canvas opens a short sheet of quick actions for it; its text is "0"
+  # in this project, anchored so it cannot match the project id in the header.
   $UI tap '^0$' >/dev/null 2>&1 || true
+  sleep 4
+  shot "$1-sheet"
+  # «شوف الكل» on that sheet opens the full property list.
+  tap_or_scroll 'شوف الكل' || fail "the widget sheet has no «شوف الكل» ($1)"
   sleep 4
   shot "$1"
   PANEL_TXT="pv/$1.txt"
   if ! grep -q 'العرض' "$PANEL_TXT"; then
-    # Fallback: the component tab («مكوّن» with a shadda) lists the selected screen's widgets.
-    $UI tap 'مكو' >/dev/null 2>&1 || true
+    tap_or_scroll 'مكو' >/dev/null 2>&1 || true
     sleep 3
-    $UI tap 'textview1' >/dev/null 2>&1 || true
+    tap_or_scroll 'textview1' >/dev/null 2>&1 || true
     sleep 4
     shot "$1-list"
     PANEL_TXT="pv/$1-list.txt"
-    grep -q 'العرض' "$PANEL_TXT" || fail "the property list of the component did not open ($1)"
   fi
+  grep -q 'العرض' "$PANEL_TXT" || fail "the property list of the component did not open ($1)"
 }
 
 # 1. the app as it is today
@@ -117,12 +128,12 @@ grep -q 'عادي' "$AFTER_TXT" || fail "the Arabic name for the normal text sty
 pass "after: the normal text style reads «عادي»"
 
 # 3. pick a choice and check the file keeps the raw value
-$UI tap 'نمط النص' >/dev/null 2>&1 || true
+tap_or_scroll 'نمط النص' || fail "the property list has no «نمط النص» row"
 sleep 3
 shot 03-style-dialog
 grep -q 'عريض' pv/03-style-dialog.txt || fail "the text style dialog does not offer «عريض»"
 pass "the text style dialog offers Arabic choices"
-$UI tap 'عريض' >/dev/null 2>&1 || true
+tap_or_scroll 'عريض' || fail "the text style dialog does not offer «عريض» to tap"
 sleep 2
 $UI tap 'اختيار' >/dev/null 2>&1 || true
 sleep 3
