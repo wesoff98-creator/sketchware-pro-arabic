@@ -635,5 +635,4 @@
     <string name="security_template_checkbox">Secure project template (optional)</string>
     <string name="block_library_title">Block library</string>
     <string name="block_library_coming">Explanations for these blocks are coming in the next update.</string>
-    <string name="block_library_example">Example: %1$s</string>
 </resources>

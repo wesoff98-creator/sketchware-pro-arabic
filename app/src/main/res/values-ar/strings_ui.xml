@@ -631,5 +631,4 @@
     <string name="security_template_checkbox">قالب مشروع آمن (اختياري)</string>
     <string name="block_library_title">مكتبة البلوكات</string>
     <string name="block_library_coming">شرح البلوكات دي بيتضاف في التحديث الجاي.</string>
-    <string name="block_library_example">مثال: %1$s</string>
 </resources>

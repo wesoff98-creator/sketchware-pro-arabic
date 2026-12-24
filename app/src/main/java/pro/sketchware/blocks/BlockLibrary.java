@@ -2,11 +2,11 @@ package pro.sketchware.blocks;
 
 import android.content.Context;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.besome.sketch.editor.logic.BlockHelpAr;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -20,8 +20,10 @@ import pro.sketchware.R;
  * lists the palette's categories, then each block in a category with what it does in one line and
  * one example sentence. Nothing here is required to use the editor: it is a map, not a gate.
  *
- * The text lives in string resources (block_help_&lt;block&gt;_what and _example), so adding a
- * category later is content, not code.
+ * The wording comes from the same place the palette captions come from
+ * ({@code assets/block_help_ar.json} and {@code assets/block_examples_ar.json}, keyed by op-code
+ * through {@link BlockHelpAr}), so a block can never read one thing under itself in the palette and
+ * another thing here.
  */
 public final class BlockLibrary {
 
@@ -112,8 +114,8 @@ public final class BlockLibrary {
     }
 
     private static void showBlock(Context context, String opCode) {
-        String what = helpText(context, opCode, "what");
-        String example = helpText(context, opCode, "example");
+        String what = BlockHelpAr.forOpCode(context, opCode);
+        String example = BlockHelpAr.exampleFor(context, opCode);
 
         LinearLayout column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -121,14 +123,14 @@ public final class BlockLibrary {
         column.setPadding(pad, pad / 2, pad, 0);
 
         TextView whatView = new TextView(context);
-        whatView.setText(what.isEmpty() ? context.getString(R.string.block_library_coming) : what);
-        whatView.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
+        whatView.setText(what == null ? context.getString(R.string.block_library_coming) : what);
+        whatView.setTextSize(16.0F);
         column.addView(whatView);
 
-        if (!example.isEmpty()) {
+        if (example != null) {
             TextView exampleView = new TextView(context);
-            exampleView.setText(context.getString(R.string.block_library_example, example));
-            exampleView.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
+            exampleView.setText(example);
+            exampleView.setTextSize(14.0F);
             exampleView.setPadding(0, pad / 2, 0, 0);
             column.addView(exampleView);
         }
@@ -147,21 +149,5 @@ public final class BlockLibrary {
     private static String blockName(Context context, String opCode) {
         String spec = xB.allSpecs(context).get(opCode);
         return TextUtils.isEmpty(spec) ? opCode : spec;
-    }
-
-    private static String helpText(Context context, String opCode, String suffix) {
-        String name = "block_help_" + camelToSnake(opCode) + "_" + suffix;
-        int id = context.getResources().getIdentifier(name, "string", context.getPackageName());
-        return id == 0 ? "" : context.getString(id);
-    }
-
-    private static String camelToSnake(String text) {
-        StringBuilder out = new StringBuilder(text.length() + 4);
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            if (Character.isUpperCase(c) && i > 0) out.append('_');
-            out.append(Character.toLowerCase(c));
-        }
-        return out.toString();
     }
 }
