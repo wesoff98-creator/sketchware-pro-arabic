@@ -11,6 +11,7 @@ import android.widget.TextView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.Kw;
+import a.a.a.PropertyNames;
 import a.a.a.UiUtils;
 import a.a.a.sq;
 import mod.hey.studios.util.Helper;
@@ -74,11 +75,11 @@ public class PropertyMeasureItem extends RelativeLayout implements View.OnClickL
     public void setValue(int value) {
         measureValue = value;
         if (!isWrapContent && value == LayoutParams.WRAP_CONTENT) {
-            tvValue.setText(sq.a(key, LayoutParams.MATCH_PARENT));
+            tvValue.setText(PropertyNames.of(key, LayoutParams.MATCH_PARENT));
         } else if (isCustomValue || value < 0) {
-            tvValue.setText(sq.a(key, value));
+            tvValue.setText(PropertyNames.of(key, value));
         } else {
-            tvValue.setText(sq.a(key, LayoutParams.WRAP_CONTENT));
+            tvValue.setText(PropertyNames.of(key, LayoutParams.WRAP_CONTENT));
         }
     }
 

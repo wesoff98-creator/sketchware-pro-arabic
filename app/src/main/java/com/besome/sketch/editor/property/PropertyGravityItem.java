@@ -13,6 +13,7 @@ import android.widget.TextView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.Kw;
+import a.a.a.PropertyNames;
 import a.a.a.UiUtils;
 import a.a.a.sq;
 import mod.hey.studios.util.Helper;
@@ -64,7 +65,7 @@ public class PropertyGravityItem extends RelativeLayout implements View.OnClickL
 
     public void setValue(int value) {
         gravityValue = value;
-        tvValue.setText(sq.a(value));
+        tvValue.setText(PropertyNames.gravity(value));
     }
 
     @Override

@@ -16,6 +16,7 @@ import android.widget.TextView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.Kw;
+import a.a.a.PropertyNames;
 import a.a.a.UiUtils;
 import a.a.a.sq;
 import a.a.a.wB;
@@ -71,7 +72,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
 
     public void setValue(String value) {
         this.value = value;
-        tvValue.setText(value);
+        tvValue.setText(PropertyNames.of(key, value));
     }
 
     @Override
@@ -160,7 +161,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
 
     private RadioButton getOption(Pair<String, String> pair) {
         RadioButton radioButton = new RadioButton(getContext());
-        radioButton.setText(pair.second);
+        radioButton.setText(PropertyNames.of(key, pair.second));
         radioButton.setTag(pair.first);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,

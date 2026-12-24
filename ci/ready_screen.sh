@@ -15,7 +15,7 @@ ACT=pro.sketchware.activities.main.activities.MainActivity
 K=$(printf 'sketchwaresecure' | xxd -p)
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "rs/$1.png"; $UI dump "rs/$1.xml" > "rs/$1.txt" 2>&1 || true; }
 pass() { echo "PASS: $*" | tee -a rs/verdict.txt; }
-fail() { echo "FAIL: $*" | tee -a rs/verdict.txt; exit 1; }
+fail() { echo "FAIL: $*" | tee -a rs/verdict.txt; mkdir -p tmpl/rs && cp -r rs/. tmpl/rs/ 2>/dev/null || true; exit 1; }
 start_app_raw() {
   adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
   sleep 6

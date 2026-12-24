@@ -148,7 +148,12 @@ grep -a 'probe ' tmpl/file-layer-log.txt > tmpl/file-layer-probe.txt || true
 adb pull /sdcard/.sketchware/data/700/logic tmpl/logic-after-save.bin 2>/dev/null || true
 
 # The ready-made screen menu, proven end to end (add, open, build, install, untouched screens).
-bash ci/ready_screen.sh || true
+# No "|| true": a failed proof has to fail the job, or a green run means nothing.
+bash ci/ready_screen.sh
 mkdir -p tmpl/rs && cp -r rs/. tmpl/rs/ 2>/dev/null || true
+
+# The design editor's named values: before/after on the same component, and the raw value in the file.
+bash ci/property_values.sh
+mkdir -p tmpl/pv && cp -r pv/. tmpl/pv/ 2>/dev/null || true
 
 exit 0
