@@ -434,5 +434,11 @@
  "securityKeystoreReadKey": "يقرأ مفتاح من Keystore. مفاتيح Keystore عادة مش بتطلع برّا لأسباب أمنية في أندرويد.",
  "securityCheckTls": "يفتح اتصال بالموقع ويقرأ شهادة TLS بتاعته.",
  "securityVerifyFileHash": "يحسب بصمة الملف ويقارنها بالبصمة المتوقعة.",
- "securitySecureRandom": "يولّد رقم عشوائي آمن، مناسب للمفاتيح والرموز."
+ "securitySecureRandom": "يولّد رقم عشوائي آمن، مناسب للمفاتيح والرموز.",
+ "addPermission": "يضيف صلاحية للتطبيق.",
+ "removePermission": "يشيل صلاحية من التطبيق.",
+ "otpViewSetFieldCount": "يحدد عدد خانات كود التحقق.",
+ "otpViewSetOTPText": "يحط كود التحقق في الخانات.",
+ "otpViewGetOTPText": "يرجّع الكود اللي المستخدم كتبه.",
+ "otpViewSetOTPListener": "ينفّذ كود لما المستخدم يخلّص كتابة الكود."
 }

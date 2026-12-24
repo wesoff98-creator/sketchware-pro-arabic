@@ -9,7 +9,6 @@ set -u
 mkdir -p shots
 UI="python3 ci/ui.py"
 CHECK="python3 ci/library_check.py"
-LIB="app/src/main/java/pro/sketchware/blocks/BlockLibrary.java"
 FAILED=0
 
 pass() { echo "PASS  $*"; }
@@ -93,6 +92,8 @@ if $UI taprid 'overflow' >/dev/null 2>&1 || $UI tap 'More options|المزيد �
     else
       fail "the category list does not name both finished categories"
     fi
+    # Every category carries its count, so a smaller number reads as progress, not as a gap.
+    $CHECK categories shots/06-library.xml app/src/main/assets/block_library_categories.json || FAILED=$((FAILED + 1))
   else
     fail "the overflow menu has no «مكتبة البلوكات» item"
   fi
@@ -158,14 +159,28 @@ if category 'التخزين' 09-storage-list; then
   fi
 fi
 
-# 4. The names the app draws for all 57 blocks, from its own dump.
-if [ -s shots/specs.txt ]; then
-  $CHECK specs shots/specs.txt "$LIB" || FAILED=$((FAILED + 1))
+# 4. الواجهة: the big one. Its list opens and its rows read Arabic, and one block explains itself.
+if category 'الواجهة' 13-ui-list; then
+  $CHECK list shots/13-ui-list.xml -1 "الواجهة" || FAILED=$((FAILED + 1))
+  if $UI taprow shots/13-ui-list.xml 1 >/dev/null 2>&1; then
+    sleep 3
+    shot 14-ui-block
+    $CHECK dialog shots/14-ui-block.xml "الواجهة first block" || FAILED=$((FAILED + 1))
+  else
+    fail "no block row could be tapped in الواجهة"
+  fi
+  adb shell input keyevent KEYCODE_BACK || true
+  sleep 2
 fi
 
-# 5. Nothing was blocked: the editor is still there and still usable after using the library.
-shot 13-editor-after
-if grep -q 'onCreate\|منطق\|المنطق' shots/13-editor-after.txt 2>/dev/null; then
+# 5. The names the app draws for every block in every category, from its own dump.
+if [ -s shots/specs.txt ]; then
+  $CHECK specs shots/specs.txt app/src/main/assets/block_library_categories.json || FAILED=$((FAILED + 1))
+fi
+
+# 6. Nothing was blocked: the editor is still there and still usable after using the library.
+shot 15-editor-after
+if grep -q 'onCreate\|منطق\|المنطق' shots/15-editor-after.txt 2>/dev/null; then
   pass "the editor is still open after using the library"
 else
   fail "the editor is not on screen after using the library"

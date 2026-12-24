@@ -22,9 +22,17 @@ import sys
 ARABIC = re.compile(r'[\u0600-\u06FF]')
 # Latin that stays Latin on purpose: format names and literals, never an untranslated word.
 ALLOWED = {
-    "JPEG", "JPG", "PNG", "GIF", "JSON", "CSV", "XML", "SQL", "SHA", "MD5", "UUID", "URL",
-    "URI", "HTTP", "HTTPS", "API", "ZIP", "TXT", "PDF", "MP3", "MP4", "ID", "SDK", "HTML",
-    "true", "false", "null", "MB", "KB", "GB", "dp", "px", "sp",
+    # File and data formats.
+    "JPEG", "JPG", "PNG", "GIF", "JSON", "CSV", "XML", "SQL", "TXT", "PDF", "MP3", "MP4",
+    "HTML", "ZIP", "MD5", "SHA1", "SHA256", "UUID", "URL", "URI", "HTTP", "HTTPS", "API", "ID",
+    "SDK", "MB", "KB", "GB", "dp", "px", "sp", "true", "false", "null",
+    # Platform and library names that have no Arabic name of their own.
+    "Android", "AndroidX", "Java", "Kotlin", "RecyclerView", "ViewPager", "ViewBinding", "WebView",
+    "Lottie", "Keystore", "Firebase", "AutoComplete", "MultiAutoComplete", "drawable", "users",
+    # Security and protocol names.
+    "SHA-256", "SHA-1", "AES-GCM", "AES", "RSA", "GCM", "TLS", "SSL", "JWT", "OAuth", "Base64",
+    # An HTTP header name, which is sent as written.
+    "Authorization",
 }
 LATIN_RUN = re.compile(r'[A-Za-z][A-Za-z0-9\-]*')
 FIELD = re.compile(r'%m\.[A-Za-z]+')
@@ -62,15 +70,12 @@ def arabic_problem(text):
     return None
 
 
-def opcodes(java_path):
-    """The op-code lists the library itself uses, read from its source."""
-    source = open(java_path, encoding='utf-8').read()
+def opcodes(catalog_path):
+    """The categories and their op-codes, from the same asset the app reads."""
+    data = json.load(open(catalog_path, encoding='utf-8'))
     out = {}
-    for name in ("LOGIC", "STORAGE"):
-        block = re.search(r'%s\s*=\s*\{(.*?)\};' % name, source, re.S)
-        if not block:
-            raise SystemExit("no %s list in %s" % (name, java_path))
-        out[name] = re.findall(r'"([^"]+)"', block.group(1))
+    for item in data:
+        out[item["title"]] = item["ops"]
     return out
 
 
@@ -114,6 +119,25 @@ def check_specs(specs_path, java_path):
                 ok("%s %s: %s" % (category, code, text))
             for field in FIELD.findall(text):
                 print("INFO  %s %s: field %s has no value picked yet" % (category, code, field))
+
+
+def check_categories(xml_path, catalog_path):
+    """Every category is on screen and carries its own count, none of them blank."""
+    catalog = json.load(open(catalog_path, encoding='utf-8'))
+    titles = {item["title"]: len(item["ops"]) for item in catalog}
+    names = {item["title"]: item.get("title") for item in catalog}
+    ar = open('app/src/main/res/values-ar/strings_ui.xml', encoding='utf-8').read()
+    label = dict(re.findall(r'<string name="([^"]+)">([^<]*)</string>', ar))
+    rows = [text for _, text in dump_rows(xml_path)]
+    seen = 0
+    for title, count in titles.items():
+        wanted = "%s (%d)" % (label.get(title, title), count)
+        if any(row.strip() == wanted for row in rows):
+            ok("category on screen with its count: " + wanted)
+            seen += 1
+        else:
+            bad("category missing or without its count: " + wanted)
+    print("categories with a count on screen: %d of %d" % (seen, len(titles)))
 
 
 def dump_rows(xml_path):
@@ -176,6 +200,8 @@ def main():
         check_assets(sys.argv[2])
     elif command == "specs":
         check_specs(sys.argv[2], sys.argv[3])
+    elif command == "categories":
+        check_categories(sys.argv[2], sys.argv[3])
     elif command == "list":
         check_list(sys.argv[2], int(sys.argv[3]), sys.argv[4])
     elif command == "dialog":

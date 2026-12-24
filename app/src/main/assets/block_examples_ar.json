@@ -438,5 +438,7 @@
  "securityKeystoreReadKey": "مثال: اقرأ المفتاح «app_key» لو محتاج تتأكد إنه موجود.",
  "securityCheckTls": "مثال: افحص شهادة الموقع قبل إرسال بيانات المستخدم.",
  "securityVerifyFileHash": "مثال: تأكد إن ملف التحديث لم يتغيّر.",
- "securitySecureRandom": "مثال: ولّد كود تحقق من 6 أرقام."
+ "securitySecureRandom": "مثال: ولّد كود تحقق من 6 أرقام.",
+ "addPermission": "مثال: ضيف صلاحية الكاميرا قبل ما تفتحها.",
+ "removePermission": "مثال: شيل صلاحية الموقع لو مش محتاجها."
 }

@@ -1,6 +1,7 @@
 package pro.sketchware.blocks;
 
 import android.content.Context;
+import android.content.res.AssetManager;
 import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -9,6 +10,11 @@ import android.widget.TextView;
 import com.besome.sketch.editor.logic.BlockHelpAr;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,70 +29,75 @@ import pro.sketchware.R;
  * lists the palette's categories, then each block in a category with what it does in one line and
  * one example sentence. Nothing here is required to use the editor: it is a map, not a gate.
  *
- * The wording comes from the same place the palette captions come from
- * ({@code assets/block_help_ar.json} and {@code assets/block_examples_ar.json}, keyed by op-code
- * through {@link BlockHelpAr}), so a block can never read one thing under itself in the palette and
- * another thing here.
+ * The categories and their blocks come from {@code assets/block_library_categories.json}, which
+ * mirrors the palette, so the library cannot drift from the palette by hand. The wording comes from
+ * the same place the palette captions come from ({@code assets/block_help_ar.json} and
+ * {@code assets/block_examples_ar.json}), so a block can never read one thing under itself in the
+ * palette and another thing here.
  */
 public final class BlockLibrary {
 
-    /** One category of the palette: its title, its colour, and the blocks it holds. */
+    /** One category of the palette: its title resource name and the blocks it holds. */
     private static final class Category {
-        final int titleRes;
-        final int color;
+        final String titleResource;
         final String[] opCodes;
 
-        Category(int titleRes, int color, String[] opCodes) {
-            this.titleRes = titleRes;
-            this.color = color;
+        Category(String titleResource, String[] opCodes) {
+            this.titleResource = titleResource;
             this.opCodes = opCodes;
         }
     }
 
-    private static final String[] LOGIC = {
-            "mathGetDip", "mathGetDisplayWidth", "mathGetDisplayHeight", "mathPi", "mathE", "mathPow",
-            "mathMin", "mathMax", "mathSqrt", "mathAbs", "mathRound", "mathCeil", "mathFloor",
-            "mathSin", "mathCos", "mathTan", "mathAsin", "mathAcos", "mathAtan", "mathExp",
-            "mathLog", "mathLog10", "mathToRadian", "mathToDegree"
-    };
-
-    private static final String[] STORAGE = {
-            "getAssetFile", "copyAssetFile", "fileutilread", "fileutilwrite", "fileutilcopy",
-            "fileutilcopydir", "fileutilmove", "fileutildelete", "renameFile", "fileutilisexist",
-            "fileutilmakedir", "fileutillistdir", "fileutilisdir", "fileutilisfile", "fileutillength",
-            "fileutilStartsWith", "fileutilEndsWith", "fileutilGetLastSegmentPath",
-            "getExternalStorageDir", "getPackageDataDir", "getPublicDir", "resizeBitmapFileRetainRatio",
-            "resizeBitmapFileToSquare", "resizeBitmapFileToCircle", "resizeBitmapFileWithRoundedBorder",
-            "cropBitmapFileFromCenter", "rotateBitmapFile", "scaleBitmapFile", "skewBitmapFile",
-            "setBitmapFileColorFilter", "setBitmapFileBrightness", "setBitmapFileContrast", "getJpegRotate"
-    };
+    private static final String CATEGORIES_ASSET = "block_library_categories.json";
+    private static List<Category> cache;
 
     private BlockLibrary() {
     }
 
-    private static List<Category> categories() {
-        List<Category> out = new ArrayList<>();
-        out.add(new Category(R.string.palette_category_ui, 0xff4a6cd4, new String[0]));
-        out.add(new Category(R.string.palette_category_permissions, 0xffe1a92a, new String[0]));
-        out.add(new Category(R.string.palette_category_storage, 0xffa1887f, STORAGE));
-        out.add(new Category(R.string.palette_category_network, 0xff2ca5e2, new String[0]));
-        out.add(new Category(R.string.palette_category_services, 0xff8a55d7, new String[0]));
-        out.add(new Category(R.string.palette_category_logic, 0xffee7d16, LOGIC));
-        out.add(new Category(R.string.palette_category_media, 0xff5cb722, new String[0]));
-        out.add(new Category(R.string.palette_category_device, 0xffcc5b22, new String[0]));
-        out.add(new Category(R.string.palette_category_time, 0xff23b9a9, new String[0]));
-        out.add(new Category(R.string.palette_category_security, 0xff546e7a, new String[0]));
-        return out;
+    private static String text(Context context, String resourceName) {
+        int id = context.getResources().getIdentifier(resourceName, "string", context.getPackageName());
+        return id == 0 ? resourceName : context.getString(id);
     }
 
-    /** Opens the library: a list of categories, each with the blocks it holds. */
+    private static List<Category> categories(Context context) {
+        if (cache != null) {
+            return cache;
+        }
+        List<Category> loaded = new ArrayList<>();
+        try {
+            AssetManager assets = context.getApplicationContext().getAssets();
+            BufferedReader reader = new BufferedReader(new InputStreamReader(assets.open(CATEGORIES_ASSET), "UTF-8"));
+            StringBuilder builder = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                builder.append(line);
+            }
+            reader.close();
+            JSONArray array = new JSONArray(builder.toString());
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject item = array.getJSONObject(i);
+                JSONArray ops = item.optJSONArray("ops");
+                String[] codes = new String[ops == null ? 0 : ops.length()];
+                for (int j = 0; j < codes.length; j++) {
+                    codes[j] = ops.optString(j);
+                }
+                loaded.add(new Category(item.optString("title"), codes));
+            }
+        } catch (Exception ignored) {
+            // A missing or broken asset leaves the library empty rather than wrong.
+        }
+        cache = loaded;
+        return cache;
+    }
+
+    /** Opens the library: a list of categories, each with how many blocks it holds. */
     public static void show(Context context) {
-        List<Category> all = categories();
+        List<Category> all = categories(context);
         String[] titles = new String[all.size()];
         for (int i = 0; i < all.size(); i++) {
             Category c = all.get(i);
-            String name = context.getString(c.titleRes);
-            titles[i] = c.opCodes.length == 0 ? name : name + " (" + c.opCodes.length + ")";
+            // Every category carries its count, so a smaller number reads as progress and not as a gap.
+            titles[i] = text(context, c.titleResource) + " (" + c.opCodes.length + ")";
         }
         new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.block_library_title)
@@ -96,7 +107,7 @@ public final class BlockLibrary {
     }
 
     private static void showCategory(Context context, Category category) {
-        String categoryName = context.getString(category.titleRes);
+        String categoryName = text(context, category.titleResource);
         if (category.opCodes.length == 0) {
             new MaterialAlertDialogBuilder(context)
                     .setTitle(categoryName)
@@ -156,15 +167,48 @@ public final class BlockLibrary {
     private static String blockName(Context context, String opCode) {
         String spec = xB.allSpecs(context).get(opCode);
         if (!TextUtils.isEmpty(spec)) {
-            return spec;
+            return neutraliseFields(spec);
         }
-        String extra = extraSpec(context, opCode);
-        return TextUtils.isEmpty(extra) ? opCode : extra;
+        String extra = extraSpec(opCode);
+        return TextUtils.isEmpty(extra) ? opCode : neutraliseFields(extra);
+    }
+
+    /**
+     * A field such as %m.color or %m.listStr is a Latin run inside an Arabic sentence, and on its
+     * own the leading % jumps to the other end of the word («m.color%»). Wrapping the token in
+     * first-strong isolates keeps it reading as one left-to-right piece wherever it sits.
+     */
+    private static String neutraliseFields(String text) {
+        if (text == null || text.indexOf("%m.") < 0) {
+            return text;
+        }
+        StringBuilder out = new StringBuilder(text.length() + 16);
+        int index = 0;
+        while (true) {
+            int start = text.indexOf("%m.", index);
+            if (start < 0) {
+                out.append(text, index, text.length());
+                break;
+            }
+            int end = start + 3;
+            while (end < text.length()) {
+                char c = text.charAt(end);
+                if (Character.isLetterOrDigit(c) || c == '_') {
+                    end++;
+                } else {
+                    break;
+                }
+            }
+            out.append(text, index, start);
+            out.append('\u2068').append(text, start, end).append('\u2069');
+            index = end;
+        }
+        return out.toString();
     }
 
     private static HashMap<String, String> extraSpecs;
 
-    private static String extraSpec(Context context, String opCode) {
+    private static String extraSpec(String opCode) {
         if (extraSpecs == null) {
             HashMap<String, String> loaded = new HashMap<>();
             ArrayList<HashMap<String, Object>> blocks = new ArrayList<>();
