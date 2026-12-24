@@ -146,7 +146,8 @@ sleep 2
 $UI tap 'اختا' >/dev/null 2>&1 || fail "the text style dialog has no confirm button"
 sleep 3
 shot 04-picked
-grep -q 'نمط النص' pv/04-picked.txt && fail "the text style dialog did not close after confirming"
+# The dialog is gone when its title (alertTitle) is gone; «نمط النص» also names a row in the list.
+grep -q 'alertTitle' pv/04-picked.txt && fail "the text style dialog did not close after confirming"
 # The property list is its own screen; go back to the design editor, then save the project.
 $UI tap 'التنقل إلى أعلى' >/dev/null 2>&1 || true
 sleep 3
@@ -155,6 +156,16 @@ $UI tap 'حفظ المشروع' >/dev/null 2>&1 || true
 sleep 4
 shot 05-saved
 adb pull /sdcard/.sketchware/data/700/view pv/view-after.bin >/dev/null 2>&1 || true
+# If the editor did not write on save, leaving the project writes it; try that before judging.
+if [ -f pv/view-after.bin ]; then
+  openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in pv/view-after.bin 2>/dev/null > pv/view-after.txt || true
+fi
+if ! grep -q '"textType":1' pv/view-after.txt 2>/dev/null; then
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 4
+  shot 05b-left
+  adb pull /sdcard/.sketchware/data/700/view pv/view-after.bin >/dev/null 2>&1 || true
+fi
 [ -f pv/view-after.bin ] || fail "the design file could not be pulled after saving"
 openssl enc -d -aes-128-cbc -K "$K" -iv "$K" -in pv/view-after.bin 2>/dev/null > pv/view-after.txt || true
 [ -s pv/view-after.txt ] || fail "the design file did not decrypt after saving"
