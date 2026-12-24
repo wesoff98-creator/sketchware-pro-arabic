@@ -73,7 +73,8 @@ open_props() {
   $UI tap 'الواجهة' >/dev/null 2>&1 || true
   sleep 5
   shot "$1-design"
-  $UI tap 'مكون' >/dev/null 2>&1 || true
+  # The tab reads «مكوّن» with a shadda, so match the letters without the diacritic.
+  $UI tap 'مكو' >/dev/null 2>&1 || true
   sleep 3
   shot "$1-components"
   # The component list gives the widget by name; if that does not open its properties, tap the
