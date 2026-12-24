@@ -14,7 +14,10 @@
 set -x
 mkdir -p pv
 UI="python3 ci/ui.py"
+# The released APK is built with applicationId pro.sketchware.ar so it can sit next to a debug
+# build; the classes keep their names, so only the package half of the component changes.
 PKG=pro.sketchware
+OLD_PKG=pro.sketchware.ar
 ACT=pro.sketchware.activities.main.activities.MainActivity
 K=$(printf 'sketchwaresecure' | xxd -p)
 OLDAPK_URL=https://github.com/wesoff98-creator/sketchware-pro-arabic/releases/download/ar-v8/Sketchware-Pro-7.1.0-arabic-ar-v8.apk
@@ -35,24 +38,26 @@ keep_evidence() {
 : > pv/verdict.txt
 
 install_clean() {
-  adb shell am force-stop $PKG >/dev/null 2>&1 || true
-  adb uninstall $PKG > pv/uninstall-$1.txt 2>&1 || true
+  local pkg=$1
+  adb shell am force-stop "$pkg" >/dev/null 2>&1 || true
+  adb uninstall "$pkg" > "pv/uninstall-$2.txt" 2>&1 || true
   sleep 2
-  adb install "$2" > pv/install-$1.txt 2>&1 || fail "the $1 build did not install"
-  adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
-  adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
-  pass "the $1 build installed on a clean app"
+  adb install "$3" > "pv/install-$2.txt" 2>&1 || fail "the $2 build did not install"
+  adb shell appops set "$pkg" MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
+  adb shell appops set "$pkg" REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
+  pass "the $2 build installed on a clean app"
 }
 
 open_props() {
+  local pkg=$2
   adb logcat -c >/dev/null 2>&1 || true
-  adb shell am start -W -n $PKG/$ACT > "pv/$1-start-log.txt" 2>&1 || true
+  adb shell am start -W -n "$pkg/$ACT" > "pv/$1-start-log.txt" 2>&1 || true
   sleep 8
-  adb shell pidof $PKG > "pv/$1-pid.txt" 2>&1 || true
+  adb shell pidof "$pkg" > "pv/$1-pid.txt" 2>&1 || true
   shot "$1-start"
   if ! grep -q 'Sketchware Pro' "pv/$1-start.txt"; then
     adb logcat -d > "pv/$1-logcat.txt" 2>&1 || true
-    adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > "pv/$1-monkey.txt" 2>&1 || true
+    adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > "pv/$1-monkey.txt" 2>&1 || true
     sleep 8
     shot "$1-start2"
     grep -q 'Sketchware Pro' "pv/$1-start2.txt" || fail "the app did not come to the front ($1)"
@@ -88,8 +93,8 @@ open_props() {
 if [ ! -f pv/old.apk ]; then
   curl -sL "$OLDAPK_URL" -o pv/old.apk || fail "could not download the released APK"
 fi
-install_clean old pv/old.apk
-open_props 01-before
+install_clean "$OLD_PKG" old pv/old.apk
+open_props 01-before "$OLD_PKG"
 BEFORE_TXT=$PANEL_TXT
 grep -q 'match_parent' "$BEFORE_TXT" || fail "the before frame does not show the raw value match_parent, so the comparison proves nothing"
 pass "before: the property list shows the raw value match_parent"
@@ -97,8 +102,8 @@ grep -q 'normal' "$BEFORE_TXT" || fail "the before frame does not show the raw v
 pass "before: the property list shows the raw value normal"
 
 # 2. the build under test
-install_clean new apk/*.apk
-open_props 02-after
+install_clean "$PKG" new apk/*.apk
+open_props 02-after "$PKG"
 AFTER_TXT=$PANEL_TXT
 grep -q 'match_parent' "$AFTER_TXT" && fail "the raw value match_parent is still on screen"
 pass "after: no raw match_parent on screen"
