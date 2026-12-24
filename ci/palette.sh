@@ -81,6 +81,10 @@ for cat in "${CATS[@]}"; do
 done
 
 adb logcat -d -v threadtime > shots/logcat.txt
+# The app prints every block's built text (tag BLOCKSPEC) when the palette opens, so the proof can
+# read what each block actually says instead of guessing from a screenshot.
+grep -a 'BLOCKSPEC' shots/logcat.txt | sed -e 's/.*BLOCKSPEC *: *//' > shots/specs.txt || true
+wc -l shots/specs.txt
 
 # 7. Try to get one block onto the canvas. Three ways, because the palette's own scrolling
 #    swallows a plain swipe: a held drag with small steps, then the block-helper dialog, which
