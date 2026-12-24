@@ -8,7 +8,7 @@
 #            and the third request comes back denied with no dialog at all
 # After every answer the app touches the resource inside a try/catch and logs the outcome. A crash
 # is a FATAL EXCEPTION line for the package. PASS or FAIL per permission and per case, and the job
-# fails when anything failed; the frames and logcat slices are kept either way.
+# fails when anything failed; the frames, the dialog dumps and the logcat slices are kept either way.
 set -u
 mkdir -p perms-rt
 UI="python3 ci/ui.py"
@@ -23,38 +23,46 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 adb install -r permsample-apk/*.apk 2>&1 | tail -2
 
-ALLOW='^(السماح|Allow)$|Allow all|Allow limited access|السماح بالكل|السماح بالوصول المحدود|While using the app|أثناء استخدام التطبيق'
-DENY='عدم السماح|Don.t allow|^رفض$|Deny'
+# The allow side of every dialog Android shows for these permissions, including the three-button
+# photos dialog on 14+ and the location dialog's "while using" option.
+ALLOW='Allow all|Allow limited access|^Allow$|^السماح$|السماح بالكل|السماح بالوصول المحدود|While using the app|أثناء استخدام التطبيق'
+DENY='عدم السماح|Don.t allow|^Deny$|^رفض$'
 
-# answer <allow|deny> [times] : taps the system dialog when it is up, and says how many it answered
-answer() {
-  local want="$1" times="${2:-1}" answered=0 i
-  for i in 1 2 3 4 5 6 7 8; do
+has_res() {  # $1 = permission, $2 = attempt
+  adb logcat -d -v brief 2>/dev/null | grep -q "RES $1 #$2"
+}
+
+# answer_until <allow|deny> <permission> <attempt> : taps the dialog until that attempt is answered
+answer_until() {
+  local want="$1" perm="$2" attempt="$3" i
+  for i in $(seq 1 12); do
+    if has_res "$perm" "$attempt"; then echo "$i"; return 0; fi
     if [ "$want" = "allow" ]; then
-      if $UI tap "$ALLOW" >/dev/null 2>&1; then answered=$((answered + 1)); fi
+      $UI tap "$ALLOW" >/dev/null 2>&1 || true
     else
-      if $UI tap "$DENY" >/dev/null 2>&1; then answered=$((answered + 1)); fi
+      $UI tap "$DENY" >/dev/null 2>&1 || true
     fi
     sleep 2
-    if [ "$answered" -ge "$times" ]; then break; fi
   done
-  echo "$answered"
+  echo 0
 }
 
 run_case() {  # $1 = permission, $2 = allow|deny
-  local perm="$1" plan="$2" tag="$1-$2" answered reqs res touch fatal
-  tag="${tag//android.permission./}"
+  local perm="$1" plan="$2" tag answered reqs res touch fatal
+  tag="${perm//android.permission./}-$plan"
   adb shell pm clear $PKG >/dev/null 2>&1 || true
   adb shell am force-stop $PKG >/dev/null 2>&1 || true
   adb logcat -c >/dev/null 2>&1 || true
   adb shell am start -W -n $PKG/.MainActivity --es perm "$perm" >/dev/null 2>&1
   sleep 3
+  $UI dump "perms-rt/$tag-dialog.xml" > "perms-rt/$tag-dialog.txt" 2>&1 || true
   if [ "$plan" = "allow" ]; then
-    answered=$(answer allow 1)
+    answered=$(answer_until allow "$perm" 1)
   else
-    answered=$(answer deny 2)
+    answered=$(answer_until deny "$perm" 1)
+    answered=$((answered + $(answer_until deny "$perm" 2)))
   fi
-  sleep 6
+  sleep 5
   $UI shot "perms-rt/$tag.png" >/dev/null 2>&1 || true
   adb logcat -d -v brief > "perms-rt/$tag.txt" 2>&1 || true
   reqs=$(grep -c "REQ $perm" "perms-rt/$tag.txt" || true)
@@ -64,17 +72,22 @@ run_case() {  # $1 = permission, $2 = allow|deny
 
   if [ "${fatal:-0}" -gt 0 ]; then
     fail "$tag: the app crashed"
+    grep -m2 "FATAL EXCEPTION" "perms-rt/$tag.txt" | sed 's/^/      /'
+  elif [ -z "$res" ]; then
+    fail "$tag: the dialog was never answered (no RES line at all)"
   elif [ -z "$touch" ]; then
     fail "$tag: the app never reached the guarded resource"
   else
-    pass "$tag: dialogs answered $answered, requests ${reqs:-0}, ${res:-no result line}"
+    pass "$tag: requests ${reqs:-0}, $res"
     echo "      $touch"
   fi
-  if [ "$plan" = "deny" ] && ! echo "$res" | grep -q "denied"; then
-    fail "$tag: a refusal did not come back as denied ($res)"
-  fi
-  if [ "$plan" = "allow" ] && ! echo "$res" | grep -q "granted"; then
-    fail "$tag: an allow did not come back as granted ($res)"
+  if [ -n "$res" ]; then
+    if [ "$plan" = "deny" ] && ! echo "$res" | grep -q "denied"; then
+      fail "$tag: a refusal did not come back as denied"
+    fi
+    if [ "$plan" = "allow" ] && ! echo "$res" | grep -q "granted"; then
+      fail "$tag: an allow did not come back as granted"
+    fi
   fi
 }
 
