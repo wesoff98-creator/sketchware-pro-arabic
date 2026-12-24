@@ -69,7 +69,7 @@ public class PropertyFontItem extends RelativeLayout implements View.OnClickList
         PropertyPopupSelectorSingleBinding propertyBinding =
                 PropertyPopupSelectorSingleBinding.inflate(((Activity) getContext()).getLayoutInflater());
         RadioGroup rgContent = propertyBinding.rgContent;
-        rgContent.addView(a("none", NONE_VALUE));
+        rgContent.addView(a(Helper.getResString(R.string.value_font_default), NONE_VALUE));
 
         for (String fontName : fonts) {
             rgContent.addView(a(fontName));
@@ -134,7 +134,7 @@ public class PropertyFontItem extends RelativeLayout implements View.OnClickList
 
     public void setValue(String value) {
         this.value = TextUtils.isEmpty(value) ? NONE_VALUE : value;
-        tvValue.setText(this.value.isEmpty() ? "none" : this.value);
+        tvValue.setText(this.value.isEmpty() ? Helper.getResString(R.string.value_font_default) : this.value);
     }
 
     public void setFonts(ArrayList<String> fonts) {

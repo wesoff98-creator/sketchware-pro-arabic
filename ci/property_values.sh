@@ -133,6 +133,8 @@ grep -q 'على قد المحتوى' "$AFTER_TXT" || fail "the Arabic name for w
 pass "after: wrap_content reads «على قد المحتوى»"
 grep -q 'عادي' "$AFTER_TXT" || fail "the Arabic name for the normal text style is not on screen"
 pass "after: the normal text style reads «عادي»"
+grep -q 'الخط الافتراضي' "$AFTER_TXT" || fail "the font row does not read «الخط الافتراضي»"
+pass "after: the empty font reads «الخط الافتراضي» instead of none"
 
 # 3. pick a choice and check the file keeps the raw value
 tap_or_scroll 'نمط النص' || fail "the property list has no «نمط النص» row"

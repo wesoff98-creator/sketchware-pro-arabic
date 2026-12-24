@@ -1025,4 +1025,5 @@ ACTION_VIEW
     <string name="value_gravity_right">Right</string>
     <string name="value_gravity_center_vertical">Middle of the height</string>
     <string name="value_gravity_center_horizontal">Middle of the width</string>
+    <string name="value_font_default">Default font</string>
 </resources>
