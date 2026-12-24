@@ -32,15 +32,26 @@ has_res() {  # $1 = permission, $2 = attempt
   adb logcat -d -v brief 2>/dev/null | grep -q "RES $1 #$2"
 }
 
+# The permission dialog's buttons are picked by their id first. The photos dialog has three, and
+# tapping the first one by text opens the photo picker instead of answering, which leaves the app
+# waiting forever; "Allow all" is the button that answers it.
+ALLOW_IDS="permission_allow_all_button permission_allow_foreground_only_button permission_allow_button"
+
 # answer_until <allow|deny> <permission> <attempt> : taps the dialog until that attempt is answered
 answer_until() {
-  local want="$1" perm="$2" attempt="$3" i
+  local want="$1" perm="$2" attempt="$3" i rid tapped
   for i in $(seq 1 12); do
     if has_res "$perm" "$attempt"; then echo "$i"; return 0; fi
+    tapped=0
     if [ "$want" = "allow" ]; then
-      $UI tap "$ALLOW" >/dev/null 2>&1 || true
+      for rid in $ALLOW_IDS; do
+        if $UI taprid "$rid" >/dev/null 2>&1; then tapped=1; break; fi
+      done
+      if [ "$tapped" -eq 0 ]; then $UI tap "$ALLOW" >/dev/null 2>&1 || true; fi
     else
-      $UI tap "$DENY" >/dev/null 2>&1 || true
+      if ! $UI taprid permission_deny_button >/dev/null 2>&1; then
+        $UI tap "$DENY" >/dev/null 2>&1 || true
+      fi
     fi
     sleep 2
   done
