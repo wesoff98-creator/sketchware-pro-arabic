@@ -41,7 +41,8 @@ open_props() {
   sleep 2
   adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
   sleep 6
-  dismiss_install_prompt
+  shot "$1-start"
+  grep -q 'Sketchware Pro' "pv/$1-start.txt" || fail "the app did not come to the front ($1)"
   $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
   sleep 2
   $UI tap 'الآلة الحاسبة' >/dev/null 2>&1 || true
@@ -71,11 +72,10 @@ open_props() {
 # A build in an earlier proof leaves the system's own install prompt sitting on top of everything,
 # and every tap lands on it instead of the app. Cancel it before anything else.
 dismiss_install_prompt() {
-  for label in 'Cancel' 'إلغاء' 'Update' 'تحديث'; do
+  # Cancel only, and no BACK: BACK on the app itself walks out to the launcher.
+  for label in 'Cancel' 'إلغاء'; do
     $UI tap "$label" >/dev/null 2>&1 && sleep 2
   done
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-  sleep 2
 }
 dismiss_install_prompt
 
