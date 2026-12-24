@@ -23,6 +23,10 @@ on:
         description: 'Check the block library on API 35'
         type: boolean
         default: false
+      run_english:
+        description: 'Count the English left in the chrome on API 35'
+        type: boolean
+        default: false
       run_telegram:
         description: 'Compile the Telegram block templates as generated code'
         type: boolean
@@ -57,7 +61,7 @@ on:
 jobs:
   build:
     name: Build release APK
-    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette || inputs.run_library || inputs.app_id != '' }}
+    if: ${{ github.event_name == 'push' || inputs.run_emulator || inputs.run_palette || inputs.run_library || inputs.run_english || inputs.app_id != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -304,6 +308,39 @@ jobs:
         with:
           name: library-shots
           path: shots/
+          if-no-files-found: warn
+
+  english:
+    name: English left in the chrome on API 35
+    needs: build
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_english }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Walk the screens and count
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/english_sweep.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sweep
+          path: sweep/
           if-no-files-found: warn
 
   telegram:
