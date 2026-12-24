@@ -41,7 +41,15 @@ open_props() {
   sleep 2
   adb shell am start -W -n $PKG/$ACT >/dev/null 2>&1 || true
   sleep 6
-  shot "$1-start"
+  # A build from an earlier proof leaves the app's own "update this app?" dialog queued, and it
+  # comes back on top of the app every time the app is started. Cancel it until the app is in front.
+  for _ in 1 2 3 4 5; do
+    shot "$1-start"
+    grep -q 'Sketchware Pro' "pv/$1-start.txt" && break
+    $UI tap 'Cancel' >/dev/null 2>&1 || true
+    $UI tap 'إلغاء' >/dev/null 2>&1 || true
+    sleep 3
+  done
   grep -q 'Sketchware Pro' "pv/$1-start.txt" || fail "the app did not come to the front ($1)"
   $UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
   sleep 2
