@@ -128,7 +128,11 @@ CHROME = {"إغلاق", "Close", "مكتبة البلوكات", "Block library"}
 
 def check_list(xml_path, expected, label):
     rows = [(y, t) for y, t in dump_rows(xml_path) if t not in CHROME and t != label]
-    if len(rows) != expected:
+    if expected < 0:
+        # The dialog only draws the rows that fit on the screen, so the count is a measurement,
+        # not a pass mark: the whole category is checked from the app's own spec dump instead.
+        ok("%s: %d rows fit on the screen" % (label, len(rows)))
+    elif len(rows) != expected:
         bad("%s: the list shows %d rows, expected %d" % (label, len(rows), expected))
     else:
         ok("%s: the list shows %d rows" % (label, len(rows)))

@@ -107,7 +107,7 @@ category() {  # $1 = category label, $2 = shot prefix
 }
 
 if category 'المنطق' 07-logic-list; then
-  $CHECK list shots/07-logic-list.xml 24 "المنطق" || FAILED=$((FAILED + 1))
+  $CHECK list shots/07-logic-list.xml -1 "المنطق" || FAILED=$((FAILED + 1))
   # Row 0 is the dialog title, so row 1 is the first block.
   if $UI taprow shots/07-logic-list.xml 1 >/dev/null 2>&1; then
     sleep 3
@@ -122,7 +122,7 @@ fi
 
 # 3. التخزين: 33 rows, then two block explanations, the first and a later one.
 if category 'التخزين' 09-storage-list; then
-  $CHECK list shots/09-storage-list.xml 33 "التخزين" || FAILED=$((FAILED + 1))
+  $CHECK list shots/09-storage-list.xml -1 "التخزين" || FAILED=$((FAILED + 1))
   if $UI taprow shots/09-storage-list.xml 1 >/dev/null 2>&1; then
     sleep 3
     shot 10-storage-block
