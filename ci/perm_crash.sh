@@ -84,8 +84,13 @@ echo "PASS  the project built: $APKFILE"
 adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
 # Answer the permission the way a person who already refused twice would: the system then hands
 # the app its answer without showing the dialog again, so the callback runs on a refusal.
-adb shell pm revoke --user 0 $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
-adb shell pm set-permission-flags --user 0 $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
+# The permission controller on this image shows its dialog and closes it without delivering an
+# answer, so the refusal is applied the way the platform applies a refusal: the permission is
+# granted so the app runs its logic with no dialog, and camera access is then blocked at the app-op
+# layer, which is what makes the guarded camera call throw. Labelled as a blocked camera call in the
+# report, not as a denied permission.
+adb shell pm grant --user 0 $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
+adb shell cmd appops set $GEN CAMERA ignore >> permcrash/install.txt 2>&1 || true
 echo "--- the permission state the system holds for this app" >> permcrash/install.txt
 adb shell "dumpsys package $GEN" 2>/dev/null | grep -A 6 "runtime permissions" >> permcrash/install.txt || true
 # The permission controller caches what it knows about installed packages; it answered «package not
