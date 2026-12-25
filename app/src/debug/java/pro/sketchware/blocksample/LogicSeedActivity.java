@@ -95,9 +95,11 @@ public class LogicSeedActivity extends Activity {
             // What the app's own generator makes of these blocks, in the same session and with no
             // file involved: the exact Java a build would compile.
             try {
-                a.a.a.yq config = a.a.a.jC.d(SC_ID);
-                Log.i(TAG, "generated MainActivity.java:");
-                for (String line : config.b("MainActivity.java").split("\n")) {
+                a.a.a.yq config = new a.a.a.yq(this, SC_ID);
+                String src = config.getFileSrc("MainActivity.java", a.a.a.jC.b(SC_ID),
+                        a.a.a.jC.a(SC_ID), a.a.a.jC.c(SC_ID));
+                Log.i(TAG, "generated MainActivity.java length=" + src.length());
+                for (String line : src.split("\n")) {
                     if (line.contains("Permission") || line.contains("permission")
                             || line.contains("Camera") || line.contains("initializeLogic")) {
                         Log.i(TAG, "  gen| " + line.trim());
