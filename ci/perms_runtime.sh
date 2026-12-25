@@ -29,7 +29,7 @@ ALLOW='Allow all|Allow limited access|^Allow$|^السماح$|السماح بال
 DENY='عدم السماح|Don.t allow|^Deny$|^رفض$'
 
 has_res() {  # $1 = permission, $2 = attempt
-  adb logcat -d -v brief 2>/dev/null | grep -q "RES $1 #$2"
+  timeout 20 adb logcat -d -v brief 2>/dev/null | grep -q "RES $1 #$2"
 }
 
 # The permission dialog's buttons are picked by their id first. The photos dialog has three, and
@@ -45,12 +45,12 @@ answer_until() {
     tapped=0
     if [ "$want" = "allow" ]; then
       for rid in $ALLOW_IDS; do
-        if $UI taprid "$rid" >/dev/null 2>&1; then tapped=1; break; fi
+        if timeout 25 $UI taprid "$rid" >/dev/null 2>&1; then tapped=1; break; fi
       done
       if [ "$tapped" -eq 0 ]; then $UI tap "$ALLOW" >/dev/null 2>&1 || true; fi
     else
-      if ! $UI taprid permission_deny_button >/dev/null 2>&1; then
-        $UI tap "$DENY" >/dev/null 2>&1 || true
+      if ! timeout 25 $UI taprid permission_deny_button >/dev/null 2>&1; then
+        timeout 25 $UI tap "$DENY" >/dev/null 2>&1 || true
       fi
     fi
     sleep 2
@@ -66,7 +66,7 @@ run_case() {  # $1 = permission, $2 = allow|deny
   adb logcat -c >/dev/null 2>&1 || true
   adb shell am start -W -n $PKG/.MainActivity --es perm "$perm" >/dev/null 2>&1
   sleep 3
-  $UI dump "perms-rt/$tag-dialog.xml" > "perms-rt/$tag-dialog.txt" 2>&1 || true
+  timeout 40 $UI dump "perms-rt/$tag-dialog.xml" > "perms-rt/$tag-dialog.txt" 2>&1 || true
   if [ "$plan" = "allow" ]; then
     answered=$(answer_until allow "$perm" 1)
   else
@@ -74,8 +74,8 @@ run_case() {  # $1 = permission, $2 = allow|deny
     answered=$((answered + $(answer_until deny "$perm" 2)))
   fi
   sleep 5
-  $UI shot "perms-rt/$tag.png" >/dev/null 2>&1 || true
-  adb logcat -d -v brief > "perms-rt/$tag.txt" 2>&1 || true
+  timeout 25 $UI shot "perms-rt/$tag.png" >/dev/null 2>&1 || true
+  timeout 30 adb logcat -d -v brief > "perms-rt/$tag.txt" 2>&1 || true
   reqs=$(grep -c "REQ $perm" "perms-rt/$tag.txt" || true)
   res=$(grep "RES $perm" "perms-rt/$tag.txt" | tail -1 || true)
   touch=$(grep "TOUCH $perm" "perms-rt/$tag.txt" | tail -1 || true)
