@@ -34,6 +34,9 @@ adb logcat -d -v brief > seed/logcat.txt 2>&1 || true
 grep -a 'SEED' seed/logcat.txt | sed -e 's/.*SEED *: *//' > seed/result.txt || true
 cat seed/result.txt
 shot 03-after-seed
+# The project keeps a second copy under bak/; put the same bytes there so either one the app
+# reads on open holds the blocks.
+adb shell "mkdir -p /sdcard/.sketchware/bak/703 && cp /sdcard/.sketchware/data/703/logic /sdcard/.sketchware/bak/703/logic" >> seed/files.txt 2>&1 || true
 # Stop the app so nothing it still holds in memory can be written over the seeded file.
 adb shell am force-stop $PKG || true
 sleep 3

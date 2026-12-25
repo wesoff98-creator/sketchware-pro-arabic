@@ -41,6 +41,24 @@ sleep 5
 adb logcat -d -v brief > permcrash/probe-logcat.txt 2>&1 || true
 grep -a 'LOGICPROBE' permcrash/probe-logcat.txt | sed -e 's/.*LOGICPROBE *: *//' > permcrash/probe.txt || true
 cat permcrash/probe.txt
+# A second reading, taken after the logic editor has been opened once on the same project, so a
+# model that is only filled by the editor can be told apart from one that is read on open.
+$UI tap 'حدث' >/dev/null 2>&1 || true
+sleep 3
+$UI tap 'onCreate' >/dev/null 2>&1 || true
+sleep 5
+adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+sleep 3
+$UI taprid 'android:id/button2' >/dev/null 2>&1 || $UI taprid 'android:id/button1' >/dev/null 2>&1 || true
+sleep 3
+adb logcat -c || true
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.LogicProbeActivity >/dev/null 2>&1 || true
+sleep 5
+adb logcat -d -v brief > permcrash/probe2-logcat.txt 2>&1 || true
+grep -a 'LOGICPROBE' permcrash/probe2-logcat.txt | sed -e 's/.*LOGICPROBE *: *//' > permcrash/probe-after-editor.txt || true
+echo '--- after opening the logic editor once'
+cat permcrash/probe-after-editor.txt
+shot 02b-after-editor
 adb pull /sdcard/.sketchware/data/703/logic permcrash/logic-at-build.bin >> permcrash/build-files.txt 2>&1 || true
 python3 ci/sk_decrypt.py d permcrash/logic-at-build.bin > permcrash/logic-at-build.txt 2>> permcrash/build-files.txt || true
 grep -a -c "addPermission" permcrash/logic-at-build.txt >> permcrash/build-files.txt 2>&1 || true
