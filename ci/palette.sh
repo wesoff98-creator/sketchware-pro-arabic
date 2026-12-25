@@ -132,15 +132,19 @@ adb pull /sdcard/project2.tgz shots/project2.tgz 2>/dev/null || true
 #    editor is left so the app saves, and the saved file is pulled and decrypted. If nothing lands
 #    the dump still shows what the palette looked like, and the step says so instead of guessing.
 shot 13-before-learn-drag
-adb shell input motionevent DOWN 300 1180 || true
-sleep 1
-for y in 1150 1100 1050 1000 950 900 850 800 750 700; do
-  adb shell input motionevent MOVE 300 $y || true
-  sleep 0.3
-done
-adb shell input motionevent UP 300 700 || true
+# A slow swipe is a real press-and-drag for the palette's touch listener; the motionevent sequence
+# and draganddrop both failed before, and the block start point is on the first block, not below it.
+adb shell input swipe 300 1200 300 700 2000 || true
 sleep 3
 shot 14-after-learn-drag
+adb shell input draganddrop 300 1200 300 700 2000 || true
+sleep 3
+shot 14b-after-draganddrop
+# Leave the editor so the app saves its logic file, answering the exit dialog by its button id.
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+$UI taprid 'android:id/button2' >/dev/null 2>&1 || $UI taprid 'android:id/button1' >/dev/null 2>&1 || true
+sleep 4
 SCID=$(adb shell "find /sdcard/.sketchware/data -maxdepth 1 -type d" 2>/dev/null | tr -d '\r' | grep -v "/data$" | head -1 | sed 's#.*/##')
 echo "project id for the logic file: $SCID" > shots/logic-learn.txt
 adb shell "ls -la /sdcard/.sketchware/data/$SCID" >> shots/logic-learn.txt 2>&1 || true
