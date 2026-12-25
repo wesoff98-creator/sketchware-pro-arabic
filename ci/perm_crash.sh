@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Watches what an app built by Sketchware does when the permission it asked for is denied.
+#
+# The project dropped by ci/make_calculator_template.py as 703 carries the permission block and a
+# call that opens the camera. This script opens it, builds it with the app's own compiler, installs
+# the result, starts it, answers the permission dialog with «deny» twice, and keeps the logcat slice
+# and a frame. A crash is a FATAL EXCEPTION line for the generated package; that line is the finding.
+set -u
+mkdir -p permcrash
+UI="python3 ci/ui.py"
+PKG=pro.sketchware
+ACT=pro.sketchware.activities.main.activities.MainActivity
+GEN=com.my.permsample
+shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "permcrash/$1.png"; $UI dump "permcrash/$1.xml" > "permcrash/$1.txt" 2>&1 || true; }
+
+adb shell settings put global window_animation_scale 0 || true
+adb shell settings put global transition_animation_scale 0 || true
+adb shell settings put global animator_duration_scale 0 || true
+adb install -r apk/*.apk
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb shell am force-stop $PKG || true
+adb push tmpl-files/. /sdcard/.sketchware/ || true
+adb shell am start -W -n $PKG/$ACT
+sleep 8
+shot 01-home
+$UI tap 'تمام، يلا نبدأ' >/dev/null 2>&1 || true
+sleep 2
+
+# Open the permission project by its Arabic name.
+$UI tap 'مشروع صلاحية' || $UI tapin 'projects_list' || true
+sleep 6
+$UI tap 'لأ' >/dev/null 2>&1 || true
+sleep 2
+shot 02-project-opened
+
+# Build it the way a person does: the design editor's run button.
+adb logcat -c || true
+$UI tap 'تشغيل' >/dev/null 2>&1 || true
+sleep 8
+shot 03-build-confirm
+$UI tap 'كمّل' >/dev/null 2>&1 || true
+sleep 120
+shot 04-build-done
+adb shell "ls -R /sdcard/.sketchware/mysc/703" > permcrash/build-files.txt 2>&1 || true
+adb pull "/storage/emulated/0/.sketchware/mysc/703/bin" permcrash/apk-out 2>/dev/null || true
+
+APKFILE=$(ls permcrash/apk-out/*.apk 2>/dev/null | head -1)
+if [ -z "$APKFILE" ]; then
+  echo "FAIL  the project did not build, so nothing could be run"
+  adb logcat -d -v brief > permcrash/logcat.txt 2>&1 || true
+  grep -a -i -e 'BUILD FAILED' -e 'error:' permcrash/logcat.txt | head -20
+  exit 1
+fi
+echo "PASS  the project built: $APKFILE"
+
+adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
+adb logcat -c || true
+adb shell am start -W -n $GEN/.MainActivity > permcrash/start.txt 2>&1 || true
+sleep 5
+shot 05-permission-dialog
+# Deny twice: the second refusal makes the permission permanently denied on Android 11+.
+for _ in 1 2; do
+  $UI tap 'عدم السماح|Don.t allow' >/dev/null 2>&1 || true
+  sleep 3
+done
+sleep 5
+shot 06-after-deny
+adb logcat -d -v brief > permcrash/logcat.txt 2>&1 || true
+adb shell dumpsys activity processes > permcrash/processes.txt 2>&1 || true
+
+FATAL=$(grep -a -c "FATAL EXCEPTION" permcrash/logcat.txt || true)
+if [ "${FATAL:-0}" -gt 0 ]; then
+  echo "OBSERVED  the generated app crashed after the refusal:"
+  grep -a -A 12 "FATAL EXCEPTION" permcrash/logcat.txt | head -20 | tee permcrash/fatal.txt
+  exit 0
+fi
+echo "OBSERVED  the generated app survived the refusal"
+grep -a -e "PERM" -e "$GEN" permcrash/logcat.txt | tail -20 | tee permcrash/survived.txt
+exit 0

@@ -210,4 +210,52 @@ os.makedirs(os.path.join(OUT, "resources/icons/%s" % EMPTY_ID), exist_ok=True)
 with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % EMPTY_ID), "wb") as out:
     out.write(f.read())
 
+# A fifth project, built to answer one question: what does an app made by Sketchware do when the
+# permission it asked for is denied? It carries the permission block and a call that opens the
+# camera, so the generated code asks first and then touches the guarded resource regardless.
+PERM_ID = "703"
+perm_project = dict(project)
+perm_project["sc_id"] = PERM_ID
+perm_project["my_ws_name"] = "مشروع صلاحية"
+perm_project["my_app_name"] = "مشروع صلاحية"
+perm_project["my_sc_pkg_name"] = "com.my.permsample"
+perm_logic = {
+    "main.xml": {
+        "onCreate_onCreate": [
+            {
+                "color": -1, "id": "b1", "nextBlock": 1, "opCode": "addPermission",
+                "parameters": ["CAMERA"], "spec": "", "subStack1": -1, "subStack2": -1,
+                "type": " ", "typeName": "",
+            },
+            {
+                "color": -1, "id": "b2", "nextBlock": -1, "opCode": "addSourceDirectly",
+                "parameters": ["android.hardware.Camera.open();"], "spec": "",
+                "subStack1": -1, "subStack2": -1, "type": " ", "typeName": "",
+            },
+        ]
+    }
+}
+perm_view = "@main.xml\n" + json.dumps(screens[SCREEN][0], ensure_ascii=False, separators=(",", ":")) + "\n"
+perm_list = "@activity\n" + json.dumps({
+    "fileName": SCREEN,
+    "fileType": 0,
+    "keyboardSetting": 0,
+    "options": 1,
+    "orientation": 0,
+    "theme": -1,
+}, separators=(",", ":")) + "\n@customview\n"
+write("mysc/list/%s/project" % PERM_ID, json.dumps(perm_project, ensure_ascii=False, separators=(",", ":")))
+write("data/%s/view" % PERM_ID, perm_view)
+write("bak/%s/view" % PERM_ID, perm_view)
+write("data/%s/logic" % PERM_ID, json.dumps(perm_logic, ensure_ascii=False, separators=(",", ":")))
+write("bak/%s/logic" % PERM_ID, json.dumps(perm_logic, ensure_ascii=False, separators=(",", ":")))
+write("data/%s/file" % PERM_ID, perm_list)
+write("bak/%s/file" % PERM_ID, perm_list)
+os.makedirs(os.path.join(OUT, "data/%s" % PERM_ID), exist_ok=True)
+open(os.path.join(OUT, "data/%s/project_config" % PERM_ID), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
+open(os.path.join(OUT, "data/%s/permission" % PERM_ID), "w").write("")
+os.makedirs(os.path.join(OUT, "resources/icons/%s" % PERM_ID), exist_ok=True)
+with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % PERM_ID), "wb") as out:
+    out.write(f.read())
+
 print("written to", OUT)
