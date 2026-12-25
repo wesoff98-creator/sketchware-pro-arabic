@@ -76,6 +76,9 @@ APKFILE=$(ls permcrash/apk-out/*.apk 2>/dev/null | head -1)
 if [ -z "$APKFILE" ]; then
   echo "FAIL  the project did not build, so nothing could be run"
   adb logcat -d -v brief > permcrash/logcat.txt 2>&1 || true
+# The crash buffer keeps the FATAL line even after the app is gone.
+adb logcat -d -b crash -v brief > permcrash/crash-buffer.txt 2>&1 || true
+grep -a -A 20 "FATAL EXCEPTION" permcrash/crash-buffer.txt | head -30 || true
   grep -a -i -e 'BUILD FAILED' -e 'error:' permcrash/logcat.txt | head -20
   exit 1
 fi

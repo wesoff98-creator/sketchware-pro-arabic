@@ -488,6 +488,12 @@ public class Jx {
             sb.append("public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {").append(EOL);
             sb.append("super.onRequestPermissionsResult(requestCode, permissions, grantResults);").append(EOL);
             sb.append("if (requestCode == 1000) {").append(EOL);
+            // The answer decides whether a guarded call can run, so read it and say what it was
+            // instead of running the app's logic as if everything had been allowed.
+            sb.append("for (int _i = 0; _i < permissions.length; _i++) {").append(EOL);
+            sb.append("boolean _granted = _i < grantResults.length && grantResults[_i] == android.content.pm.PackageManager.PERMISSION_GRANTED;").append(EOL);
+            sb.append("android.util.Log.i(\"Sketchware\", \"permission \" + permissions[_i] + (_granted ? \" granted\" : \" refused\"));").append(EOL);
+            sb.append("}").append(EOL);
             sb.append("initializeLogic(null);").append(EOL);
             sb.append("}").append(EOL);
             sb.append("}").append(EOL);

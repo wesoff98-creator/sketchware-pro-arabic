@@ -22,6 +22,11 @@ import mod.pranav.viewbinding.ViewBindingBuilder;
 
 public class Fx {
 
+    /** A statement that declares a variable cannot be wrapped in a block of its own. */
+    private static final java.util.regex.Pattern DECLARES_A_VARIABLE = java.util.regex.Pattern.compile(
+            "(^|[;{}])\\s*(final\\s+)?[A-Za-z_$][\\w$.<>\\[\\], ]*\\s+[A-Za-z_$][\\w$]*\\s*=");
+
+
     private static final Pattern PARAM_PATTERN = Pattern.compile("%m(?!\\.[\\w]+)");
     public final boolean isViewBindingEnabled;
     private final ArrayList<String> viewParamsTypes = new ArrayList<>(List.of(
@@ -481,7 +486,20 @@ public class Fx {
                 break;
             case "addSourceDirectly":
                 String asd = bean.parameters.get(0);
-                opcode = (asd != null) ? asd : opcode;
+                if (asd == null) {
+                    break;
+                }
+                // A refused runtime permission surfaces as a SecurityException at the call that
+                // needed it. Log that and keep the app alive instead of dying on the answer the
+                // person just gave. A snippet that declares a variable keeps its own scope, so it
+                // is left exactly as written.
+                if (DECLARES_A_VARIABLE.matcher(asd).find()) {
+                    opcode = asd;
+                } else {
+                    opcode = "try {" + EOL + asd + EOL + "} catch (SecurityException _e) {" + EOL
+                            + "android.util.Log.e(\"Sketchware\", \"permission refused: \" + _e.getMessage());"
+                            + EOL + "}";
+                }
                 break;
             case "strToMap":
                 opcode = String.format("%s = new Gson().fromJson(%s, new TypeToken<HashMap<String, Object>>(){}.getType());", params.get(1), params.get(0));
