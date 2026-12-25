@@ -239,7 +239,7 @@ jobs:
           script: |
             bash ci/perms.sh; state=$?
             bash ci/perms_runtime.sh; runtime=$?
-            test $state -eq 0 -a $runtime -eq 0
+            [ "$state" -eq 0 ] && [ "$runtime" -eq 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -469,7 +469,7 @@ jobs:
             bash ci/template.sh; state=$?
             bash ci/seed_logic.sh; seeded=$?
             bash ci/perm_crash.sh; crash=$?
-            test $state -eq 0 -a $seeded -eq 0 -a $crash -eq 0
+            [ "$state" -eq 0 ] && [ "$seeded" -eq 0 ] && [ "$crash" -eq 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
