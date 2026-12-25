@@ -4,8 +4,8 @@
 set -x
 mkdir -p tmpl
 adb install -r apk/*.apk
-adb shell appops set pro.sketchware MANAGE_EXTERNAL_STORAGE allow || true
-PKG=pro.sketchware
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
+PKG=$(adb shell pm list packages | tr -d '\r' | sed 's/^package://' | grep -i 'sketchware' | head -1)
 ACT=pro.sketchware.activities.main.activities.MainActivity
 UI="python3 ci/ui.py"
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "tmpl/$1.png"; $UI dump "tmpl/$1.xml" > "tmpl/$1.txt" 2>&1 || true; }
@@ -67,7 +67,7 @@ shot 09-build-log
 adb shell "ls -R /sdcard/.sketchware/data/700" > tmpl/project-files.txt 2>&1 || true
 # The build writes the APK to mysc/<id>/bin. Install it with adb so the proof does not depend on
 # the emulator's install-unknown-apps prompt, then start it and keep the screen.
-adb shell appops set pro.sketchware REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
+adb shell appops set $PKG REQUEST_INSTALL_PACKAGES allow >/dev/null 2>&1 || true
 adb pull "/storage/emulated/0/.sketchware/mysc/700/bin" tmpl/apk-out 2>/dev/null || true
 python3 - <<'PY' > tmpl/screens-check.txt 2>&1 || true
 import glob, zipfile
@@ -96,8 +96,8 @@ adb shell "ls -l /sdcard/.sketchware/resources/icons/700" > tmpl/icons-pushed.tx
 adb shell am force-stop com.my.calculator || true
 adb shell input keyevent KEYCODE_HOME || true
 sleep 2
-adb shell am force-stop pro.sketchware || true
-adb shell am start -W -n pro.sketchware/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
+adb shell am force-stop $PKG || true
+adb shell am start -W -n $PKG/pro.sketchware.activities.main.activities.MainActivity >/dev/null 2>&1 || true
 sleep 6
 # The second project sits below the first on the project list, so scroll before tapping it.
 adb shell input swipe 540 1700 540 700 300 || true
@@ -133,14 +133,14 @@ adb pull /sdcard/.sketchware/data/700/permission tmpl/live-permission.txt 2>/dev
 adb pull /sdcard/.sketchware/data/700/logic tmpl/live-logic.bin 2>/dev/null || true
 adb pull /sdcard/.sketchware/bak/700/view tmpl/bak-view.bin 2>/dev/null || true
 # Log what the app itself reads from the design file, from inside the app.
-adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.ProjectFormatDumpActivity >/dev/null 2>&1 || true
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.ProjectFormatDumpActivity >/dev/null 2>&1 || true
 sleep 5
 adb logcat -d -v threadtime > tmpl/logcat.txt || true
 grep -i 'PROBE\|ProjectFormatDump' tmpl/logcat.txt > tmpl/probe.txt || true
 # The project is open now, so the app's project data holds it. Save a block with two known values
 # through that data and read the encrypted logic file back, decrypted, inside the app.
 adb logcat -c || true
-adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
 sleep 8
 adb logcat -d -v brief > tmpl/file-layer-log.txt || true
 grep -a -e 'file-layer' -e 'probe ' tmpl/file-layer-log.txt | tee tmpl/file-layer.txt || true

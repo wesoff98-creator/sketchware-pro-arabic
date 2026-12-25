@@ -14,7 +14,7 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 
 adb install -r apk/*.apk
-PKG=pro.sketchware
+PKG=$(adb shell pm list packages | tr -d '\r' | sed 's/^package://' | grep -i 'sketchware' | head -1)
 ACT=pro.sketchware.activities.main.activities.MainActivity
 
 # Storage gate, granted the way an Android 11+ user would.

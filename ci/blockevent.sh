@@ -5,14 +5,14 @@
 set -x
 mkdir -p ev
 adb install -r apk/*.apk
-adb shell appops set pro.sketchware MANAGE_EXTERNAL_STORAGE allow || true
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb push tmpl-files/. /sdcard/.sketchware/ || true
 adb shell "mkdir -p /sdcard/.sketchware/resources/images/700 /sdcard/.sketchware/resources/sounds/700 /sdcard/.sketchware/resources/fonts/700" || true
 UI="python3 ci/ui.py"
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "ev/$1.png"; $UI dump "ev/$1.xml" > "ev/$1.txt" 2>&1 || true; }
-adb shell am force-stop pro.sketchware || true
+adb shell am force-stop $PKG || true
 # The editor activity is not exported, so a debug launcher inside the app opens it.
-adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.EventEditorLauncherActivity \
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.EventEditorLauncherActivity \
   --es sc_id 700 --es id textview1 --es event initializeLogic --es event_text "عند إنشاء الشاشة" || true
 sleep 10
 shot 01-event-editor
@@ -47,9 +47,9 @@ ls -la ev/logic.bin 2>/dev/null || true
 
 # The on-disk path: a block with two known values is saved through the app's own project data and
 # the encrypted logic file is read back and decrypted inside the app.
-adb shell am force-stop pro.sketchware || true
+adb shell am force-stop $PKG || true
 adb logcat -c || true
-adb shell am start -W -n pro.sketchware/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.BindingTestActivity >/dev/null 2>&1 || true
 sleep 8
 adb logcat -d -v brief > ev/file-layer-log.txt || true
 grep -a 'file-layer' ev/file-layer-log.txt | tee ev/file-layer.txt || true

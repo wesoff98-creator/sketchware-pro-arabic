@@ -10,7 +10,7 @@
 set -x
 mkdir -p rs
 UI="python3 ci/ui.py"
-PKG=pro.sketchware
+PKG=$(adb shell pm list packages | tr -d '\r' | sed 's/^package://' | grep -i 'sketchware' | head -1)
 ACT=pro.sketchware.activities.main.activities.MainActivity
 K=$(printf 'sketchwaresecure' | xxd -p)
 shot() { $UI dismiss >/dev/null 2>&1 || true; $UI shot "rs/$1.png"; $UI dump "rs/$1.xml" > "rs/$1.txt" 2>&1 || true; }
