@@ -26,5 +26,9 @@
             android:name=".blocksample.LogicSeedActivity"
             android:exported="true"
             android:label="LogicSeed" />
+        <activity
+            android:name=".blocksample.LogicProbeActivity"
+            android:exported="true"
+            android:label="LogicProbe" />
     </application>
 </manifest>

@@ -35,6 +35,12 @@ sleep 2
 shot 02-project-opened
 # What the app is holding for this project when it is opened fresh: the logic file it reads must
 # still be the one the seed wrote, or the build would compile a project with no blocks.
+adb logcat -c || true
+adb shell am start -W -n $PKG/pro.sketchware.blocksample.LogicProbeActivity >/dev/null 2>&1 || true
+sleep 5
+adb logcat -d -v brief > permcrash/probe-logcat.txt 2>&1 || true
+grep -a 'LOGICPROBE' permcrash/probe-logcat.txt | sed -e 's/.*LOGICPROBE *: *//' > permcrash/probe.txt || true
+cat permcrash/probe.txt
 adb pull /sdcard/.sketchware/data/703/logic permcrash/logic-at-build.bin >> permcrash/build-files.txt 2>&1 || true
 python3 ci/sk_decrypt.py d permcrash/logic-at-build.bin > permcrash/logic-at-build.txt 2>> permcrash/build-files.txt || true
 grep -a -c "addPermission" permcrash/logic-at-build.txt >> permcrash/build-files.txt 2>&1 || true
