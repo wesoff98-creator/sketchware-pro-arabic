@@ -62,6 +62,13 @@ for i in $(seq 1 18); do
   fi
 done
 shot 04-build-done
+# The app writes its own compile log; it says why a build produced nothing.
+adb pull /sdcard/.sketchware/data/703/compile_log permcrash/compile-log.txt >/dev/null 2>&1 || true
+if [ -s permcrash/compile-log.txt ]; then
+  echo "--- the app's own compile log"
+  tail -40 permcrash/compile-log.txt
+fi
+adb shell "ls -R /sdcard/.sketchware/mysc/703/bin" >> permcrash/build-files.txt 2>&1 || true
 adb shell "ls -R /sdcard/.sketchware/mysc/703" > permcrash/build-files.txt 2>&1 || true
 adb pull "/storage/emulated/0/.sketchware/mysc/703/bin" permcrash/apk-out 2>/dev/null || true
 
