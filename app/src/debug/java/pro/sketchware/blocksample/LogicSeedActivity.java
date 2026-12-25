@@ -6,6 +6,8 @@ import android.util.Log;
 
 import com.besome.sketch.beans.BlockBean;
 
+import java.io.File;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -13,12 +15,12 @@ import pro.sketchware.utility.LanguageManager;
 
 /**
  * Debug-only. Puts two blocks into a ready-made project through the app's own project data and
- * saves them the way the logic editor saves, so the project's logic file is written by the app
- * itself and not reconstructed outside it.
+ * finds the call that makes the app write its logic file, so the file is the app's own output.
  *
- * <p>The blocks are the ones that ask for the camera and then open it: a permission block followed
- * by a call to the camera. Nothing here writes the file directly; it only asks the app to save, and
- * then reads back what the app wrote.
+ * <p>The blocks are the camera permission block and a call that opens the camera. This activity
+ * never writes the file itself: it hands the blocks to the project data, reads them back to prove
+ * the model took them, then calls the project data's own save candidates one at a time and reports
+ * the file after each one.
  */
 public class LogicSeedActivity extends Activity {
 
@@ -31,6 +33,8 @@ public class LogicSeedActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LanguageManager.applyLanguage(this);
+        File file = new File(android.os.Environment.getExternalStorageDirectory(),
+                ".sketchware/data/" + SC_ID + "/logic");
         try {
             a.a.a.eC data = a.a.a.jC.a(SC_ID);
             ArrayList<BlockBean> blocks = new ArrayList<>();
@@ -56,17 +60,41 @@ public class LogicSeedActivity extends Activity {
             blocks.add(open);
 
             data.a(JAVA_NAME, EVENT, blocks);
-            data.k();
-            data.a();
+            ArrayList<BlockBean> readBack = data.a(JAVA_NAME, EVENT);
+            Log.i(TAG, "model read-back size=" + (readBack == null ? -1 : readBack.size())
+                    + " file before=" + file.length());
 
-            java.io.File file = new java.io.File(android.os.Environment.getExternalStorageDirectory(),
-                    ".sketchware/data/" + SC_ID + "/logic");
-            byte[] raw = new byte[(int) file.length()];
-            java.io.FileInputStream in = new java.io.FileInputStream(file);
-            int read = in.read(raw);
-            in.close();
-            String plain = decrypt(raw);
-            Log.i(TAG, "saved bytes=" + read + " hasCameraPermissionBlock=" + plain.contains("addPermission")
+            // The project data's own save candidates, in the order that cannot lose the blocks:
+            // a() and j() first, k() last. The file is read after each one, so the log says which
+            // call wrote it even if a later call removes it again.
+            for (String name : new String[]{"a", "j", "k"}) {
+                Method target = null;
+                for (Method m : data.getClass().getDeclaredMethods()) {
+                    if (m.getName().equals(name) && m.getParameterCount() == 0
+                            && m.getReturnType() == void.class) {
+                        target = m;
+                        break;
+                    }
+                }
+                if (target == null) {
+                    Log.i(TAG, "call " + name + "() not found");
+                    continue;
+                }
+                try {
+                    target.setAccessible(true);
+                    target.invoke(data);
+                } catch (Throwable t) {
+                    Log.i(TAG, "call " + name + "() threw " + t.getCause());
+                }
+                String plain = decrypt(read(file));
+                Log.i(TAG, "after " + name + "() bytes=" + file.length()
+                        + " hasPermissionBlock=" + plain.contains("addPermission")
+                        + " hasCameraCall=" + plain.contains("Camera.open"));
+            }
+
+            String plain = decrypt(read(file));
+            Log.i(TAG, "saved bytes=" + file.length()
+                    + " hasCameraPermissionBlock=" + plain.contains("addPermission")
                     + " hasCameraCall=" + plain.contains("Camera.open"));
             Log.i(TAG, "plain=" + plain.substring(0, Math.min(900, plain.length())));
         } catch (Throwable t) {
@@ -75,11 +103,23 @@ public class LogicSeedActivity extends Activity {
         finish();
     }
 
-    private String decrypt(byte[] data) throws Exception {
-        javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
-        byte[] key = "sketchwaresecure".getBytes("UTF-8");
-        cipher.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(key, "AES"),
-                new javax.crypto.spec.IvParameterSpec(key));
-        return new String(cipher.doFinal(data), "UTF-8");
+    private byte[] read(File file) throws Exception {
+        byte[] raw = new byte[(int) file.length()];
+        java.io.FileInputStream in = new java.io.FileInputStream(file);
+        int read = in.read(raw);
+        in.close();
+        return read == raw.length ? raw : Arrays.copyOf(raw, Math.max(read, 0));
+    }
+
+    private String decrypt(byte[] data) {
+        try {
+            javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+            byte[] key = "sketchwaresecure".getBytes("UTF-8");
+            cipher.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(key, "AES"),
+                    new javax.crypto.spec.IvParameterSpec(key));
+            return new String(cipher.doFinal(data), "UTF-8");
+        } catch (Throwable t) {
+            return "";
+        }
     }
 }
