@@ -117,7 +117,9 @@ shot 05-permission-dialog
 echo "focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)" >> permcrash/start.txt
 # The dialog is the system's own screen; answer it by its button id, never by text.
 for _ in 1 2; do
-  $UI taprid 'permission_deny_button' >/dev/null 2>&1 || $UI taprid 'android:id/button2' >/dev/null 2>&1 || true
+  $UI taprid 'permission_deny_and_dont_ask_again_button' >/dev/null 2>&1 \
+    || $UI taprid 'permission_deny_button' >/dev/null 2>&1 \
+    || $UI taprid 'android:id/button2' >/dev/null 2>&1 || true
   sleep 3
 done
 sleep 5
