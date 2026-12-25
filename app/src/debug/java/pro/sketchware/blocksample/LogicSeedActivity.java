@@ -44,7 +44,7 @@ public class LogicSeedActivity extends Activity {
             permission.opCode = "addPermission";
             permission.type = " ";
             permission.typeName = "";
-            permission.spec = "";
+            permission.spec = "بلوك أوامر الأذونات: ضيف %m.Permission";
             permission.parameters = new ArrayList<>(Arrays.asList("CAMERA"));
             permission.nextBlock = 1;
             blocks.add(permission);
@@ -54,7 +54,7 @@ public class LogicSeedActivity extends Activity {
             open.opCode = "addSourceDirectly";
             open.type = " ";
             open.typeName = "";
-            open.spec = "";
+            open.spec = "ضيف كود مباشر %s.inputOnly";
             open.parameters = new ArrayList<>(Arrays.asList("android.hardware.Camera.open();"));
             open.nextBlock = -1;
             blocks.add(open);
