@@ -238,7 +238,10 @@ write("data/%s/file" % PERM_ID, perm_list)
 write("bak/%s/file" % PERM_ID, perm_list)
 os.makedirs(os.path.join(OUT, "data/%s" % PERM_ID), exist_ok=True)
 open(os.path.join(OUT, "data/%s/project_config" % PERM_ID), "w").write('{"enable_viewbinding":"false","xml_command":"true"}')
-open(os.path.join(OUT, "data/%s/permission" % PERM_ID), "w").write("")
+# The manifest's uses-permission entries come from the project's own permission list, which the
+# app's permission screen writes as a JSON array of strings. The block only asks at runtime.
+open(os.path.join(OUT, "data/%s/permission" % PERM_ID), "w").write(
+    json.dumps(["android.permission.CAMERA"]))
 os.makedirs(os.path.join(OUT, "resources/icons/%s" % PERM_ID), exist_ok=True)
 with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % PERM_ID), "wb") as out:
     out.write(f.read())
