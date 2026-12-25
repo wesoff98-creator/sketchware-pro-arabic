@@ -84,8 +84,10 @@ echo "PASS  the project built: $APKFILE"
 adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
 # Answer the permission the way a person who already refused twice would: the system then hands
 # the app its answer without showing the dialog again, so the callback runs on a refusal.
-adb shell pm revoke $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
-adb shell pm set-permission-flags $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
+adb shell pm revoke --user 0 $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
+adb shell pm set-permission-flags --user 0 $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
+echo "--- the permission state the system holds for this app" >> permcrash/install.txt
+adb shell "dumpsys package $GEN" 2>/dev/null | grep -A 6 "runtime permissions" >> permcrash/install.txt || true
 # The permission controller caches what it knows about installed packages; it answered «package not
 # found» for an app that had just been installed, and closed the dialog without an answer. Restart
 # it before the app asks.
