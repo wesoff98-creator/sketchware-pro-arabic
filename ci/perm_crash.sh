@@ -103,7 +103,15 @@ adb shell "dumpsys package $GEN" 2>/dev/null | grep -A 6 "runtime permissions" >
 adb shell am force-stop com.google.android.permissioncontroller || true
 sleep 2
 adb logcat -c || true
-adb shell am start -W -n $GEN/.MainActivity > permcrash/start.txt 2>&1 || true
+# Launch it the way a person does, from its launcher icon, and then a second time: the second
+# launch is the state after a refusal.
+adb shell monkey -p $GEN -c android.intent.category.LAUNCHER 1 > permcrash/start.txt 2>&1 || true
+sleep 4
+adb logcat -d -v brief > permcrash/logcat-launch1.txt 2>&1 || true
+adb shell am force-stop $GEN || true
+sleep 2
+adb logcat -c || true
+adb shell monkey -p $GEN -c android.intent.category.LAUNCHER 1 >> permcrash/start.txt 2>&1 || true
 sleep 3
 shot 05-permission-dialog
 echo "focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)" >> permcrash/start.txt
