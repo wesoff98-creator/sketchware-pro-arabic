@@ -241,7 +241,7 @@ open(os.path.join(OUT, "data/%s/project_config" % PERM_ID), "w").write('{"enable
 # The manifest's uses-permission entries come from the project's own permission list, which the
 # app's permission screen writes as a JSON array of strings. The block only asks at runtime.
 open(os.path.join(OUT, "data/%s/permission" % PERM_ID), "w").write(
-    json.dumps(["android.permission.ACCESS_FINE_LOCATION"]))
+    json.dumps(["android.permission.READ_CONTACTS"]))
 os.makedirs(os.path.join(OUT, "resources/icons/%s" % PERM_ID), exist_ok=True)
 with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/icon.png" % PERM_ID), "wb") as out:
     out.write(f.read())
