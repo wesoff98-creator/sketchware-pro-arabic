@@ -10,7 +10,7 @@
     <string name="common_word_component">مكوّن</string>
     <string name="common_word_continue">متابعة</string>
     <string name="common_word_create">إنشاء</string>
-    <string name="common_word_custom_view">Custom View</string>
+    <string name="common_word_custom_view">عرض مخصص</string>
     <string name="common_word_delete">حذف</string>
     <string name="common_word_deleted">تم الحذف!</string>
     <string name="common_word_dismiss">تجاهل</string>
@@ -26,7 +26,7 @@
     <string name="common_word_image">صورة</string>
     <string name="common_word_import">استيراد</string>
     <string name="common_word_import_count">استيراد %s عنصر</string>
-    <string name="common_word_moreblock">More Block</string>
+    <string name="common_word_moreblock">بلوك مخصص</string>
     <string name="common_word_next">التالي</string>
     <string name="common_word_no">لأ</string>
     <string name="common_word_ok">موافق</string>

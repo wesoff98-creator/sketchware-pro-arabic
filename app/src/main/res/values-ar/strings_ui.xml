@@ -253,7 +253,7 @@
     <string name="extra_menu_select_cloud_message">اختار مكوّن CloudMessage</string>
     <string name="extra_menu_select_component">اختار مكوّن</string>
     <string name="extra_menu_select_custom_variable">اختار متغير مخصص</string>
-    <string name="extra_menu_select_custom_view">اختار Custom View</string>
+    <string name="extra_menu_select_custom_view">اختار عرض مخصص</string>
     <string name="extra_menu_select_firebase_google">اختار مكوّن FirebaseGoogle</string>
     <string name="extra_menu_select_firebase_phone">اختار مكوّن FirebasePhone</string>
     <string name="extra_menu_select_fragment_adapter">اختار مكوّن FragmentAdapter</string>
@@ -402,7 +402,7 @@
     <string name="material3_library_item_material3_description">تصميم Material حديث بثيم ديناميكي متكيّف</string>
     <string name="material3_library_item_off">مقفول</string>
     <string name="material3_library_item_on">مفتوح</string>
-    <string name="moreblock_importer_select_more_block">اختار More Block</string>
+    <string name="moreblock_importer_select_more_block">اختار بلوك مخصص</string>
     <string name="new_key_store_export_path">مسار التصدير: %1$s</string>
     <string name="palette_add_custom_list">إضافة قائمة مخصصة</string>
     <string name="palette_add_custom_variable">إضافة متغير مخصص</string>
@@ -455,7 +455,7 @@
     <string name="show_block_collection_couldnt_save_image">تعذّر حفظ الصورة</string>
     <string name="show_block_collection_save_image">حفظ الصورة</string>
     <string name="show_block_collection_saved_block_image_to">تم حفظ الصورة في /Internal storage/sketchware/saved_block/%1$s.png!</string>
-    <string name="show_more_block_collection_cant_open_corrupt_more_block">مش ممكن نفتح More Block تالف</string>
+    <string name="show_more_block_collection_cant_open_corrupt_more_block">مش ممكن نفتح بلوك مخصص تالف</string>
     <string name="sound_playing_failed_to_play_sound">تعذّر تشغيل الصوت: %1$s</string>
     <string name="src_viewer_apply">تطبيق</string>
     <string name="storage_app_cache">كاش التطبيق</string>
