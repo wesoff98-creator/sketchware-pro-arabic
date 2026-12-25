@@ -161,9 +161,9 @@
     <string name="common_word_top">top</string>
     <string name="common_word_bottom">bottom</string>
     <string name="common_word_enable_material3">فعّل Material3</string>
-    <string name="common_word_daynight">DayNight</string>
+    <string name="common_word_daynight">نهاري وليلي</string>
     <string name="common_word_filter">فلتر</string>
-    <string name="common_word_main">main</string>
+    <string name="common_word_main">رئيسي</string>
     <string name="common_word_edit_block">تعديل البلوك</string>
     <string name="common_word_type_name">اسم النوع</string>
     <string name="common_word_design">التصميم</string>
@@ -177,7 +177,7 @@
     <string name="common_word_export_aab">تصدير AAB</string>
     <string name="common_word_style">نمط</string>
     <string name="common_word_outlined">بحدود</string>
-    <string name="common_word_baseline">Baseline</string>
+    <string name="common_word_baseline">خط الأساس</string>
     <string name="common_word_round">دائري</string>
     <string name="common_word_sharp">حاد</string>
     <string name="common_word_two_tone">لونين</string>
@@ -218,13 +218,13 @@
     <string name="common_word_full_mode">الوضع الكامل</string>
     <string name="common_word_replace_all">استبدال الكل</string>
     <string name="common_word_palette_name">اسم اللوحة</string>
-    <string name="common_word_fab">fab</string>
+    <string name="common_word_fab">زر عائم</string>
     <string name="common_word_save_changes">حفظ التغييرات</string>
     <string name="common_word_confirm_delete">تأكيد الحذف</string>
     <string name="common_word_toolbar">شريط الأدوات</string>
-    <string name="common_word_spinner">Spinner</string>
-    <string name="common_word_mapview">MapView</string>
-    <string name="common_word_webview">WebView</string>
+    <string name="common_word_spinner">قائمة منسدلة</string>
+    <string name="common_word_mapview">خريطة</string>
+    <string name="common_word_webview">متصفح داخلي</string>
     <string name="common_word_tab_1">تبويب 1</string>
     <string name="common_word_tab_2">تبويب 2</string>
     <string name="common_word_tab_3">تبويب 3</string>
@@ -250,7 +250,7 @@
     <string name="common_word_backup_options">خيارات النسخ الاحتياطي</string>
     <string name="common_word_please_wait">استنى شوية</string>
     <string name="common_word_restored_successfully">تم الاسترجاع بنجاح</string>
-    <string name="common_word_android">android</string>
+    <string name="common_word_android">أندرويد</string>
     <string name="common_word_name">name</string>
     <string name="common_word_edit_value">تعديل القيمة</string>
     <string name="common_word_permission">permission</string>
@@ -271,7 +271,7 @@
     <string name="common_word_app_settings">إعدادات التطبيق</string>
     <string name="common_word_reset_permissions">إعادة ضبط الأذونات</string>
     <string name="common_word_u">U</string>
-    <string name="common_word_viewpager">ViewPager</string>
+    <string name="common_word_viewpager">عارض صفحات</string>
     <string name="common_word_confirm_download">تأكيد التنزيل</string>
     <string name="common_word_actions">الإجراءات</string>
     <string name="common_word_custom_activities">شاشات مخصصة</string>
