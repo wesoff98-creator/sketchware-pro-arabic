@@ -37,24 +37,12 @@ $UI tap 'ok_button' || $UI tap 'إنشاء|Create' || true
 sleep 14
 dump 04-project-opened
 
-# The project's own tabs. The event tab is reached by its resource id, the way the palette proof
-# does it, because the tab labels also appear inside the panel and a text tap lands on the wrong one.
-$UI tap 'property_group_design|تصميم' >/dev/null 2>&1 || true
-sleep 3
-dump 05-tab-design
-$UI tap 'property_group_event|حدث' >/dev/null 2>&1 || true
+# The event tab, then the logic editor, then the library: the same route the palette and library
+# proofs use, because it is the one that reaches those screens every time. The design tab was
+# already captured in 04.
+$UI tap 'حدث|property_group_event' >/dev/null 2>&1 || true
 sleep 3
 dump 05-tab-event
-$UI tap 'property_group_component|مكوّن' >/dev/null 2>&1 || true
-sleep 3
-dump 05-tab-component
-$UI tap 'property_group_resource|الموارد' >/dev/null 2>&1 || true
-sleep 3
-dump 05-tab-resource
-
-# The logic editor, and the library from it
-$UI tap 'property_group_event|حدث' >/dev/null 2>&1 || true
-sleep 2
 $UI tap 'onCreate' || $UI tapin 'event_list' || true
 sleep 6
 dump 06-logic-editor
@@ -73,8 +61,10 @@ sleep 2
 # which otherwise sits on top of every later tap, so it is answered by name and the result checked.
 adb shell input keyevent KEYCODE_BACK || true
 sleep 3
-$UI tap 'خروج|Exit|حفظ وخروج' >/dev/null 2>&1 || true
-sleep 3
+# By id, not by text: «خروج» is a substring of the dialog's own title «الخروج من المشروع», and a
+# text tap lands on the title and does nothing. button2 is «خروج», button1 is «حفظ وخروج».
+$UI taprid 'android:id/button2' >/dev/null 2>&1 || $UI taprid 'android:id/button1' >/dev/null 2>&1 || true
+sleep 4
 adb shell input keyevent KEYCODE_BACK || true
 sleep 3
 dump 09-projects-again
