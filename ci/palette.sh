@@ -126,3 +126,27 @@ adb pull /sdcard/.sketchware/data/settings.json shots/settings.json 2>/dev/null 
 adb shell "find /sdcard/.sketchware -type f" > shots/all-files.txt 2>&1 || true
 adb shell "tar -czf /sdcard/project2.tgz -C /sdcard/.sketchware mysc data bak" 2>/dev/null || true
 adb pull /sdcard/project2.tgz shots/project2.tgz 2>/dev/null || true
+
+# 9. Learn the exact shape of the project's logic file, so a ready-made project can carry blocks
+#    without a drag. A block is dragged from the palette onto the canvas with a held gesture, the
+#    editor is left so the app saves, and the saved file is pulled and decrypted. If nothing lands
+#    the dump still shows what the palette looked like, and the step says so instead of guessing.
+shot 13-before-learn-drag
+adb shell input motionevent DOWN 300 1180 || true
+sleep 1
+for y in 1150 1100 1050 1000 950 900 850 800 750 700; do
+  adb shell input motionevent MOVE 300 $y || true
+  sleep 0.3
+done
+adb shell input motionevent UP 300 700 || true
+sleep 3
+shot 14-after-learn-drag
+SCID=$(adb shell "find /sdcard/.sketchware/data -maxdepth 1 -type d" 2>/dev/null | tr -d '\r' | grep -v "/data$" | head -1 | sed 's#.*/##')
+echo "project id for the logic file: $SCID" > shots/logic-learn.txt
+adb shell "ls -la /sdcard/.sketchware/data/$SCID" >> shots/logic-learn.txt 2>&1 || true
+adb pull "/sdcard/.sketchware/data/$SCID/logic" shots/logic.bin >> shots/logic-learn.txt 2>&1 || true
+if [ -s shots/logic.bin ]; then
+  python3 ci/sk_decrypt.py shots/logic.bin > shots/logic.txt 2>> shots/logic-learn.txt || true
+  wc -c shots/logic.txt >> shots/logic-learn.txt
+  head -c 4000 shots/logic.txt >> shots/logic-learn.txt
+fi
