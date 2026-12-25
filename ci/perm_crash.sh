@@ -53,7 +53,14 @@ $UI tap 'تشغيل' >/dev/null 2>&1 || true
 sleep 8
 shot 03-build-confirm
 $UI tap 'كمّل' >/dev/null 2>&1 || true
-sleep 120
+# The build takes a couple of minutes on the emulator; poll for the APK instead of guessing.
+for i in $(seq 1 18); do
+  sleep 20
+  if adb shell "ls /sdcard/.sketchware/mysc/703/bin/*.apk" 2>/dev/null | grep -q apk; then
+    echo "build produced an apk after $((i * 20))s"
+    break
+  fi
+done
 shot 04-build-done
 adb shell "ls -R /sdcard/.sketchware/mysc/703" > permcrash/build-files.txt 2>&1 || true
 adb pull "/storage/emulated/0/.sketchware/mysc/703/bin" permcrash/apk-out 2>/dev/null || true
