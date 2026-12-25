@@ -33,6 +33,12 @@ sleep 6
 $UI tap 'لأ' >/dev/null 2>&1 || true
 sleep 2
 shot 02-project-opened
+# What the app is holding for this project when it is opened fresh: the logic file it reads must
+# still be the one the seed wrote, or the build would compile a project with no blocks.
+adb pull /sdcard/.sketchware/data/703/logic permcrash/logic-at-build.bin >> permcrash/build-files.txt 2>&1 || true
+python3 ci/sk_decrypt.py d permcrash/logic-at-build.bin > permcrash/logic-at-build.txt 2>> permcrash/build-files.txt || true
+grep -a -c "addPermission" permcrash/logic-at-build.txt >> permcrash/build-files.txt 2>&1 || true
+cat permcrash/logic-at-build.txt || true
 
 # Build it the way a person does: the design editor's run button.
 adb logcat -c || true
