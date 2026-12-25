@@ -631,4 +631,6 @@
     <string name="security_template_checkbox">قالب مشروع آمن (اختياري)</string>
     <string name="block_library_title">مكتبة البلوكات</string>
     <string name="block_library_coming">شرح البلوكات دي بيتضاف في التحديث الجاي.</string>
-</resources>
+    <string name="library_category_external">مكتبات خارجية</string>
+    <string name="library_category_advanced">إعدادات متقدمة</string>
+    </resources>

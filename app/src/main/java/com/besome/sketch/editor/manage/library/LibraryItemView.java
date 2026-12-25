@@ -43,7 +43,9 @@ public class LibraryItemView extends FrameLayout {
 
     public void setData(ProjectLibraryBean projectLibraryBean) {
         boolean enabledChecked = ProjectLibraryBean.LIB_USE_Y.equals(projectLibraryBean.useYn);
-        CharSequence enabledLabel = enabledChecked ? "ON" : "OFF";
+        CharSequence enabledLabel = context.getString(enabledChecked
+                ? R.string.material3_library_item_on
+                : R.string.material3_library_item_off);
 
         icon.setImageResource(ProjectLibraryBean.getLibraryIcon(projectLibraryBean.libType));
         title.setText(ProjectLibraryBean.getLibraryResName(projectLibraryBean.libType));

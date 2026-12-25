@@ -635,4 +635,6 @@
     <string name="security_template_checkbox">Secure project template (optional)</string>
     <string name="block_library_title">Block library</string>
     <string name="block_library_coming">Explanations for these blocks are coming in the next update.</string>
-</resources>
+    <string name="library_category_external">External libraries</string>
+    <string name="library_category_advanced">Advanced</string>
+    </resources>
