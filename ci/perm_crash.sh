@@ -86,9 +86,9 @@ adb logcat -c || true
 adb shell am start -W -n $GEN/.MainActivity > permcrash/start.txt 2>&1 || true
 sleep 5
 shot 05-permission-dialog
-# Deny twice: the second refusal makes the permission permanently denied on Android 11+.
+# The dialog is the system's own screen; answer it by its button id, never by text.
 for _ in 1 2; do
-  $UI tap 'عدم السماح|Don.t allow' >/dev/null 2>&1 || true
+  $UI taprid 'permission_deny_button' >/dev/null 2>&1 || $UI taprid 'android:id/button2' >/dev/null 2>&1 || true
   sleep 3
 done
 sleep 5
