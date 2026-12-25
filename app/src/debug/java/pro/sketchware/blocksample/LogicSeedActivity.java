@@ -40,7 +40,7 @@ public class LogicSeedActivity extends Activity {
             ArrayList<BlockBean> blocks = new ArrayList<>();
 
             BlockBean permission = new BlockBean();
-            permission.id = "1";
+            permission.id = "0";
             permission.opCode = "addPermission";
             permission.type = " ";
             permission.typeName = "";
@@ -50,7 +50,7 @@ public class LogicSeedActivity extends Activity {
             blocks.add(permission);
 
             BlockBean open = new BlockBean();
-            open.id = "2";
+            open.id = "1";
             open.opCode = "addSourceDirectly";
             open.type = " ";
             open.typeName = "";
