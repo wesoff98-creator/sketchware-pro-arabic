@@ -86,10 +86,16 @@ adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
 # the app its answer without showing the dialog again, so the callback runs on a refusal.
 adb shell pm revoke $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
 adb shell pm set-permission-flags $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
+# The permission controller caches what it knows about installed packages; it answered «package not
+# found» for an app that had just been installed, and closed the dialog without an answer. Restart
+# it before the app asks.
+adb shell am force-stop com.google.android.permissioncontroller || true
+sleep 2
 adb logcat -c || true
 adb shell am start -W -n $GEN/.MainActivity > permcrash/start.txt 2>&1 || true
-sleep 5
+sleep 3
 shot 05-permission-dialog
+echo "focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)" >> permcrash/start.txt
 # The dialog is the system's own screen; answer it by its button id, never by text.
 for _ in 1 2; do
   $UI taprid 'permission_deny_button' >/dev/null 2>&1 || $UI taprid 'android:id/button2' >/dev/null 2>&1 || true
