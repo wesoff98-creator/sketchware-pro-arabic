@@ -96,6 +96,41 @@ public class LogicSeedActivity extends Activity {
             Log.i(TAG, "saved bytes=" + file.length()
                     + " hasCameraPermissionBlock=" + plain.contains("addPermission")
                     + " hasCameraCall=" + plain.contains("Camera.open"));
+
+            // Does the app read back the file it just wrote? Load it with the app's own load call
+            // and count what comes out, so a file the app cannot read is told apart from a project
+            // open that never loads the file at all.
+            for (String loader : new String[]{"f", "e"}) {
+                Method load = null;
+                for (Method m : data.getClass().getDeclaredMethods()) {
+                    if (m.getName().equals(loader) && m.getParameterCount() == 0
+                            && m.getReturnType() == void.class) {
+                        load = m;
+                        break;
+                    }
+                }
+                if (load == null) continue;
+                try {
+                    load.setAccessible(true);
+                    load.invoke(data);
+                } catch (Throwable t) {
+                    Log.i(TAG, "load " + loader + "() threw " + t.getCause());
+                    continue;
+                }
+                for (String key : new String[]{"MainActivity.java", "MainActivity"}) {
+                    try {
+                        ArrayList<BlockBean> got = data.a(key, EVENT);
+                        StringBuilder codes = new StringBuilder();
+                        if (got != null) {
+                            for (BlockBean b : got) codes.append(b.opCode).append(' ');
+                        }
+                        Log.i(TAG, "round-trip via " + loader + "() key=" + key
+                                + " blocks=" + (got == null ? -1 : got.size()) + " [" + codes + "]");
+                    } catch (Throwable t) {
+                        Log.i(TAG, "round-trip key=" + key + " threw " + t);
+                    }
+                }
+            }
             Log.i(TAG, "plain=" + plain.substring(0, Math.min(900, plain.length())));
         } catch (Throwable t) {
             Log.i(TAG, "seed threw " + t);
