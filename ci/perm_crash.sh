@@ -82,6 +82,10 @@ fi
 echo "PASS  the project built: $APKFILE"
 
 adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
+# Answer the permission the way a person who already refused twice would: the system then hands
+# the app its answer without showing the dialog again, so the callback runs on a refusal.
+adb shell pm revoke $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
+adb shell pm set-permission-flags $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
 adb logcat -c || true
 adb shell am start -W -n $GEN/.MainActivity > permcrash/start.txt 2>&1 || true
 sleep 5
