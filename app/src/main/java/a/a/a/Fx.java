@@ -27,6 +27,19 @@ public class Fx {
             "(^|[;{}])\\s*(final\\s+)?[A-Za-z_$][\\w$.<>\\[\\], ]*\\s+[A-Za-z_$][\\w$]*\\s*=");
 
 
+    /**
+     * Calls the system guards with a runtime permission: refusing the request surfaces as a
+     * SecurityException at the call itself. Anything a block generates that reaches one of these
+     * is wrapped, whichever block it came from, so a refusal cannot kill the app.
+     */
+    private static final java.util.regex.Pattern GUARDED_CALL = java.util.regex.Pattern.compile(
+            "Camera\\.open|SmsManager|ContactsContract|getContentResolver\\(\\)|ContentResolver|MediaRecorder"
+                    + "|AudioRecord|MediaStore|TelephonyManager|getDeviceId|getImei|WifiManager|AccountManager"
+                    + "|bluetooth|Bluetooth|SpeechRecognizer|startListening|LocationManager|requestLocationUpdates"
+                    + "|Settings\\.(System|Secure)|getExternalStoragePublicDirectory|MANAGE_EXTERNAL_STORAGE"
+                    + "|FileUtil\\.",
+            java.util.regex.Pattern.CASE_INSENSITIVE);
+
     private static final Pattern PARAM_PATTERN = Pattern.compile("%m(?!\\.[\\w]+)");
     public final boolean isViewBindingEnabled;
     private final ArrayList<String> viewParamsTypes = new ArrayList<>(List.of(
@@ -496,9 +509,7 @@ public class Fx {
                 if (DECLARES_A_VARIABLE.matcher(asd).find()) {
                     opcode = asd;
                 } else {
-                    opcode = "try {\n" + asd + "\n} catch (SecurityException _e) {\n"
-                            + "android.util.Log.e(\"Sketchware\", \"permission refused: \" + _e.getMessage());"
-                            + "\n}";
+                    opcode = securityCatch(asd);
                 }
                 break;
             case "strToMap":
@@ -1447,7 +1458,33 @@ public class Fx {
         if (hasEmptySelectorParam(params, bean.spec)) {
             opcode = "";
         }
+        opcode = guardStatement(opcode);
         return opcode;
+    }
+
+    /** Logs a refused permission and keeps the app alive instead of dying on the answer. */
+    private static String securityCatch(String body) {
+        return "try {\n" + body + "\n} catch (SecurityException _e) {\n"
+                + "android.util.Log.e(\"Sketchware\", \"permission refused: \" + _e.getMessage());"
+                + "\n}";
+    }
+
+    /**
+     * Wraps one generated statement when it reaches a permission-guarded call. Only a single
+     * statement can take a catch of its own: a block that opens braces holds other blocks, and a
+     * statement that declares a variable is used after it, so both are left exactly as written.
+     */
+    private static String guardStatement(String opcode) {
+        if (opcode == null || opcode.isEmpty()) {
+            return opcode;
+        }
+        String statement = opcode.trim();
+        if (!statement.endsWith(";") || statement.contains("{") || statement.contains("try")
+                || DECLARES_A_VARIABLE.matcher(statement).find()
+                || !GUARDED_CALL.matcher(statement).find()) {
+            return opcode;
+        }
+        return securityCatch(opcode);
     }
 
     private String getCodeExtraBlock(BlockBean blockBean, String var2) {
