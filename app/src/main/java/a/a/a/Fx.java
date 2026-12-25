@@ -496,9 +496,9 @@ public class Fx {
                 if (DECLARES_A_VARIABLE.matcher(asd).find()) {
                     opcode = asd;
                 } else {
-                    opcode = "try {" + EOL + asd + EOL + "} catch (SecurityException _e) {" + EOL
+                    opcode = "try {\n" + asd + "\n} catch (SecurityException _e) {\n"
                             + "android.util.Log.e(\"Sketchware\", \"permission refused: \" + _e.getMessage());"
-                            + EOL + "}";
+                            + "\n}";
                 }
                 break;
             case "strToMap":
