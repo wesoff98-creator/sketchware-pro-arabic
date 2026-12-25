@@ -26,7 +26,7 @@ public class LogicSeedActivity extends Activity {
 
     private static final String TAG = "SEED";
     private static final String SC_ID = "703";
-    private static final String JAVA_NAME = "MainActivity";
+    private static final String JAVA_NAME = "MainActivity.java";
     private static final String EVENT = "onCreate_initializeLogic";
 
     @Override
@@ -99,11 +99,10 @@ public class LogicSeedActivity extends Activity {
                 String src = config.getFileSrc("MainActivity.java", a.a.a.jC.b(SC_ID),
                         a.a.a.jC.a(SC_ID), a.a.a.jC.c(SC_ID));
                 Log.i(TAG, "generated MainActivity.java length=" + src.length());
+                int printed = 0;
                 for (String line : src.split("\n")) {
-                    if (line.contains("Permission") || line.contains("permission")
-                            || line.contains("Camera") || line.contains("initializeLogic")) {
-                        Log.i(TAG, "  gen| " + line.trim());
-                    }
+                    if (printed++ > 200) break;
+                    Log.i(TAG, "  gen| " + line);
                 }
             } catch (Throwable t) {
                 Log.i(TAG, "generate threw " + t);
