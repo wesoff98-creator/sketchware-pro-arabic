@@ -87,8 +87,8 @@ adb install -r "$APKFILE" > permcrash/install.txt 2>&1 || true
 # The permission controller on this image shows its dialog and closes it without delivering an
 # answer. A refusal is therefore set the way the platform sets one, and the app is started twice:
 # the first launch is what the person sees, the second is the state after they have refused.
-adb shell pm revoke --user 0 $GEN android.permission.CAMERA >> permcrash/install.txt 2>&1 || true
-adb shell pm set-permission-flags --user 0 $GEN android.permission.CAMERA user-set user-fixed >> permcrash/install.txt 2>&1 || true
+adb shell pm revoke --user 0 $GEN android.permission.ACCESS_FINE_LOCATION >> permcrash/install.txt 2>&1 || true
+adb shell pm set-permission-flags --user 0 $GEN android.permission.ACCESS_FINE_LOCATION user-set user-fixed >> permcrash/install.txt 2>&1 || true
 # The generated source the app's own compiler produced for this project, kept as evidence.
 adb pull /sdcard/.sketchware/mysc/703/app/src/main/java/com/my/permsample/MainActivity.java permcrash/MainActivity.java >/dev/null 2>&1 || true
 if [ -s permcrash/MainActivity.java ]; then

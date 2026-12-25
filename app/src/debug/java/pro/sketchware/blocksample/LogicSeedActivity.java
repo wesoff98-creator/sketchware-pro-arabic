@@ -45,7 +45,7 @@ public class LogicSeedActivity extends Activity {
             permission.type = " ";
             permission.typeName = "";
             permission.spec = "بلوك أوامر الأذونات: ضيف %m.Permission";
-            permission.parameters = new ArrayList<>(Arrays.asList("CAMERA"));
+            permission.parameters = new ArrayList<>(Arrays.asList("ACCESS_FINE_LOCATION"));
             permission.nextBlock = 1;
             blocks.add(permission);
 
@@ -55,7 +55,8 @@ public class LogicSeedActivity extends Activity {
             open.type = " ";
             open.typeName = "";
             open.spec = "ضيف كود مباشر %s.inputOnly";
-            open.parameters = new ArrayList<>(Arrays.asList("android.hardware.Camera.open();"));
+            open.parameters = new ArrayList<>(Arrays.asList(
+                    "((android.location.LocationManager)getSystemService(android.content.Context.LOCATION_SERVICE)).getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER);"));
             open.nextBlock = -1;
             blocks.add(open);
 
@@ -89,7 +90,7 @@ public class LogicSeedActivity extends Activity {
                 String plain = decrypt(read(file));
                 Log.i(TAG, "after " + name + "() bytes=" + file.length()
                         + " hasPermissionBlock=" + plain.contains("addPermission")
-                        + " hasCameraCall=" + plain.contains("Camera.open"));
+                        + " hasGuardedCall=" + plain.contains("getLastKnownLocation"));
             }
 
             // What the app's own generator makes of these blocks, in the same session and with no
@@ -140,7 +141,7 @@ public class LogicSeedActivity extends Activity {
             String plain = decrypt(read(file));
             Log.i(TAG, "saved bytes=" + file.length()
                     + " hasCameraPermissionBlock=" + plain.contains("addPermission")
-                    + " hasCameraCall=" + plain.contains("Camera.open"));
+                    + " hasGuardedCall=" + plain.contains("getLastKnownLocation"));
 
             // Does the app read back the file it just wrote? Load it with the app's own load call
             // and count what comes out, so a file the app cannot read is told apart from a project
