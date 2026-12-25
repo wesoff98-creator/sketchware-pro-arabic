@@ -211,30 +211,15 @@ with open(ICON_SOURCE, "rb") as f, open(os.path.join(OUT, "resources/icons/%s/ic
     out.write(f.read())
 
 # A fifth project, built to answer one question: what does an app made by Sketchware do when the
-# permission it asked for is denied? It carries the permission block and a call that opens the
-# camera, so the generated code asks first and then touches the guarded resource regardless.
+# permission it asked for is denied? It starts with no logic at all, the way a new project does.
+# The blocks are added inside the app itself, by tapping them in the palette, so whatever ends up
+# in the logic file is the app's own writing and not a reconstruction of its format.
 PERM_ID = "703"
 perm_project = dict(project)
 perm_project["sc_id"] = PERM_ID
 perm_project["my_ws_name"] = "مشروع صلاحية"
 perm_project["my_app_name"] = "مشروع صلاحية"
 perm_project["my_sc_pkg_name"] = "com.my.permsample"
-perm_logic = {
-    "main.xml": {
-        "onCreate_onCreate": [
-            {
-                "color": -1, "id": "b1", "nextBlock": 1, "opCode": "addPermission",
-                "parameters": ["CAMERA"], "spec": "", "subStack1": -1, "subStack2": -1,
-                "type": " ", "typeName": "",
-            },
-            {
-                "color": -1, "id": "b2", "nextBlock": -1, "opCode": "addSourceDirectly",
-                "parameters": ["android.hardware.Camera.open();"], "spec": "",
-                "subStack1": -1, "subStack2": -1, "type": " ", "typeName": "",
-            },
-        ]
-    }
-}
 perm_view = "@main.xml\n" + json.dumps(screens[SCREEN][0], ensure_ascii=False, separators=(",", ":")) + "\n"
 perm_list = "@activity\n" + json.dumps({
     "fileName": SCREEN,
@@ -247,8 +232,8 @@ perm_list = "@activity\n" + json.dumps({
 write("mysc/list/%s/project" % PERM_ID, json.dumps(perm_project, ensure_ascii=False, separators=(",", ":")))
 write("data/%s/view" % PERM_ID, perm_view)
 write("bak/%s/view" % PERM_ID, perm_view)
-write("data/%s/logic" % PERM_ID, json.dumps(perm_logic, ensure_ascii=False, separators=(",", ":")))
-write("bak/%s/logic" % PERM_ID, json.dumps(perm_logic, ensure_ascii=False, separators=(",", ":")))
+write("data/%s/logic" % PERM_ID, "")
+write("bak/%s/logic" % PERM_ID, "")
 write("data/%s/file" % PERM_ID, perm_list)
 write("bak/%s/file" % PERM_ID, perm_list)
 os.makedirs(os.path.join(OUT, "data/%s" % PERM_ID), exist_ok=True)

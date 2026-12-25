@@ -19,7 +19,8 @@ adb shell settings put global animator_duration_scale 0 || true
 adb install -r apk/*.apk
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell am force-stop $PKG || true
-adb push tmpl-files/. /sdcard/.sketchware/ || true
+# The project files are pushed once, by ci/tap_block.sh, which then adds the block in the app.
+# Pushing again here would wipe the logic the app wrote.
 adb shell am start -W -n $PKG/$ACT
 sleep 8
 shot 01-home

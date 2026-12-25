@@ -467,13 +467,20 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             bash ci/template.sh; state=$?
+            bash ci/tap_block.sh; tapped=$?
             bash ci/perm_crash.sh; crash=$?
-            test $state -eq 0 -a $crash -eq 0
+            test $state -eq 0 -a $tapped -eq 0 -a $crash -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tmpl
           path: tmpl/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tapblk
+          path: tapblk/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
