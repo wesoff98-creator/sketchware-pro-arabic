@@ -310,7 +310,7 @@
     <string name="logic_search_events">ابحث في الأحداث…</string>
     <string name="logic_sort_menu">خيارات الترتيب</string>
     <string name="logic_sort_default">افتراضي</string>
-    <string name="logic_sort_alphabetical">أبجدي (A-Z)</string>
+    <string name="logic_sort_alphabetical">أبجدي</string>
     <string name="logic_editor_component_firebaseauth_title_select_firebase_auth">اختار مكوّن Firebase Auth</string>
     <string name="logic_editor_hint_enter_variable_name">اكتب اسم المتغير (حساس لحالة الحروف)</string>
     <string name="logic_editor_message_currently_used_block">البلوك المختار مستخدم حاليًا\nجرّب تاني بعد ما تشيل البلوكات دي</string>
@@ -890,7 +890,7 @@
     <string name="msg_name_e_g_datalist">الاسم، مثال: dataList</string>
     <string name="msg_sort_by_project_name">ترتيب باسم المشروع</string>
     <string name="msg_sort_by_id">ترتيب بالمعرّف</string>
-    <string name="msg_ascending_a_z">تصاعدي (A-Z)</string>
+    <string name="msg_ascending_a_z">تصاعدي</string>
     <string name="msg_descending_z_a">تنازلي (Z-A)</string>
     <string name="msg_get_your_projects_in_a">هات مشاريعك في كام ضغطة</string>
     <string name="msg_activating_stringfog_will_encrypt_th">تفعيل StringFog بيشفّر النصوص وقت البناء، وده بيخلي عكس هندسة تطبيقك أصعب.</string>
