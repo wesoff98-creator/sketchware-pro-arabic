@@ -64,7 +64,6 @@ public class LogicProbeActivity extends Activity {
                 Object v = f.get(data);
                 if (!(v instanceof HashMap)) continue;
                 Map<?, ?> map = (Map<?, ?>) v;
-                if (map.isEmpty()) continue;
                 StringBuilder sb = new StringBuilder();
                 for (Map.Entry<?, ?> e : map.entrySet()) {
                     Object val = e.getValue();

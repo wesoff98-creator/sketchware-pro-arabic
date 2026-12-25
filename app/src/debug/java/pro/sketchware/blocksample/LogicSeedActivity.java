@@ -92,6 +92,50 @@ public class LogicSeedActivity extends Activity {
                         + " hasCameraCall=" + plain.contains("Camera.open"));
             }
 
+            // What the app's own generator makes of these blocks, in the same session and with no
+            // file involved: the exact Java a build would compile.
+            try {
+                a.a.a.yq config = a.a.a.jC.d(SC_ID);
+                Log.i(TAG, "generated MainActivity.java:");
+                for (String line : config.b("MainActivity.java").split("\n")) {
+                    if (line.contains("Permission") || line.contains("permission")
+                            || line.contains("Camera") || line.contains("initializeLogic")) {
+                        Log.i(TAG, "  gen| " + line.trim());
+                    }
+                }
+            } catch (Throwable t) {
+                Log.i(TAG, "generate threw " + t);
+            }
+
+            // A trailing line the reader can flush the last event on: without one, the last event
+            // in the file is never handed over.
+            try {
+                byte[] body = read(file);
+                String text = decrypt(body);
+                if (!text.endsWith("@end")) {
+                    String withSentinel = text + "@end_\n";
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(file);
+                    out.write(encrypt(withSentinel));
+                    out.close();
+                    Log.i(TAG, "wrote a trailing marker, bytes=" + file.length());
+                    for (String loader : new String[]{"f", "e"}) {
+                        for (Method m : data.getClass().getDeclaredMethods()) {
+                            if (m.getName().equals(loader) && m.getParameterCount() == 0
+                                    && m.getReturnType() == void.class) {
+                                m.setAccessible(true);
+                                m.invoke(data);
+                                break;
+                            }
+                        }
+                        ArrayList<BlockBean> got = data.a("MainActivity.java", EVENT);
+                        Log.i(TAG, "with marker, via " + loader + "() blocks="
+                                + (got == null ? -1 : got.size()));
+                    }
+                }
+            } catch (Throwable t) {
+                Log.i(TAG, "marker test threw " + t);
+            }
+
             String plain = decrypt(read(file));
             Log.i(TAG, "saved bytes=" + file.length()
                     + " hasCameraPermissionBlock=" + plain.contains("addPermission")
@@ -136,6 +180,14 @@ public class LogicSeedActivity extends Activity {
             Log.i(TAG, "seed threw " + t);
         }
         finish();
+    }
+
+    private byte[] encrypt(String text) throws Exception {
+        javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+        byte[] key = "sketchwaresecure".getBytes("UTF-8");
+        cipher.init(javax.crypto.Cipher.ENCRYPT_MODE, new javax.crypto.spec.SecretKeySpec(key, "AES"),
+                new javax.crypto.spec.IvParameterSpec(key));
+        return cipher.doFinal(text.getBytes("UTF-8"));
     }
 
     private byte[] read(File file) throws Exception {
